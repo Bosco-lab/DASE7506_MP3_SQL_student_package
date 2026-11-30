@@ -212,12 +212,38 @@ def group_edits(tree, graph, question):
         return
     having = tree.args.get('having')
     if having and all(isinstance(p, exp.Column) for p in projected) and not tree.args.get('limit'):
-        # PK -> row attributes is a valid grouped projection. Leave it alone.
+        # PK -> row attributes is a valid grouped projection (including equi-joined FK -> PK).
         aliases = scope(tree)
         a = graph.owner(key, aliases)
         cols = graph.cols.get(aliases.get(a), {})
         single_pk = sum(bool(c['pk']) for c in cols.values()) == 1 and cols.get(key.name.lower(), {}).get('pk')
         disagrees = any(graph.owner(p, aliases) != a for p in projected)
+        if (not single_pk or disagrees) and a is not None:
+            eq_pairs = set()
+            for j in tree.args.get('joins') or []:
+                if j.side or not j.args.get('on'):
+                    continue
+                for eq in j.args['on'].find_all(exp.EQ):
+                    if isinstance(eq.this, exp.Column) and isinstance(eq.expression, exp.Column):
+                        u, v = graph.owner(eq.this, aliases), graph.owner(eq.expression, aliases)
+                        if u and v:
+                            p1, p2 = (u, eq.this.name.lower()), (v, eq.expression.name.lower())
+                            eq_pairs.add((p1, p2))
+                            eq_pairs.add((p2, p1))
+            equiv = {(a, key.name.lower())}
+            frontier = [(a, key.name.lower())]
+            while frontier:
+                cur = frontier.pop()
+                for src_p, dst_p in eq_pairs:
+                    if src_p == cur and dst_p not in equiv:
+                        equiv.add(dst_p)
+                        frontier.append(dst_p)
+            for eq_a, eq_col in equiv:
+                eq_cols = graph.cols.get(aliases.get(eq_a), {})
+                eq_single_pk = sum(bool(c['pk']) for c in eq_cols.values()) == 1 and eq_cols.get(eq_col, {}).get('pk')
+                if eq_single_pk and all(graph.owner(p, aliases) == eq_a for p in projected):
+                    single_pk, disagrees = True, False
+                    break
         if not single_pk or disagrees:
             if not any(p.name.lower() == key.name.lower() and p.table.lower() == key.table.lower() for p in projected):
                 inner = tree.select(key.copy(), append=False)

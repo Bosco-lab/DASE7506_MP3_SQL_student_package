@@ -3,7 +3,7 @@
   "n": 120,
   "correct": 118,
   "accuracy": 98.33333333333333,
-  "mean_tool_calls": 5.2,
+  "mean_tool_calls": 5.233333333333333,
   "per_question": [
     {
       "id": "validation-3c4d5ecbd3a4ffc8",
@@ -60,7 +60,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-bb46eb4c224f4193",
@@ -79,7 +79,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-fff3bd324494b9bb",
@@ -155,7 +155,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-1e5f20eb954308a2",
@@ -174,7 +174,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-60551b2217de7d97",
@@ -231,7 +231,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-fa96b1ccd568803a",
@@ -250,7 +250,7 @@
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 6
     },
     {
       "id": "validation-536cac19f45fc4fc",
@@ -269,7 +269,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-6ff42b00b3afd128",
@@ -307,7 +307,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-b21ef0b87ce0afd3",
@@ -345,7 +345,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-2feff7a83ef167ff",
@@ -402,7 +402,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-de306200a6efff23",
@@ -421,7 +421,7 @@
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 7
     },
     {
       "id": "validation-ca9775c857b7431d",
@@ -478,7 +478,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 8
     },
     {
       "id": "validation-c1adc4cfbb04e562",
@@ -516,7 +516,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "validation-ed6f64d1f362df5a",
@@ -535,7 +535,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 5
     },
     {
       "id": "validation-fad437395e6b6486",
@@ -554,7 +554,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-30b61a74da23f747",
@@ -573,7 +573,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 8
     },
     {
       "id": "validation-889009eee36761d6",
@@ -592,7 +592,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 4
     },
     {
       "id": "validation-3625496ea0b7be64",
@@ -611,7 +611,7 @@
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 7
     },
     {
       "id": "validation-15c0ae475aa5b12c",
@@ -649,7 +649,7 @@
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 6
     },
     {
       "id": "validation-5cca36d225fdead7",
@@ -725,7 +725,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-f1ea6b8f0e7f285d",
@@ -801,7 +801,7 @@
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 7
     },
     {
       "id": "validation-5cf3b447b4af02c2",
@@ -839,7 +839,7 @@
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 6
     },
     {
       "id": "validation-ef4c177afd66ae16",
@@ -877,7 +877,7 @@
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 6
     },
     {
       "id": "validation-0a26d7c1c332029e",
@@ -915,7 +915,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 8
     },
     {
       "id": "validation-80d75a584db5c4e7",
@@ -1010,7 +1010,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-c22e5499b1593f40",
@@ -1029,7 +1029,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-3d91e3eb70e7a1ee",
@@ -1086,7 +1086,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-7896499011c15fde",
@@ -1124,7 +1124,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-0407f698a3a86c0a",
@@ -1200,7 +1200,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-fac51d810a95c200",
@@ -1257,7 +1257,7 @@
           "error": null
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-0edb7ecbb4dd054b",
@@ -1295,7 +1295,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-e030d845801dc09b",
@@ -1314,7 +1314,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-e968a702198d6058",
@@ -1352,7 +1352,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "validation-d5436c6173d57687",
@@ -1390,7 +1390,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-76a4149a244deca0",
@@ -1447,7 +1447,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 8
     },
     {
       "id": "validation-34aaf5028e00a1e4",
@@ -1504,7 +1504,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-56804612f43fa49b",
@@ -1542,7 +1542,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-c9d671c14d02f55b",
@@ -1580,7 +1580,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-741ca93b599363fd",
@@ -1599,7 +1599,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-02f77affeeb4f92d",
@@ -1713,7 +1713,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "validation-1d4d4619bfd66581",
@@ -1732,26 +1732,26 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 8
     },
     {
       "id": "validation-36ce398902e7135d",
-      "passed": true,
+      "passed": false,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         },
         {
-          "passed": true,
+          "passed": false,
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 5
     },
     {
       "id": "validation-3938199b48c562f6",
@@ -1865,7 +1865,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "validation-fc40627f0b0bab17",
@@ -1884,7 +1884,7 @@
           "error": null
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-d6427352ac250d9e",
@@ -1903,7 +1903,7 @@
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 6
     },
     {
       "id": "validation-c8ff43a0c0154538",
@@ -1941,7 +1941,7 @@
           "error": null
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 8
     },
     {
       "id": "validation-d22c3a920b525b66",
@@ -1983,22 +1983,22 @@
     },
     {
       "id": "validation-e271aa282462bdf7",
-      "passed": false,
+      "passed": true,
       "cases": [
         {
           "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         },
         {
-          "passed": false,
+          "passed": true,
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-3b364d78c765531e",
@@ -2055,7 +2055,7 @@
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 5
     },
     {
       "id": "validation-f279ebe82ac5bb54",
@@ -2093,7 +2093,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-a0e12c20a24ba6f2",
@@ -2131,7 +2131,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-c9574968cd2efd5c",
@@ -2188,7 +2188,7 @@
           "error": null
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 8
     },
     {
       "id": "validation-162091e91ee345b7",
@@ -2226,7 +2226,7 @@
           "error": null
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 7
     },
     {
       "id": "validation-70b637ea23cc769c",
@@ -2245,7 +2245,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-c519bc86fc0f6a9d",
@@ -2264,7 +2264,7 @@
           "error": null
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-9eeaccd2f6fe2c6f",
@@ -2293,6 +2293,6 @@
   "references_sha256": "5bfdd63ca75dd6b58c4ae3a7c72227ecfe0315655721ecaaef8e412ec3d6521d",
   "scorer_sha256": "87870af26173fbe6d8994e4de179fb272ef1fadf7dcaafc2e7b4c814c61ec95b",
   "executor_sha256": "4ecc3839728d68bd83f0d2a52cdd8392fd76dbaec3e54a19422118dee587b471",
-  "predictions_sha256": "633c122fca1b705418db003de0834eae0307ca1caecf3fe4e7d7ef8bda63b8e0",
-  "scoring_seconds": 21.036195900000166
+  "predictions_sha256": "ac2e2da91be8336ecb20187d7300f60d2a51ba1675b9b024937a67c916a63043",
+  "scoring_seconds": 73.99581209999451
 }

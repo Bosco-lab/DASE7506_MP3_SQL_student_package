@@ -1,0 +1,83 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "D:\\Develop\\miniforge3\\envs\\7506_mp3\\python.exe",
+  "python_version": "3.12.16",
+  "sqlite": "3.54.1",
+  "sqlglot": "27.29.0",
+  "cpu_affinity": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "dtype": "bfloat16",
+  "predict": {
+    "wall_seconds": 326.05492850000155,
+    "peak_tree_rss_bytes_sampled": 5106118656,
+    "cpu_seconds_sampled": 1138.359375,
+    "code": 0,
+    "command": [
+      "D:\\Develop\\miniforge3\\envs\\7506_mp3\\python.exe",
+      "-B",
+      "-m",
+      "mp3_sql.predict",
+      "--split",
+      "validation",
+      "--method",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\submission\\submission.py",
+      "--checkpoint",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\submission\\config.json",
+      "--workers",
+      "1",
+      "--output",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\outputs\\official_cpu\\validation.json"
+    ]
+  },
+  "score": {
+    "wall_seconds": 68.31499610000174,
+    "peak_tree_rss_bytes_sampled": 55169024,
+    "cpu_seconds_sampled": 11.875,
+    "code": 0,
+    "command": [
+      "D:\\Develop\\miniforge3\\envs\\7506_mp3\\python.exe",
+      "-B",
+      "-m",
+      "mp3_sql.score",
+      "--split",
+      "validation",
+      "--workers",
+      "1",
+      "--predictions",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\outputs\\official_cpu\\validation.json",
+      "--output",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\outputs\\official_cpu\\validation-score.json"
+    ]
+  },
+  "split": "validation",
+  "correct": 118,
+  "n": 120,
+  "accuracy": 98.33333333333333,
+  "empty_correct": 31,
+  "empty_n": 33,
+  "nonempty_correct": 87,
+  "nonempty_n": 87,
+  "mean_calls": 5.416666666666667,
+  "max_calls": 8,
+  "actions": {
+    "check": 386,
+    "repair_hint": 120,
+    "schema": 120,
+    "submit": 120,
+    "execute": 24
+  },
+  "prediction_sha256": "ec5b7c1526d42399435e58dc08e77dd17141a88afe175bd4c4170e0cf7bdc16f",
+  "llm_calls": 75,
+  "tasks_calling_llm": 51,
+  "completions": 225,
+  "max_completions_per_task": 6,
+  "max_new_tokens": 224,
+  "instances_per_question": [
+    3
+  ],
+  "scoring_errors": []
+}

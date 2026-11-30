@@ -141,6 +141,8 @@ class SQLRepairAgent:
         self.probe_done: bool = False
         self.tried_probe_cols: set[tuple[str, str]] = set()
         self.probe_meta_by_norm: dict[str, tuple[str, str]] = {}
+        self.multi_probe_meta_by_norm: dict[str, list[tuple[str, str]]] = {}
+        self.pre_t5_probe_done: bool = False
         self.probe_results: list[dict[str, Any]] = []
         self.skeleton_probe_done: bool = False
         self.skeleton_meta_by_norm: dict[str, Any] = {}
@@ -176,6 +178,31 @@ class SQLRepairAgent:
         self.checked_norm_sqls = set()
         self.probe_results = []
         self.skeleton_zero_sigs = set()
+        merged_probes: dict[tuple[str, str], dict[str, Any]] = {}
+
+        def _merge_probe(tbl: str, col: str, vals: list[Any], complete: bool, matched: bool) -> None:
+            k = (str(tbl).lower(), str(col).lower())
+            entry = merged_probes.get(k)
+            if entry is None:
+                entry = {
+                    "table": tbl,
+                    "col": col,
+                    "values": [],
+                    "complete": bool(complete),
+                    "matched": bool(matched),
+                }
+                merged_probes[k] = entry
+            else:
+                entry["complete"] = bool(entry["complete"] or complete)
+                entry["matched"] = bool(entry["matched"] or matched)
+            seen_vals = {str(x) for x in entry["values"]}
+            for v in vals:
+                if v is None:
+                    continue
+                sv = str(v)
+                if sv not in seen_vals:
+                    seen_vals.add(sv)
+                    entry["values"].append(v)
 
         for event in history:
             action = {k: v for k, v in event.items() if k != "observation"}
@@ -198,7 +225,18 @@ class SQLRepairAgent:
                     self.probe_done = True
                     tbl, col = self.probe_meta_by_norm[norm]
                     vals = [r[0] for r in obs.get("rows", []) if r] if isinstance(obs, dict) and obs.get("ok") else []
-                    self.probe_results.append({"table": tbl, "col": col, "values": vals})
+                    _merge_probe(tbl, col, vals, complete=True, matched=False)
+                    continue
+                if tool == "execute" and norm in self.multi_probe_meta_by_norm:
+                    fields = self.multi_probe_meta_by_norm[norm]
+                    if isinstance(obs, dict) and obs.get("ok"):
+                        buckets: dict[tuple[str, str], list[Any]] = {}
+                        for r in obs.get("rows", []):
+                            if isinstance(r, (list, tuple)) and len(r) >= 2 and isinstance(r[0], int) and 0 <= r[0] < len(fields) and r[1] is not None:
+                                tbl, col = fields[r[0]][0], fields[r[0]][1]
+                                buckets.setdefault((tbl, col), []).append(r[1])
+                        for (tbl, col), vals in buckets.items():
+                            _merge_probe(tbl, col, vals, complete=False, matched=True)
                     continue
                 if sql == issue_sql:
                     self.has_checked_issue = True
@@ -232,6 +270,8 @@ class SQLRepairAgent:
             elif tool == "retrieve" and not self.retrieved:
                 self.retrieved = True
                 self.retrieved_examples = list(obs or [])
+
+        self.probe_results = list(merged_probes.values())
 
     def _select_best_sql(self, observation: dict[str, Any]) -> str:
         """Select final SQL using learned Step 4.7c choice_ranker, V2 robustness scorer, or V1 fallback."""

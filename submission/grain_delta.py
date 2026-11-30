@@ -2,6 +2,7 @@
 import re
 from sqlglot import exp
 from projection200 import _parse, _sql, _words
+from parent_agent import protected_empty_consensus
 
 
 def proposal(obs, base):
@@ -60,6 +61,7 @@ class Overlay:
         if self.pending is None:
             a=self.parent.act(obs)
             if a['tool']!='submit':return a
+            if protected_empty_consensus(self.parent, obs):return a
             sql=proposal(obs,a['sql'])
             if not sql or len(sql.encode())>16000:return a
             self.pending=(sql,a['sql'])

@@ -11,3 +11,4 @@ Qwen model license: Apache-2.0; no model weights distributed.
 Hint prompts use question/schema/draft/public feedback only, not hidden gold SQL.
 SQLGlot: MIT; https://github.com/tobymao/sqlglot
 Finite examples are not universal semantic proofs. Pretraining contamination and online availability of the old source benchmark cannot be ruled out.
+Offline Text-to-SQL generator: tscholak/2jrayxos (T5-large + PICARD lineage, revision a79dc1cdb45dc418d04529fbe5c5a49b80c9158f, Apache-2.0; no model weights redistributed).

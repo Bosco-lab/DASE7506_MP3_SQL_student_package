@@ -1,0 +1,18 @@
+{
+  "split": "validation",
+  "n": 120,
+  "correct": 118,
+  "accuracy_pct": 98.33,
+  "empty_n": 33,
+  "empty_correct": 31,
+  "nonempty_n": 87,
+  "nonempty_correct": 87,
+  "mean_tool_calls": 5.43,
+  "max_tool_calls": 8,
+  "llm_calls": 75,
+  "tasks_calling_llm": 51,
+  "total_completions": 225,
+  "max_completions_per_task": 6,
+  "predict_gpu_seconds": 232.11,
+  "checkpoint": "config.json"
+}

@@ -1,5 +1,6 @@
 {
-  "python": "python",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "D:\\Develop\\miniforge3\\envs\\7506_mp3\\python.exe",
   "python_version": "3.12.16",
   "sqlite": "3.54.1",
   "sqlglot": "27.29.0",
@@ -9,54 +10,74 @@
     4,
     6
   ],
+  "dtype": "bfloat16",
   "predict": {
-    "wall_seconds": 408.98509170000034,
-    "peak_tree_rss_bytes_sampled": 2655383552,
-    "cpu_seconds_sampled": 1447.515625,
+    "wall_seconds": 615.8826977999997,
+    "peak_tree_rss_bytes_sampled": 4333424640,
+    "cpu_seconds_sampled": 2236.1875,
     "code": 0,
     "command": [
-      "python",
+      "D:\\Develop\\miniforge3\\envs\\7506_mp3\\python.exe",
       "-B",
       "-m",
       "mp3_sql.predict",
       "--split",
       "validation",
       "--method",
-      ".\\delivery\\plan4_frozen_conditions04\\submission\\submission.py",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\submission\\submission.py",
       "--checkpoint",
-      ".\\delivery\\plan4_frozen_conditions04\\submission\\config.json",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\submission\\config.json",
       "--workers",
       "1",
       "--output",
-      ".\\delivery\\plan4_frozen_conditions04\\outputs\\validation\\validation.json"
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\outputs\\official_cpu_v2\\validation.json"
     ]
   },
   "score": {
-    "wall_seconds": 21.262278099999094,
-    "peak_tree_rss_bytes_sampled": 99704832,
-    "cpu_seconds_sampled": 17.734375,
+    "wall_seconds": 74.60383779999393,
+    "peak_tree_rss_bytes_sampled": 55087104,
+    "cpu_seconds_sampled": 13.765625,
     "code": 0,
     "command": [
-      "python",
+      "D:\\Develop\\miniforge3\\envs\\7506_mp3\\python.exe",
       "-B",
       "-m",
       "mp3_sql.score",
       "--split",
       "validation",
       "--workers",
-      "4",
+      "1",
       "--predictions",
-      ".\\delivery\\plan4_frozen_conditions04\\outputs\\validation\\validation.json",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\outputs\\official_cpu_v2\\validation.json",
       "--output",
-      ".\\delivery\\plan4_frozen_conditions04\\outputs\\validation\\validation-score.json"
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\outputs\\official_cpu_v2\\validation-score.json"
     ]
   },
+  "split": "validation",
   "correct": 118,
   "n": 120,
   "accuracy": 98.33333333333333,
-  "mean_calls": 5.2,
-  "prediction_sha256": "633c122fca1b705418db003de0834eae0307ca1caecf3fe4e7d7ef8bda63b8e0",
-  "completions": 141,
+  "empty_correct": 31,
+  "empty_n": 33,
+  "nonempty_correct": 87,
+  "nonempty_n": 87,
+  "mean_calls": 5.233333333333333,
+  "max_calls": 8,
+  "actions": {
+    "check": 359,
+    "repair_hint": 120,
+    "schema": 120,
+    "submit": 120,
+    "execute": 29
+  },
+  "prediction_sha256": "ac2e2da91be8336ecb20187d7300f60d2a51ba1675b9b024937a67c916a63043",
+  "llm_calls": 60,
+  "tasks_calling_llm": 60,
+  "completions": 360,
   "max_completions_per_task": 6,
-  "max_new_tokens": 104
+  "max_new_tokens": 224,
+  "instances_per_question": [
+    3
+  ],
+  "scoring_errors": []
 }

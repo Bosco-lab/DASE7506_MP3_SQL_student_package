@@ -4,7 +4,7 @@ import sys
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 from logic_agent import Agent as LogicAgent, early_options, read_json, weights_path
-from parent_agent import sql_key
+from parent_agent import legacy, sql_key
 from values_stage import Overlay
 from compose_policy import Stage as ComposeStage
 
@@ -20,7 +20,7 @@ class Agent(LogicAgent):
     def checked_action(self,obs,sql):
         for e in obs['history']:
             if e['tool']=='check' and sql_key(e['sql'])==sql_key(sql):
-                return {'tool':'submit','sql':e['sql']} if e['observation']['matches_example'] else None
+                return {'tool':'submit','sql':e['sql']} if (e['observation']['matches_example'] and obs['example']['row_count'] > 0) else None
         if obs['remaining']:
             self.waiting=sql
             return self._check(sql,'grounded_intervention')
@@ -30,7 +30,7 @@ class Agent(LogicAgent):
         last=obs['history'][-1] if obs['history'] else {}
         if self.waiting and last.get('sql')==self.waiting:
             self.waiting=None
-            if last['observation']['matches_example']:return {'tool':'submit','sql':last['sql']}
+            if last['observation']['matches_example'] and obs['example']['row_count'] > 0:return {'tool':'submit','sql':last['sql']}
         if self.lookup and last.get('tool')=='execute':
             probe=self.lookup;self.lookup=None
             if last['observation']['ok']:
@@ -49,6 +49,7 @@ class Agent(LogicAgent):
                     sql=values.probe.query()
                     if len(sql.encode())<=16000 and not any(e['tool']=='execute' and e['sql']==sql for e in obs['history']):
                         self.lookup=values.probe
+                        self.multi_probe_meta_by_norm[legacy.normalize_sql(sql)] = list(values.probe.fields)
                         return {'tool':'execute','sql':sql}
                 if obs['remaining']>=2 and not any(e['observation'].get('matches_example') for e in obs['history'] if e['tool']=='check'):
                     pool=ComposeStage(obs['issue_sql'],obs,early=True).pool

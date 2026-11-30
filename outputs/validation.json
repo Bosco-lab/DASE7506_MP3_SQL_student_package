@@ -450,47 +450,8 @@
           }
         },
         {
-          "tool": "execute",
-          "sql": "SELECT DISTINCT LName FROM Student WHERE LName IS NOT NULL LIMIT 15",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "LName"
-            ],
-            "rows": [
-              [
-                "Gompers"
-              ],
-              [
-                "Schultz"
-              ],
-              [
-                "Apap"
-              ],
-              [
-                "Lee"
-              ],
-              [
-                "Adams"
-              ],
-              [
-                "Davis"
-              ],
-              [
-                "Shieber"
-              ],
-              [
-                "Prater"
-              ]
-            ],
-            "row_count": 14,
-            "truncated": true,
-            "error": null
-          }
-        },
-        {
           "tool": "check",
-          "sql": "SELECT Age FROM Student WHERE LName = 'Linda Smith'",
+          "sql": "SELECT age FROM student WHERE lname = 'Linda' AND fname = 'Smith'",
           "observation": {
             "ok": true,
             "columns": [
@@ -519,6 +480,21 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT Age FROM Student WHERE LName = 'Smith'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Age"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
           "sql": "SELECT Age FROM Student WHERE LName = 'Smith' AND Fname = 'Linda';"
         }
@@ -527,7 +503,7 @@
     },
     {
       "id": "validation-8be8e9f30c5ed3cc",
-      "sql": "SELECT DISTINCT MAX(\"club_rank\".\"Silver\"), MIN(\"club_rank\".\"Silver\") FROM club_rank",
+      "sql": "SELECT MAX(\"club_rank\".\"Silver\"), MIN(\"club_rank\".\"Silver\") FROM club_rank",
       "trace": [
         {
           "tool": "check",
@@ -801,7 +777,28 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT MAX(\"club_rank\".\"Silver\"), MIN(\"club_rank\".\"Silver\") FROM club_rank",
+          "sql": "SELECT MAX(silver), MIN(silver) FROM club_rank",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "MAX(silver)",
+              "MIN(silver)"
+            ],
+            "rows": [
+              [
+                11.0,
+                1.0
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT MAX(\"club_rank\".\"Silver\"), MIN(\"club_rank\".\"Silver\") FROM club_rank",
           "observation": {
             "ok": true,
             "columns": [
@@ -822,14 +819,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT DISTINCT MAX(\"club_rank\".\"Silver\"), MIN(\"club_rank\".\"Silver\") FROM club_rank"
+          "sql": "SELECT MAX(\"club_rank\".\"Silver\"), MIN(\"club_rank\".\"Silver\") FROM club_rank"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-bb46eb4c224f4193",
-      "sql": "SELECT organization_name\nFROM Organizations\nORDER BY date_formed ASC;",
+      "sql": "SELECT Organizations.organization_name\nFROM Organizations\nORDER BY date_formed ASC;",
       "trace": [
         {
           "tool": "check",
@@ -861,28 +858,6 @@
             "SELECT organization_name\nFROM Organizations\nORDER BY date_formed ASC;",
             "SELECT organization_name\nFROM Organizations\nORDER BY date_formed ASC;"
           ]
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT organization_name\nFROM Organizations\nORDER BY date_formed ASC;",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "organization_name"
-            ],
-            "rows": [
-              [
-                "Green Party"
-              ],
-              [
-                "Liberal Democrats"
-              ]
-            ],
-            "row_count": 2,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
         },
         {
           "tool": "schema",
@@ -1301,10 +1276,10 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT organization_name\nFROM Organizations\nORDER BY date_formed ASC;"
+          "sql": "SELECT Organizations.organization_name\nFROM Organizations\nORDER BY date_formed ASC;"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-fff3bd324494b9bb",
@@ -1652,7 +1627,7 @@
     },
     {
       "id": "validation-6d8add77db18ef60",
-      "sql": "SELECT program.Name\nFROM program\nORDER BY program.Launch DESC\nLIMIT 1;",
+      "sql": "SELECT name FROM program ORDER BY launch DESC LIMIT 1",
       "trace": [
         {
           "tool": "check",
@@ -1685,25 +1660,6 @@
         {
           "tool": "check",
           "sql": "SELECT program.Name\nFROM program\nORDER BY program.Launch DESC\nLIMIT 1;",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Name"
-            ],
-            "rows": [
-              [
-                "Aniworld"
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT Name\nFROM program\nORDER BY Launch DESC\nLIMIT 1;",
           "observation": {
             "ok": true,
             "columns": [
@@ -1874,15 +1830,34 @@
           ]
         },
         {
+          "tool": "check",
+          "sql": "SELECT name FROM program ORDER BY launch DESC LIMIT 1",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Name"
+            ],
+            "rows": [
+              [
+                "Aniworld"
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT program.Name\nFROM program\nORDER BY program.Launch DESC\nLIMIT 1;"
+          "sql": "SELECT name FROM program ORDER BY launch DESC LIMIT 1"
         }
       ],
       "tool_calls": 5
     },
     {
       "id": "validation-83b76ccf03ae3d7a",
-      "sql": "SELECT COUNT(*) AS total_customers\nFROM Customers;",
+      "sql": "SELECT COUNT(*) FROM customers",
       "trace": [
         {
           "tool": "check",
@@ -2385,15 +2360,34 @@
           ]
         },
         {
+          "tool": "check",
+          "sql": "SELECT COUNT(*) FROM customers",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "COUNT(*)"
+            ],
+            "rows": [
+              [
+                13
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT COUNT(*) AS total_customers\nFROM Customers;"
+          "sql": "SELECT COUNT(*) FROM customers"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-1e5f20eb954308a2",
-      "sql": "SELECT Name, Open_Date, Organized_by FROM church;",
+      "sql": "SELECT church.Name, church.Open_Date, church.Organized_by\nFROM church;",
       "trace": [
         {
           "tool": "check",
@@ -2441,44 +2435,6 @@
             "SELECT Name, Open_Date, Organized_by FROM church;",
             "SELECT Name, Open_Date, Organized_by FROM church;"
           ]
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT Name, Open_Date, Organized_by FROM church;",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Name",
-              "Open_Date",
-              "Organized_by"
-            ],
-            "rows": [
-              [
-                "Pure Church of Christ",
-                1831,
-                "Wycam Clark"
-              ],
-              [
-                "Church of Jesus Christ, the Bride, the Lamb's Wife",
-                1840,
-                "George M. Hinkle"
-              ],
-              [
-                "Church of Christ",
-                1842,
-                "Hiram Page"
-              ],
-              [
-                "True Church of Jesus Christ of Latter Day Saints",
-                1844,
-                "William Law"
-              ]
-            ],
-            "row_count": 4,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
         },
         {
           "tool": "schema",
@@ -2605,10 +2561,10 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT Name, Open_Date, Organized_by FROM church;"
+          "sql": "SELECT church.Name, church.Open_Date, church.Organized_by\nFROM church;"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-60551b2217de7d97",
@@ -2809,7 +2765,7 @@
     },
     {
       "id": "validation-52bfe326b751abaf",
-      "sql": "SELECT \"Financial_Transactions\".\"transaction_type\", SUM(\"Financial_Transactions\".\"transaction_amount\") FROM Financial_Transactions GROUP BY transaction_type",
+      "sql": "SELECT transaction_type, SUM(transaction_amount) FROM financial_transactions GROUP BY transaction_type",
       "trace": [
         {
           "tool": "check",
@@ -3295,12 +3251,12 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"Financial_Transactions\".\"transaction_type\", SUM(\"Financial_Transactions\".\"transaction_amount\") FROM Financial_Transactions GROUP BY transaction_type",
+          "sql": "SELECT transaction_type, SUM(transaction_amount) FROM financial_transactions GROUP BY transaction_type",
           "observation": {
             "ok": true,
             "columns": [
               "transaction_type",
-              "SUM(\"Financial_Transactions\".\"transaction_amount\")"
+              "SUM(transaction_amount)"
             ],
             "rows": [],
             "row_count": 0,
@@ -3311,14 +3267,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT \"Financial_Transactions\".\"transaction_type\", SUM(\"Financial_Transactions\".\"transaction_amount\") FROM Financial_Transactions GROUP BY transaction_type"
+          "sql": "SELECT transaction_type, SUM(transaction_amount) FROM financial_transactions GROUP BY transaction_type"
         }
       ],
       "tool_calls": 4
     },
     {
       "id": "validation-9a3d5d1c1dfe328b",
-      "sql": "SELECT CMI_Cross_References.source_system_code, Customer_Master_Index.master_customer_id, Parking_Fines.council_tax_id FROM Parking_Fines JOIN CMI_Cross_References ON Parking_Fines.cmi_cross_ref_id = CMI_Cross_References.cmi_cross_ref_id JOIN Customer_Master_Index ON CMI_Cross_References.master_customer_id = Customer_Master_Index.master_customer_id",
+      "sql": "SELECT t1.source_system_code, t1.master_customer_id, t2.council_tax_id FROM cmi_cross_references AS t1 JOIN parking_fines AS t2 ON t1.cmi_cross_ref_id = t2.cmi_cross_ref_id",
       "trace": [
         {
           "tool": "check",
@@ -3559,8 +3515,24 @@
           ]
         },
         {
+          "tool": "execute",
+          "sql": "SELECT k, v, s FROM (SELECT * FROM (SELECT DISTINCT 0 AS k, \"source_system_code\" AS v, CASE WHEN lower(\"source_system_code\") IN ('fine', 'm.a.', 'm.s.', 'ma', 'master', 'ms', 'related', 'taxes', 'wat') THEN 3 ELSE 2 END AS s FROM \"CMI_Cross_References\" WHERE typeof(\"source_system_code\")='text' AND length(\"source_system_code\")<=60 AND (lower(\"source_system_code\") IN ('fine', 'm.a.', 'm.s.', 'ma', 'master', 'ms', 'related', 'taxes', 'wat') OR instr(lower(\"source_system_code\"), 'master') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 1 AS k, \"cmi_details\" AS v, CASE WHEN lower(\"cmi_details\") IN ('fine', 'm.a.', 'm.s.', 'ma', 'master', 'ms', 'related', 'taxes', 'wat') THEN 3 ELSE 2 END AS s FROM \"Customer_Master_Index\" WHERE typeof(\"cmi_details\")='text' AND length(\"cmi_details\")<=60 AND (lower(\"cmi_details\") IN ('fine', 'm.a.', 'm.s.', 'ma', 'master', 'ms', 'related', 'taxes', 'wat') OR instr(lower(\"cmi_details\"), 'master') > 0) LIMIT 2)) ORDER BY s DESC, k LIMIT 8",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "k",
+              "v",
+              "s"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null
+          }
+        },
+        {
           "tool": "check",
-          "sql": "SELECT CMI_Cross_References.source_system_code, Customer_Master_Index.master_customer_id, Parking_Fines.council_tax_id FROM Parking_Fines JOIN CMI_Cross_References ON Parking_Fines.cmi_cross_ref_id = CMI_Cross_References.cmi_cross_ref_id JOIN Customer_Master_Index ON CMI_Cross_References.master_customer_id = Customer_Master_Index.master_customer_id",
+          "sql": "SELECT t1.source_system_code, t1.master_customer_id, t2.council_tax_id FROM cmi_cross_references AS t1 JOIN parking_fines AS t2 ON t1.cmi_cross_ref_id = t2.cmi_cross_ref_id",
           "observation": {
             "ok": true,
             "columns": [
@@ -3577,14 +3549,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT CMI_Cross_References.source_system_code, Customer_Master_Index.master_customer_id, Parking_Fines.council_tax_id FROM Parking_Fines JOIN CMI_Cross_References ON Parking_Fines.cmi_cross_ref_id = CMI_Cross_References.cmi_cross_ref_id JOIN Customer_Master_Index ON CMI_Cross_References.master_customer_id = Customer_Master_Index.master_customer_id"
+          "sql": "SELECT t1.source_system_code, t1.master_customer_id, t2.council_tax_id FROM cmi_cross_references AS t1 JOIN parking_fines AS t2 ON t1.cmi_cross_ref_id = t2.cmi_cross_ref_id"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-fa96b1ccd568803a",
-      "sql": "SELECT Customers.good_or_bad_customer FROM Customers WHERE coupon_id IN (SELECT coupon_id FROM Discount_Coupons WHERE coupon_amount = 500) GROUP BY good_or_bad_customer",
+      "sql": "SELECT t1.good_or_bad_customer FROM customers AS t1 JOIN discount_coupons AS t2 ON t1.coupon_id = t2.coupon_id WHERE t2.coupon_amount = 500",
       "trace": [
         {
           "tool": "check",
@@ -4016,37 +3988,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT Customers.good_or_bad_customer FROM Customers WHERE coupon_id IN (SELECT coupon_id FROM Discount_Coupons WHERE coupon_amount = 500) GROUP BY good_or_bad_customer",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "good_or_bad_customer"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT good_or_bad_customer FROM Customers WHERE coupon_id = 500",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "good_or_bad_customer"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT good_or_bad_customer FROM Customers WHERE coupon_id = 1000",
+          "sql": "SELECT t1.good_or_bad_customer FROM customers AS t1 JOIN discount_coupons AS t2 ON t1.coupon_id = t2.coupon_id WHERE t2.coupon_amount = 500",
           "observation": {
             "ok": true,
             "columns": [
@@ -4061,14 +4003,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT Customers.good_or_bad_customer FROM Customers WHERE coupon_id IN (SELECT coupon_id FROM Discount_Coupons WHERE coupon_amount = 500) GROUP BY good_or_bad_customer"
+          "sql": "SELECT t1.good_or_bad_customer FROM customers AS t1 JOIN discount_coupons AS t2 ON t1.coupon_id = t2.coupon_id WHERE t2.coupon_amount = 500"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 6
     },
     {
       "id": "validation-536cac19f45fc4fc",
-      "sql": "SELECT DISTINCT mill.type\nFROM mill\nJOIN architect ON mill.architect_id = architect.id\nWHERE architect.nationality IN ('American', 'Canadian');",
+      "sql": "SELECT DISTINCT t1.type FROM mill AS t1 JOIN architect AS t2 ON t1.architect_id = t2.id WHERE LOWER(t2.nationality) = LOWER('American') OR LOWER(t2.nationality) = LOWER('Canadian')",
       "trace": [
         {
           "tool": "check",
@@ -4262,35 +4204,41 @@
           }
         },
         {
-          "tool": "execute",
-          "sql": "SELECT DISTINCT nationality FROM architect WHERE nationality IS NOT NULL LIMIT 15",
+          "tool": "check",
+          "sql": "SELECT DISTINCT t1.type FROM mill AS t1 JOIN architect AS t2 ON t1.architect_id = t2.id WHERE t2.nationality = 'American' OR t2.nationality = 'Canadian'",
           "observation": {
             "ok": true,
             "columns": [
-              "nationality"
+              "type"
             ],
-            "rows": [
-              [
-                "Iraqi, British"
-              ],
-              [
-                "German, American"
-              ],
-              [
-                "Swiss, French"
-              ]
-            ],
-            "row_count": 3,
+            "rows": [],
+            "row_count": 0,
             "truncated": false,
-            "error": null
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT DISTINCT t1.type FROM mill AS t1 JOIN architect AS t2 ON t1.architect_id = t2.id WHERE LOWER(t2.nationality) = LOWER('American') OR LOWER(t2.nationality) = LOWER('Canadian')",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "type"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
           }
         },
         {
           "tool": "submit",
-          "sql": "SELECT DISTINCT mill.type\nFROM mill\nJOIN architect ON mill.architect_id = architect.id\nWHERE architect.nationality IN ('American', 'Canadian');"
+          "sql": "SELECT DISTINCT t1.type FROM mill AS t1 JOIN architect AS t2 ON t1.architect_id = t2.id WHERE LOWER(t2.nationality) = LOWER('American') OR LOWER(t2.nationality) = LOWER('Canadian')"
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 7
     },
     {
       "id": "validation-6ff42b00b3afd128",
@@ -4937,7 +4885,7 @@
     },
     {
       "id": "validation-1b6e5a6dd2d6aa32",
-      "sql": "SELECT AVG(T2.duration) AS average_song_duration FROM song AS T1 JOIN files AS T2 ON T1.f_id = T2.f_id WHERE T2.formats LIKE '%mp3%' AND T1.resolution < 800",
+      "sql": "SELECT AVG(t1.duration) FROM files AS t1 JOIN song AS t2 ON t1.f_id = t2.f_id WHERE t1.formats = 'mp3' AND t2.resolution < 800",
       "trace": [
         {
           "tool": "check",
@@ -5164,12 +5112,34 @@
           ]
         },
         {
-          "tool": "check",
-          "sql": "SELECT AVG(T2.duration) AS average_song_duration FROM song AS T1 JOIN files AS T2 ON T1.f_id = T2.f_id WHERE T2.formats LIKE '%mp3%' AND T1.resolution < 800",
+          "tool": "execute",
+          "sql": "SELECT k, v, s FROM (SELECT * FROM (SELECT DISTINCT 0 AS k, \"formats\" AS v, CASE WHEN lower(\"formats\") IN ('format', 'mp3', 'songs') THEN 3 ELSE 2 END AS s FROM \"files\" WHERE typeof(\"formats\")='text' AND length(\"formats\")<=60 AND (lower(\"formats\") IN ('format', 'mp3', 'songs')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 1 AS k, \"artist_name\" AS v, CASE WHEN lower(\"artist_name\") IN ('format', 'mp3', 'songs') THEN 3 ELSE 2 END AS s FROM \"song\" WHERE typeof(\"artist_name\")='text' AND length(\"artist_name\")<=60 AND (lower(\"artist_name\") IN ('format', 'mp3', 'songs')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 2 AS k, \"country\" AS v, CASE WHEN lower(\"country\") IN ('format', 'mp3', 'songs') THEN 3 ELSE 2 END AS s FROM \"song\" WHERE typeof(\"country\")='text' AND length(\"country\")<=60 AND (lower(\"country\") IN ('format', 'mp3', 'songs')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 3 AS k, \"languages\" AS v, CASE WHEN lower(\"languages\") IN ('format', 'mp3', 'songs') THEN 3 ELSE 2 END AS s FROM \"song\" WHERE typeof(\"languages\")='text' AND length(\"languages\")<=60 AND (lower(\"languages\") IN ('format', 'mp3', 'songs')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 4 AS k, \"duration\" AS v, CASE WHEN lower(\"duration\") IN ('format', 'mp3', 'songs') THEN 3 ELSE 2 END AS s FROM \"files\" WHERE typeof(\"duration\")='text' AND length(\"duration\")<=60 AND (lower(\"duration\") IN ('format', 'mp3', 'songs')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 5 AS k, \"artist_name\" AS v, CASE WHEN lower(\"artist_name\") IN ('format', 'mp3', 'songs') THEN 3 ELSE 2 END AS s FROM \"files\" WHERE typeof(\"artist_name\")='text' AND length(\"artist_name\")<=60 AND (lower(\"artist_name\") IN ('format', 'mp3', 'songs')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 6 AS k, \"genre_is\" AS v, CASE WHEN lower(\"genre_is\") IN ('format', 'mp3', 'songs') THEN 3 ELSE 2 END AS s FROM \"song\" WHERE typeof(\"genre_is\")='text' AND length(\"genre_is\")<=60 AND (lower(\"genre_is\") IN ('format', 'mp3', 'songs')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 7 AS k, \"releasedate\" AS v, CASE WHEN lower(\"releasedate\") IN ('format', 'mp3', 'songs') THEN 3 ELSE 2 END AS s FROM \"song\" WHERE typeof(\"releasedate\")='text' AND length(\"releasedate\")<=60 AND (lower(\"releasedate\") IN ('format', 'mp3', 'songs')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 8 AS k, \"file_size\" AS v, CASE WHEN lower(\"file_size\") IN ('format', 'mp3', 'songs') THEN 3 ELSE 2 END AS s FROM \"files\" WHERE typeof(\"file_size\")='text' AND length(\"file_size\")<=60 AND (lower(\"file_size\") IN ('format', 'mp3', 'songs')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 9 AS k, \"country\" AS v, CASE WHEN lower(\"country\") IN ('format', 'mp3', 'songs') THEN 3 ELSE 2 END AS s FROM \"artist\" WHERE typeof(\"country\")='text' AND length(\"country\")<=60 AND (lower(\"country\") IN ('format', 'mp3', 'songs')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 10 AS k, \"gender\" AS v, CASE WHEN lower(\"gender\") IN ('format', 'mp3', 'songs') THEN 3 ELSE 2 END AS s FROM \"artist\" WHERE typeof(\"gender\")='text' AND length(\"gender\")<=60 AND (lower(\"gender\") IN ('format', 'mp3', 'songs')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 11 AS k, \"preferred_genre\" AS v, CASE WHEN lower(\"preferred_genre\") IN ('format', 'mp3', 'songs') THEN 3 ELSE 2 END AS s FROM \"artist\" WHERE typeof(\"preferred_genre\")='text' AND length(\"preferred_genre\")<=60 AND (lower(\"preferred_genre\") IN ('format', 'mp3', 'songs')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 12 AS k, \"most_popular_in\" AS v, CASE WHEN lower(\"most_popular_in\") IN ('format', 'mp3', 'songs') THEN 3 ELSE 2 END AS s FROM \"genre\" WHERE typeof(\"most_popular_in\")='text' AND length(\"most_popular_in\")<=60 AND (lower(\"most_popular_in\") IN ('format', 'mp3', 'songs')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 13 AS k, \"rating\" AS v, CASE WHEN lower(\"rating\") IN ('format', 'mp3', 'songs') THEN 3 ELSE 2 END AS s FROM \"genre\" WHERE typeof(\"rating\")='text' AND length(\"rating\")<=60 AND (lower(\"rating\") IN ('format', 'mp3', 'songs')) LIMIT 2)) ORDER BY s DESC, k LIMIT 8",
           "observation": {
             "ok": true,
             "columns": [
-              "average_song_duration"
+              "k",
+              "v",
+              "s"
+            ],
+            "rows": [
+              [
+                0,
+                "mp3",
+                3
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT AVG(t1.duration) FROM files AS t1 JOIN song AS t2 ON t1.f_id = t2.f_id WHERE t1.formats = 'mp3' AND t2.resolution < 800",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "AVG(t1.duration)"
             ],
             "rows": [
               [
@@ -5184,10 +5154,10 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT AVG(T2.duration) AS average_song_duration FROM song AS T1 JOIN files AS T2 ON T1.f_id = T2.f_id WHERE T2.formats LIKE '%mp3%' AND T1.resolution < 800"
+          "sql": "SELECT AVG(t1.duration) FROM files AS t1 JOIN song AS t2 ON t1.f_id = t2.f_id WHERE t1.formats = 'mp3' AND t2.resolution < 800"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-b21ef0b87ce0afd3",
@@ -5343,7 +5313,7 @@
     },
     {
       "id": "validation-ab68d815813fb4b7",
-      "sql": "SELECT editor.Name\nFROM editor\nJOIN journal_committee ON editor.Editor_ID = journal_committee.Editor_ID\nJOIN journal ON journal_committee.Journal_ID = journal.Journal_ID\nWHERE journal.Sales > 3000;",
+      "sql": "SELECT t2.name FROM journal_committee AS t1 JOIN editor AS t2 ON t1.editor_id = t2.editor_id JOIN journal AS t3 ON t1.journal_id = t3.journal_id WHERE t3.sales > 3000",
       "trace": [
         {
           "tool": "check",
@@ -5488,6 +5458,25 @@
         },
         {
           "tool": "check",
+          "sql": "SELECT t2.name FROM journal_committee AS t1 JOIN editor AS t2 ON t1.editor_id = t2.editor_id JOIN journal AS t3 ON t1.journal_id = t3.journal_id WHERE t3.sales > 3000",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Name"
+            ],
+            "rows": [
+              [
+                "Kamila Porczyk"
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
           "sql": "SELECT \"editor\".\"Name\" FROM \"journal_committee\" JOIN \"editor\" ON \"journal_committee\".\"Editor_ID\" = \"editor\".\"Editor_ID\" GROUP BY \"journal_committee\".\"Editor_ID\" HAVING COUNT(*) > 3000",
           "observation": {
             "ok": true,
@@ -5503,10 +5492,10 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT editor.Name\nFROM editor\nJOIN journal_committee ON editor.Editor_ID = journal_committee.Editor_ID\nJOIN journal ON journal_committee.Journal_ID = journal.Journal_ID\nWHERE journal.Sales > 3000;"
+          "sql": "SELECT t2.name FROM journal_committee AS t1 JOIN editor AS t2 ON t1.editor_id = t2.editor_id JOIN journal AS t3 ON t1.journal_id = t3.journal_id WHERE t3.sales > 3000"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-2feff7a83ef167ff",
@@ -6102,7 +6091,7 @@
     },
     {
       "id": "validation-0e21eef6ed8ada4e",
-      "sql": "SELECT company.Name, people.Name\nFROM company\nJOIN employment ON company.Company_ID = employment.Company_ID\nJOIN people ON employment.People_ID = people.People_ID",
+      "sql": "SELECT t3.name, t2.name FROM employment AS t1 JOIN people AS t2 ON t1.people_id = t2.people_id JOIN company AS t3 ON t1.company_id = t3.company_id",
       "trace": [
         {
           "tool": "check",
@@ -6292,15 +6281,31 @@
           ]
         },
         {
+          "tool": "check",
+          "sql": "SELECT t3.name, t2.name FROM employment AS t1 JOIN people AS t2 ON t1.people_id = t2.people_id JOIN company AS t3 ON t1.company_id = t3.company_id",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Name",
+              "Name"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT company.Name, people.Name\nFROM company\nJOIN employment ON company.Company_ID = employment.Company_ID\nJOIN people ON employment.People_ID = people.People_ID"
+          "sql": "SELECT t3.name, t2.name FROM employment AS t1 JOIN people AS t2 ON t1.people_id = t2.people_id JOIN company AS t3 ON t1.company_id = t3.company_id"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-de306200a6efff23",
-      "sql": "SELECT Rating FROM Restaurant WHERE LOWER(ResName) = LOWER('Subway')",
+      "sql": "SELECT rating FROM restaurant WHERE LOWER(resname) = LOWER('Subway')",
       "trace": [
         {
           "tool": "check",
@@ -6541,32 +6546,8 @@
           }
         },
         {
-          "tool": "retrieve",
-          "query": "What is the rating of the restaurant Subway? SELECT Restaurant.Rating FROM Restaurant WHERE ResID = (SELECT ResID FROM Restaurant_Type WHERE ResTypeDescription = 'Subway');",
-          "observation": [
-            {
-              "id": "train-2f4aae5c00c66e40",
-              "question": "For any rating where the name of reviewer is the same as the director of the movie, return the reviewer name, movie title, and number of stars.",
-              "issue_sql": "SELECT r.name, m.title, r.stars\nFROM Reviewer r\nJOIN Rating rR ON r.rID = rR.rID\nJOIN Movie m ON r.mID = m.mID\nWHERE r.name = m.director;",
-              "gold_sql": "SELECT DISTINCT T3.name ,  T2.title ,  T1.stars FROM Rating AS T1 JOIN Movie AS T2 ON T1.mID  =  T2.mID JOIN Reviewer AS T3 ON T1.rID  =  T3.rID WHERE T2.director  =  T3.name"
-            },
-            {
-              "id": "train-b74a718b452e7047",
-              "question": "What are the names of all movies that were created after the most recent Steven Spielberg film?",
-              "issue_sql": "SELECT m.title\nFROM Movie m\nJOIN Rating r ON m.mID = r.mID\nWHERE r.ratingDate > (\n    SELECT MAX(ratingDate) FROM Rating r\n    WHERE r.stars > 9\n)\nAND m.director = 'Steven Spielberg';",
-              "gold_sql": "SELECT title FROM Movie WHERE YEAR  >  (SELECT max(YEAR) FROM Movie WHERE director  =  \"Steven Spielberg\")"
-            },
-            {
-              "id": "train-b1ceacaa0b42325a",
-              "question": "For each director who directed more than one movie, what are the titles and dates of release for all those movies?",
-              "issue_sql": "SELECT m.title, r.ratingDate\nFROM Movie m\nJOIN Rating r ON m.mID = r.mID\nWHERE r.director IS NOT NULL\nGROUP BY m.mID, m.title, r.ratingDate\nHAVING r.director IS NOT NULL AND r.director != 'NULL'\nORDER BY m.title, r.ratingDate;",
-              "gold_sql": "SELECT T1.title ,  T1.year FROM Movie AS T1 JOIN Movie AS T2 ON T1.director  =  T2.director WHERE T1.title != T2.title"
-            }
-          ]
-        },
-        {
           "tool": "check",
-          "sql": "SELECT Rating FROM Restaurant WHERE ResName = 'Subway'",
+          "sql": "SELECT rating FROM restaurant WHERE resname = 'Subway'",
           "observation": {
             "ok": true,
             "columns": [
@@ -6581,7 +6562,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT Rating FROM Restaurant WHERE LOWER(ResName) = LOWER('Subway')",
+          "sql": "SELECT rating FROM restaurant WHERE LOWER(resname) = LOWER('Subway')",
           "observation": {
             "ok": true,
             "columns": [
@@ -6596,10 +6577,10 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT Rating FROM Restaurant WHERE LOWER(ResName) = LOWER('Subway')"
+          "sql": "SELECT rating FROM restaurant WHERE LOWER(resname) = LOWER('Subway')"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 7
     },
     {
       "id": "validation-ca9775c857b7431d",
@@ -7384,7 +7365,7 @@
     },
     {
       "id": "validation-61511bf35997c117",
-      "sql": "SELECT DISTINCT c.Name FROM country AS c WHERE NOT c.Languages LIKE '%German%'",
+      "sql": "SELECT name FROM country WHERE languages <> 'German'",
       "trace": [
         {
           "tool": "check",
@@ -7537,8 +7518,30 @@
           ]
         },
         {
+          "tool": "execute",
+          "sql": "SELECT k, v, s FROM (SELECT * FROM (SELECT DISTINCT 0 AS k, \"Languages\" AS v, CASE WHEN lower(\"Languages\") IN ('countries', 'german', 'language') THEN 3 ELSE 2 END AS s FROM \"country\" WHERE typeof(\"Languages\")='text' AND length(\"Languages\")<=60 AND (lower(\"Languages\") IN ('countries', 'german', 'language') OR instr(lower(\"Languages\"), 'german') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 1 AS k, \"Name\" AS v, CASE WHEN lower(\"Name\") IN ('countries', 'german', 'language') THEN 3 ELSE 2 END AS s FROM \"country\" WHERE typeof(\"Name\")='text' AND length(\"Name\")<=60 AND (lower(\"Name\") IN ('countries', 'german', 'language') OR instr(lower(\"Name\"), 'german') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 2 AS k, \"Name\" AS v, CASE WHEN lower(\"Name\") IN ('countries', 'german', 'language') THEN 3 ELSE 2 END AS s FROM \"roller_coaster\" WHERE typeof(\"Name\")='text' AND length(\"Name\")<=60 AND (lower(\"Name\") IN ('countries', 'german', 'language') OR instr(lower(\"Name\"), 'german') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 3 AS k, \"Status\" AS v, CASE WHEN lower(\"Status\") IN ('countries', 'german', 'language') THEN 3 ELSE 2 END AS s FROM \"roller_coaster\" WHERE typeof(\"Status\")='text' AND length(\"Status\")<=60 AND (lower(\"Status\") IN ('countries', 'german', 'language') OR instr(lower(\"Status\"), 'german') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 4 AS k, \"Opened\" AS v, CASE WHEN lower(\"Opened\") IN ('countries', 'german', 'language') THEN 3 ELSE 2 END AS s FROM \"roller_coaster\" WHERE typeof(\"Opened\")='text' AND length(\"Opened\")<=60 AND (lower(\"Opened\") IN ('countries', 'german', 'language') OR instr(lower(\"Opened\"), 'german') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 5 AS k, \"Park\" AS v, CASE WHEN lower(\"Park\") IN ('countries', 'german', 'language') THEN 3 ELSE 2 END AS s FROM \"roller_coaster\" WHERE typeof(\"Park\")='text' AND length(\"Park\")<=60 AND (lower(\"Park\") IN ('countries', 'german', 'language') OR instr(lower(\"Park\"), 'german') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 6 AS k, \"Speed\" AS v, CASE WHEN lower(\"Speed\") IN ('countries', 'german', 'language') THEN 3 ELSE 2 END AS s FROM \"roller_coaster\" WHERE typeof(\"Speed\")='text' AND length(\"Speed\")<=60 AND (lower(\"Speed\") IN ('countries', 'german', 'language') OR instr(lower(\"Speed\"), 'german') > 0) LIMIT 2)) ORDER BY s DESC, k LIMIT 8",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "k",
+              "v",
+              "s"
+            ],
+            "rows": [
+              [
+                0,
+                "German",
+                3
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null
+          }
+        },
+        {
           "tool": "check",
-          "sql": "SELECT DISTINCT c.Name FROM country AS c WHERE NOT c.Languages LIKE '%German%'",
+          "sql": "SELECT name FROM country WHERE languages <> 'German'",
           "observation": {
             "ok": true,
             "columns": [
@@ -7552,11 +7555,49 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT c.Name FROM country AS c EXCEPT SELECT DISTINCT c.Name FROM country AS c JOIN roller_coaster AS rc ON c.Country_ID = rc.Country_ID WHERE NOT c.Languages LIKE '%German%'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Name"
+            ],
+            "rows": [
+              [
+                "Austria"
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT DISTINCT Name FROM roller_coaster WHERE Country_ID = (SELECT Country_ID FROM country WHERE NOT Name IN ('German'))",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Name"
+            ],
+            "rows": [
+              [
+                "Boardwalk Bullet"
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT c.Name FROM country AS c WHERE NOT c.Languages LIKE '%German%'"
+          "sql": "SELECT name FROM country WHERE languages <> 'German'"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 8
     },
     {
       "id": "validation-c1adc4cfbb04e562",
@@ -7752,7 +7793,7 @@
     },
     {
       "id": "validation-f1a67e3024ea10f2",
-      "sql": "SELECT COUNT(DISTINCT b.Program_ID) AS distinct_programs FROM broadcast AS b WHERE b.Time_of_day = 'Night'",
+      "sql": "SELECT COUNT(DISTINCT \"broadcast\".\"Program_ID\") FROM broadcast WHERE time_of_day = 'Night'",
       "trace": [
         {
           "tool": "check",
@@ -7971,12 +8012,53 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT COUNT(DISTINCT b.Program_ID) AS distinct_programs FROM broadcast AS b WHERE b.Time_of_day = 'Night'",
+          "tool": "execute",
+          "sql": "SELECT k, v, s FROM (SELECT * FROM (SELECT DISTINCT 0 AS k, \"Time_of_day\" AS v, CASE WHEN lower(\"Time_of_day\") IN ('night', 'programs') THEN 3 ELSE 2 END AS s FROM \"broadcast\" WHERE typeof(\"Time_of_day\")='text' AND length(\"Time_of_day\")<=60 AND (lower(\"Time_of_day\") IN ('night', 'programs') OR instr(lower(\"Time_of_day\"), 'night') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 1 AS k, \"Name\" AS v, CASE WHEN lower(\"Name\") IN ('night', 'programs') THEN 3 ELSE 2 END AS s FROM \"channel\" WHERE typeof(\"Name\")='text' AND length(\"Name\")<=60 AND (lower(\"Name\") IN ('night', 'programs') OR instr(lower(\"Name\"), 'night') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 2 AS k, \"Name\" AS v, CASE WHEN lower(\"Name\") IN ('night', 'programs') THEN 3 ELSE 2 END AS s FROM \"program\" WHERE typeof(\"Name\")='text' AND length(\"Name\")<=60 AND (lower(\"Name\") IN ('night', 'programs') OR instr(lower(\"Name\"), 'night') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 3 AS k, \"Owner\" AS v, CASE WHEN lower(\"Owner\") IN ('night', 'programs') THEN 3 ELSE 2 END AS s FROM \"channel\" WHERE typeof(\"Owner\")='text' AND length(\"Owner\")<=60 AND (lower(\"Owner\") IN ('night', 'programs') OR instr(lower(\"Owner\"), 'night') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 4 AS k, \"Origin\" AS v, CASE WHEN lower(\"Origin\") IN ('night', 'programs') THEN 3 ELSE 2 END AS s FROM \"program\" WHERE typeof(\"Origin\")='text' AND length(\"Origin\")<=60 AND (lower(\"Origin\") IN ('night', 'programs') OR instr(lower(\"Origin\"), 'night') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 5 AS k, \"Owner\" AS v, CASE WHEN lower(\"Owner\") IN ('night', 'programs') THEN 3 ELSE 2 END AS s FROM \"program\" WHERE typeof(\"Owner\")='text' AND length(\"Owner\")<=60 AND (lower(\"Owner\") IN ('night', 'programs') OR instr(lower(\"Owner\"), 'night') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 6 AS k, \"Date\" AS v, CASE WHEN lower(\"Date\") IN ('night', 'programs') THEN 3 ELSE 2 END AS s FROM \"broadcast_share\" WHERE typeof(\"Date\")='text' AND length(\"Date\")<=60 AND (lower(\"Date\") IN ('night', 'programs') OR instr(lower(\"Date\"), 'night') > 0) LIMIT 2)) ORDER BY s DESC, k LIMIT 8",
           "observation": {
             "ok": true,
             "columns": [
-              "distinct_programs"
+              "k",
+              "v",
+              "s"
+            ],
+            "rows": [
+              [
+                0,
+                "Night",
+                3
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT COUNT(DISTINCT program_id) FROM broadcast WHERE time_of_day = 'Night'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "COUNT(DISTINCT program_id)"
+            ],
+            "rows": [
+              [
+                1
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT COUNT(DISTINCT \"broadcast\".\"Program_ID\") FROM broadcast WHERE time_of_day = 'Night'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "COUNT(DISTINCT \"broadcast\".\"Program_ID\")"
             ],
             "rows": [
               [
@@ -7991,14 +8073,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT COUNT(DISTINCT b.Program_ID) AS distinct_programs FROM broadcast AS b WHERE b.Time_of_day = 'Night'"
+          "sql": "SELECT COUNT(DISTINCT \"broadcast\".\"Program_ID\") FROM broadcast WHERE time_of_day = 'Night'"
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 8
     },
     {
       "id": "validation-ed6f64d1f362df5a",
-      "sql": "SELECT COUNT(DISTINCT Customers.payment_method)\nFROM Customers;",
+      "sql": "SELECT COUNT(DISTINCT \"customers\".\"payment_method\") FROM customers",
       "trace": [
         {
           "tool": "check",
@@ -8501,15 +8583,53 @@
           ]
         },
         {
+          "tool": "check",
+          "sql": "SELECT COUNT(DISTINCT payment_method) FROM customers",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "COUNT(DISTINCT payment_method)"
+            ],
+            "rows": [
+              [
+                4
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT COUNT(DISTINCT \"customers\".\"payment_method\") FROM customers",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "COUNT(DISTINCT \"customers\".\"payment_method\")"
+            ],
+            "rows": [
+              [
+                4
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT COUNT(DISTINCT Customers.payment_method)\nFROM Customers;"
+          "sql": "SELECT COUNT(DISTINCT \"customers\".\"payment_method\") FROM customers"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 5
     },
     {
       "id": "validation-fad437395e6b6486",
-      "sql": "SELECT Name\nFROM church\nORDER BY Open_Date DESC;",
+      "sql": "SELECT church.Name\nFROM church\nORDER BY church.Open_Date DESC;",
       "trace": [
         {
           "tool": "check",
@@ -8547,34 +8667,6 @@
             "SELECT Name\nFROM church\nORDER BY Open_Date DESC;",
             "SELECT Name\nFROM church\nORDER BY Open_Date DESC;"
           ]
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT Name\nFROM church\nORDER BY Open_Date DESC;",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Name"
-            ],
-            "rows": [
-              [
-                "True Church of Jesus Christ of Latter Day Saints"
-              ],
-              [
-                "Church of Christ"
-              ],
-              [
-                "Church of Jesus Christ, the Bride, the Lamb's Wife"
-              ],
-              [
-                "Pure Church of Christ"
-              ]
-            ],
-            "row_count": 4,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
         },
         {
           "tool": "schema",
@@ -8701,14 +8793,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT Name\nFROM church\nORDER BY Open_Date DESC;"
+          "sql": "SELECT church.Name\nFROM church\nORDER BY church.Open_Date DESC;"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-30b61a74da23f747",
-      "sql": "SELECT movie.Title, book_club.Book_Title FROM movie JOIN culture_company ON movie.movie_id = culture_company.movie_id JOIN book_club ON culture_company.book_club_id = book_club.book_club_id WHERE LOWER(culture_company.Incorporated_in) = LOWER('China')",
+      "sql": "SELECT t1.title, t3.book_title FROM movie AS t1 JOIN culture_company AS t2 ON t1.movie_id = t2.movie_id JOIN book_club AS t3 ON t3.book_club_id = t2.book_club_id WHERE t2.incorporated_in = 'China'",
       "trace": [
         {
           "tool": "check",
@@ -8933,7 +9025,23 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT movie.Title, book_club.Book_Title FROM movie JOIN culture_company ON movie.movie_id = culture_company.movie_id JOIN book_club ON culture_company.book_club_id = book_club.book_club_id WHERE LOWER(culture_company.Incorporated_in) = LOWER('China')",
+          "sql": "SELECT t1.title, t3.book_title FROM movie AS t1 JOIN culture_company AS t2 ON t1.movie_id = t2.movie_id JOIN book_club AS t3 ON t3.book_club_id = t2.book_club_id WHERE t2.incorporated_in = 'China'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Title",
+              "Book_Title"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT t1.title, t3.book_title FROM movie AS t1 JOIN culture_company AS t2 ON t1.movie_id = t2.movie_id JOIN book_club AS t3 ON t3.book_club_id = t2.book_club_id WHERE t2.company_name = 'China'",
           "observation": {
             "ok": true,
             "columns": [
@@ -8949,14 +9057,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT movie.Title, book_club.Book_Title FROM movie JOIN culture_company ON movie.movie_id = culture_company.movie_id JOIN book_club ON culture_company.book_club_id = book_club.book_club_id WHERE LOWER(culture_company.Incorporated_in) = LOWER('China')"
+          "sql": "SELECT t1.title, t3.book_title FROM movie AS t1 JOIN culture_company AS t2 ON t1.movie_id = t2.movie_id JOIN book_club AS t3 ON t3.book_club_id = t2.book_club_id WHERE t2.incorporated_in = 'China'"
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 8
     },
     {
       "id": "validation-889009eee36761d6",
-      "sql": "SELECT transaction_id FROM Financial_transactions WHERE transaction_amount > (SELECT AVG(transaction_amount) FROM Financial_transactions)",
+      "sql": "SELECT transaction_id FROM financial_transactions WHERE transaction_amount > (SELECT AVG(transaction_amount) FROM financial_transactions)",
       "trace": [
         {
           "tool": "check",
@@ -9441,7 +9549,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT transaction_id FROM Financial_transactions WHERE transaction_amount > (SELECT AVG(transaction_amount) FROM Financial_transactions)",
+          "sql": "SELECT transaction_id FROM financial_transactions WHERE transaction_amount > (SELECT AVG(transaction_amount) FROM financial_transactions)",
           "observation": {
             "ok": true,
             "columns": [
@@ -9455,30 +9563,15 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT account_id FROM Financial_transactions WHERE transaction_amount > (SELECT AVG(transaction_amount) FROM Financial_transactions)",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "account_id"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
           "tool": "submit",
-          "sql": "SELECT transaction_id FROM Financial_transactions WHERE transaction_amount > (SELECT AVG(transaction_amount) FROM Financial_transactions)"
+          "sql": "SELECT transaction_id FROM financial_transactions WHERE transaction_amount > (SELECT AVG(transaction_amount) FROM financial_transactions)"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 4
     },
     {
       "id": "validation-3625496ea0b7be64",
-      "sql": "SELECT DISTINCT CMI_Cross_References.source_system_code FROM CMI_Cross_References JOIN Customer_Master_Index ON CMI_Cross_References.master_customer_id = Customer_Master_Index.master_customer_id WHERE LOWER(Customer_Master_Index.cmi_details) = LOWER('Gottlieb, Becker and Wyman')",
+      "sql": "SELECT DISTINCT t2.source_system_code FROM customer_master_index AS t1 JOIN cmi_cross_references AS t2 ON t1.master_customer_id = t2.master_customer_id WHERE LOWER(t1.cmi_details) = LOWER('Gottlieb, Becker and Wyman')",
       "trace": [
         {
           "tool": "check",
@@ -9735,7 +9828,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT source_system_code FROM CMI_Cross_References WHERE master_customer_id = 'Gottlieb, Becker and Wyman'",
+          "sql": "SELECT DISTINCT t2.source_system_code FROM customer_master_index AS t1 JOIN cmi_cross_references AS t2 ON t1.master_customer_id = t2.master_customer_id WHERE t1.cmi_details = 'Gottlieb, Becker and Wyman'",
           "observation": {
             "ok": true,
             "columns": [
@@ -9750,22 +9843,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT source_system_code FROM CMI_Cross_References WHERE master_customer_id = 'Gottlieb, Becker and Wyman'",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "source_system_code"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT DISTINCT CMI_Cross_References.source_system_code FROM CMI_Cross_References JOIN Customer_Master_Index ON CMI_Cross_References.master_customer_id = Customer_Master_Index.master_customer_id WHERE LOWER(Customer_Master_Index.cmi_details) = LOWER('Gottlieb, Becker and Wyman')",
+          "sql": "SELECT DISTINCT t2.source_system_code FROM customer_master_index AS t1 JOIN cmi_cross_references AS t2 ON t1.master_customer_id = t2.master_customer_id WHERE LOWER(t1.cmi_details) = LOWER('Gottlieb, Becker and Wyman')",
           "observation": {
             "ok": true,
             "columns": [
@@ -9780,14 +9858,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT DISTINCT CMI_Cross_References.source_system_code FROM CMI_Cross_References JOIN Customer_Master_Index ON CMI_Cross_References.master_customer_id = Customer_Master_Index.master_customer_id WHERE LOWER(Customer_Master_Index.cmi_details) = LOWER('Gottlieb, Becker and Wyman')"
+          "sql": "SELECT DISTINCT t2.source_system_code FROM customer_master_index AS t1 JOIN cmi_cross_references AS t2 ON t1.master_customer_id = t2.master_customer_id WHERE LOWER(t1.cmi_details) = LOWER('Gottlieb, Becker and Wyman')"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 7
     },
     {
       "id": "validation-15c0ae475aa5b12c",
-      "sql": "SELECT Customers.customer_id, SUM(Payments.amount_paid) AS total_amount_paid\nFROM Customers\nJOIN Payments ON Customers.customer_id = Payments.customer_id\nGROUP BY Customers.customer_id\nORDER BY total_amount_paid DESC\nLIMIT 1;",
+      "sql": "SELECT customer_id, SUM(\"payments\".\"amount_paid\") FROM payments GROUP BY customer_id ORDER BY SUM(amount_paid) DESC LIMIT 1",
       "trace": [
         {
           "tool": "check",
@@ -10204,28 +10282,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT T1.customer_id, SUM(T2.amount_paid) FROM Customers AS T1 JOIN Payments AS T2 ON T1.customer_id = T2.customer_id GROUP BY T1.customer_id ORDER BY SUM(amount_paid) DESC LIMIT 1",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "customer_id",
-              "SUM(T2.amount_paid)"
-            ],
-            "rows": [
-              [
-                15,
-                464.06
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT customer_id, SUM(amount_paid) FROM Payments GROUP BY customer_id ORDER BY SUM(amount_paid) DESC LIMIT 1",
+          "sql": "SELECT customer_id, SUM(amount_paid) FROM payments GROUP BY customer_id ORDER BY SUM(amount_paid) DESC LIMIT 1",
           "observation": {
             "ok": true,
             "columns": [
@@ -10245,15 +10302,36 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT customer_id, SUM(\"payments\".\"amount_paid\") FROM payments GROUP BY customer_id ORDER BY SUM(amount_paid) DESC LIMIT 1",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "customer_id",
+              "SUM(\"payments\".\"amount_paid\")"
+            ],
+            "rows": [
+              [
+                15,
+                464.06
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT Customers.customer_id, SUM(Payments.amount_paid) AS total_amount_paid\nFROM Customers\nJOIN Payments ON Customers.customer_id = Payments.customer_id\nGROUP BY Customers.customer_id\nORDER BY total_amount_paid DESC\nLIMIT 1;"
+          "sql": "SELECT customer_id, SUM(\"payments\".\"amount_paid\") FROM payments GROUP BY customer_id ORDER BY SUM(amount_paid) DESC LIMIT 1"
         }
       ],
       "tool_calls": 6
     },
     {
       "id": "validation-085ce3159bf51a4d",
-      "sql": "SELECT MAX(bridge.length_meters), architect.name FROM architect JOIN bridge ON architect.id = bridge.architect_id GROUP BY architect.id ORDER BY MAX(bridge.length_meters) DESC LIMIT 1",
+      "sql": "SELECT MAX(t1.length_meters), t2.name FROM bridge AS t1 JOIN architect AS t2 ON t1.architect_id = t2.id",
       "trace": [
         {
           "tool": "check",
@@ -10461,53 +10539,11 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT MAX(bridge.length_meters), architect.name FROM architect JOIN bridge ON architect.id = bridge.architect_id GROUP BY architect.id ORDER BY MAX(bridge.length_meters) DESC LIMIT 1",
+          "sql": "SELECT MAX(t1.length_meters), t2.name FROM bridge AS t1 JOIN architect AS t2 ON t1.architect_id = t2.id",
           "observation": {
             "ok": true,
             "columns": [
-              "MAX(bridge.length_meters)",
-              "name"
-            ],
-            "rows": [
-              [
-                87.0,
-                "Zaha Hadid"
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT MAX(T1.length_meters), T1.name FROM bridge AS T1 JOIN architect AS T2 ON T1.architect_id = T2.id",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "MAX(T1.length_meters)",
-              "name"
-            ],
-            "rows": [
-              [
-                87.0,
-                "Kolob Arch"
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT MAX(T1.length_meters), T2.name FROM bridge AS T1 JOIN architect AS T2 ON T1.architect_id = T2.id",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "MAX(T1.length_meters)",
+              "MAX(t1.length_meters)",
               "name"
             ],
             "rows": [
@@ -10524,10 +10560,10 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT MAX(bridge.length_meters), architect.name FROM architect JOIN bridge ON architect.id = bridge.architect_id GROUP BY architect.id ORDER BY MAX(bridge.length_meters) DESC LIMIT 1"
+          "sql": "SELECT MAX(t1.length_meters), t2.name FROM bridge AS t1 JOIN architect AS t2 ON t1.architect_id = t2.id"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 6
     },
     {
       "id": "validation-5cca36d225fdead7",
@@ -11532,7 +11568,7 @@
     },
     {
       "id": "validation-4b4f8024a5980978",
-      "sql": "SELECT Name\nFROM editor\nWHERE Age > 25;",
+      "sql": "SELECT editor.Name\nFROM editor\nWHERE editor.Age > 25;",
       "trace": [
         {
           "tool": "check",
@@ -11564,28 +11600,6 @@
             "SELECT Name\nFROM editor\nWHERE Age > 25;",
             "SELECT Name\nFROM editor\nWHERE Age > 25;"
           ]
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT Name\nFROM editor\nWHERE Age > 25;",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Name"
-            ],
-            "rows": [
-              [
-                "Kamila Porczyk"
-              ],
-              [
-                "Anna Powierza"
-              ]
-            ],
-            "row_count": 2,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
         },
         {
           "tool": "schema",
@@ -11683,14 +11697,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT Name\nFROM editor\nWHERE Age > 25;"
+          "sql": "SELECT editor.Name\nFROM editor\nWHERE editor.Age > 25;"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-f1ea6b8f0e7f285d",
-      "sql": "SELECT s.student_id, s.middle_name\nFROM Students s\nJOIN Student_Course_Enrolment c ON s.student_id = c.student_id\nGROUP BY s.student_id\nHAVING COUNT(DISTINCT c.course_id) <= 2;",
+      "sql": "SELECT \"t2\".\"student_id\", t2.middle_name FROM student_course_enrolment AS t1 JOIN students AS t2 ON t1.student_id = t2.student_id GROUP BY t1.student_id HAVING COUNT(*) <= 2",
       "trace": [
         {
           "tool": "check",
@@ -11720,22 +11734,6 @@
         {
           "tool": "check",
           "sql": "SELECT s.student_id, s.middle_name\nFROM Students s\nJOIN Student_Course_Enrolment c ON s.student_id = c.student_id\nGROUP BY s.student_id\nHAVING COUNT(DISTINCT c.course_id) <= 2;",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "student_id",
-              "middle_name"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT s.student_id, s.middle_name\nFROM Students s\nJOIN Student_Course_Enrolment sce ON s.student_id = sce.student_id\nGROUP BY s.student_id\nHAVING COUNT(DISTINCT sce.course_id) <= 2;",
           "observation": {
             "ok": true,
             "columns": [
@@ -12012,7 +12010,23 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT student_id, middle_name FROM students WHERE student_id IN (SELECT student_id FROM student_course_enrolment GROUP BY student_id HAVING COUNT(*) > 2)",
+          "sql": "SELECT t1.student_id, t2.middle_name FROM student_course_enrolment AS t1 JOIN students AS t2 ON t1.student_id = t2.student_id GROUP BY t1.student_id HAVING COUNT(*) <= 2",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "student_id",
+              "middle_name"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT \"t2\".\"student_id\", t2.middle_name FROM student_course_enrolment AS t1 JOIN students AS t2 ON t1.student_id = t2.student_id GROUP BY t1.student_id HAVING COUNT(*) <= 2",
           "observation": {
             "ok": true,
             "columns": [
@@ -12028,7 +12042,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT s.student_id, s.middle_name\nFROM Students s\nJOIN Student_Course_Enrolment c ON s.student_id = c.student_id\nGROUP BY s.student_id\nHAVING COUNT(DISTINCT c.course_id) <= 2;"
+          "sql": "SELECT \"t2\".\"student_id\", t2.middle_name FROM student_course_enrolment AS t1 JOIN students AS t2 ON t1.student_id = t2.student_id GROUP BY t1.student_id HAVING COUNT(*) <= 2"
         }
       ],
       "tool_calls": 6
@@ -12555,7 +12569,7 @@
     },
     {
       "id": "validation-5dad6a54f441726e",
-      "sql": "SELECT Time FROM Visits_Restaurant WHERE StuID = (SELECT StuID FROM Student WHERE \"Student\".\"Fname\" = 'Linda' AND \"Student\".\"LName\" = 'Smith' AND Sex = 'F') AND ResID = (SELECT ResID FROM Restaurant WHERE ResName = 'Subway')",
+      "sql": "SELECT time FROM student JOIN visits_restaurant ON student.stuid = visits_restaurant.stuid JOIN restaurant ON visits_restaurant.resid = restaurant.resid WHERE LOWER(student.fname) = LOWER('Linda') AND LOWER(student.lname) = LOWER('Smith') AND LOWER(restaurant.resname) = LOWER('Subway')",
       "trace": [
         {
           "tool": "check",
@@ -12585,22 +12599,6 @@
         {
           "tool": "check",
           "sql": "SELECT v.Time \nFROM Visits_Restaurant v\nJOIN Student s ON v.StuID = s.StuID\nJOIN Restaurant r ON v.ResID = r.ResID\nJOIN Restaurant_Type rt ON r.ResTypeID = rt.ResTypeID\nWHERE s.LName = 'Smith' \n  AND s.Fname = 'Linda' \n  AND r.ResName = 'Subway' \n  AND rt.ResTypeName = 'Type of Restaurant' \n  AND rt.ResTypeDescription = 'Subway';",
-          "observation": {
-            "ok": false,
-            "columns": [],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": {
-              "type": "OperationalError",
-              "message": "no such column: r.ResTypeID"
-            },
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT vr.Time \nFROM Visits_Restaurant vr\nJOIN Student s ON vr.StuID = s.StuID\nJOIN Restaurant r ON vr.ResID = r.ResID\nJOIN Restaurant_Type rt ON r.ResTypeID = rt.ResTypeID\nWHERE s.LName = 'Smith' AND s.Fname = 'Linda' AND r.ResName = 'Subway' AND rt.ResTypeName = 'Type of Restaurant' AND rt.ResTypeDescription = 'Subway';",
           "observation": {
             "ok": false,
             "columns": [],
@@ -12815,7 +12813,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT Time FROM Visits_Restaurant WHERE StuID = (SELECT StuID FROM Student WHERE LName = 'Linda Smith' AND Sex = 'F') AND ResID = (SELECT ResID FROM Restaurant WHERE ResName = 'Subway')",
+          "sql": "SELECT time FROM student JOIN visits_restaurant ON student.stuid = visits_restaurant.stuid JOIN restaurant ON visits_restaurant.resid = restaurant.resid WHERE student.fname = 'Linda' AND student.lname = 'Smith' AND restaurant.resname = 'Subway'",
           "observation": {
             "ok": true,
             "columns": [
@@ -12830,7 +12828,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT Time FROM Visits_Restaurant WHERE StuID = (SELECT StuID FROM Student WHERE \"Student\".\"Fname\" = 'Linda' AND \"Student\".\"LName\" = 'Smith' AND Sex = 'F') AND ResID = (SELECT ResID FROM Restaurant WHERE ResName = 'Subway')",
+          "sql": "SELECT time FROM student JOIN visits_restaurant ON student.stuid = visits_restaurant.stuid JOIN restaurant ON visits_restaurant.resid = restaurant.resid WHERE LOWER(student.fname) = LOWER('Linda') AND LOWER(student.lname) = LOWER('Smith') AND LOWER(restaurant.resname) = LOWER('Subway')",
           "observation": {
             "ok": true,
             "columns": [
@@ -12845,14 +12843,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT Time FROM Visits_Restaurant WHERE StuID = (SELECT StuID FROM Student WHERE \"Student\".\"Fname\" = 'Linda' AND \"Student\".\"LName\" = 'Smith' AND Sex = 'F') AND ResID = (SELECT ResID FROM Restaurant WHERE ResName = 'Subway')"
+          "sql": "SELECT time FROM student JOIN visits_restaurant ON student.stuid = visits_restaurant.stuid JOIN restaurant ON visits_restaurant.resid = restaurant.resid WHERE LOWER(student.fname) = LOWER('Linda') AND LOWER(student.lname) = LOWER('Smith') AND LOWER(restaurant.resname) = LOWER('Subway')"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 7
     },
     {
       "id": "validation-5cf3b447b4af02c2",
-      "sql": "SELECT \"c\".\"Country\" FROM competition AS c EXCEPT SELECT \"c\".\"Country\" FROM competition AS c WHERE LOWER(c.Competition_type) = LOWER('friendly')",
+      "sql": "SELECT country FROM competition EXCEPT SELECT country FROM competition WHERE competition_type = 'Friendly'",
       "trace": [
         {
           "tool": "check",
@@ -13160,7 +13158,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"c\".\"Country\" FROM competition AS c EXCEPT SELECT \"c\".\"Country\" FROM competition AS c WHERE c.Competition_type = 'friendly'",
+          "sql": "SELECT country FROM competition EXCEPT SELECT country FROM competition WHERE competition_type = 'Friendly'",
           "observation": {
             "ok": true,
             "columns": [
@@ -13168,40 +13166,35 @@
             ],
             "rows": [
               [
-                "Australia"
-              ],
-              [
-                "Ireland"
-              ],
-              [
-                "Italy"
-              ],
-              [
-                "Russia"
-              ],
-              [
                 "Slovenia"
-              ],
-              [
-                "Spain"
               ]
             ],
-            "row_count": 6,
+            "row_count": 1,
             "truncated": false,
             "error": null,
-            "matches_example": false
+            "matches_example": true
           }
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT c.Country FROM competition AS c WHERE c.Competition_type = 'friendly' AND NOT EXISTS(SELECT 1 FROM \"competition_result\" AS _rel0 WHERE \"_rel0\".\"competition_id\" = \"c\".\"competition_id\")",
+          "sql": "SELECT DISTINCT c.Country FROM competition AS c WHERE c.Competition_type = 'Friendly' AND NOT EXISTS(SELECT 1 FROM competition_result AS cr WHERE cr.Competition_ID = c.Competition_ID)",
           "observation": {
             "ok": true,
             "columns": [
               "Country"
             ],
-            "rows": [],
-            "row_count": 0,
+            "rows": [
+              [
+                "Spain"
+              ],
+              [
+                "Italy"
+              ],
+              [
+                "Ireland"
+              ]
+            ],
+            "row_count": 3,
             "truncated": false,
             "error": null,
             "matches_example": false
@@ -13209,14 +13202,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT \"c\".\"Country\" FROM competition AS c EXCEPT SELECT \"c\".\"Country\" FROM competition AS c WHERE LOWER(c.Competition_type) = LOWER('friendly')"
+          "sql": "SELECT country FROM competition EXCEPT SELECT country FROM competition WHERE competition_type = 'Friendly'"
         }
       ],
       "tool_calls": 8
     },
     {
       "id": "validation-f763b72754a444d8",
-      "sql": "SELECT f.form_name FROM Party_Forms AS pf JOIN Forms AS f ON pf.form_id = f.form_id GROUP BY pf.form_id ORDER BY COUNT(*) DESC LIMIT 1",
+      "sql": "SELECT t1.form_name FROM forms AS t1 JOIN party_forms AS t2 ON t1.form_id = t2.form_id GROUP BY t2.form_id ORDER BY COUNT(*) DESC LIMIT 1",
       "trace": [
         {
           "tool": "check",
@@ -13692,41 +13685,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT f.form_name FROM Party_Forms AS pf JOIN Forms AS f ON pf.form_id = f.form_id GROUP BY f.form_name ORDER BY COUNT(*) DESC LIMIT 1",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "form_name"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT form_name FROM forms GROUP BY form_name ORDER BY COUNT(*) DESC LIMIT 1",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "form_name"
-            ],
-            "rows": [
-              [
-                "Property Change"
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT f.form_name FROM Party_Forms AS pf JOIN Forms AS f ON pf.form_id = f.form_id GROUP BY pf.form_id ORDER BY COUNT(*) DESC LIMIT 1",
+          "sql": "SELECT t1.form_name FROM forms AS t1 JOIN party_forms AS t2 ON t1.form_id = t2.form_id GROUP BY t2.form_id ORDER BY COUNT(*) DESC LIMIT 1",
           "observation": {
             "ok": true,
             "columns": [
@@ -13741,10 +13700,10 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT f.form_name FROM Party_Forms AS pf JOIN Forms AS f ON pf.form_id = f.form_id GROUP BY pf.form_id ORDER BY COUNT(*) DESC LIMIT 1"
+          "sql": "SELECT t1.form_name FROM forms AS t1 JOIN party_forms AS t2 ON t1.form_id = t2.form_id GROUP BY t2.form_id ORDER BY COUNT(*) DESC LIMIT 1"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 6
     },
     {
       "id": "validation-ef4c177afd66ae16",
@@ -14105,49 +14064,11 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT SUM(festival_detail.Num_of_Audience) FROM festival_detail JOIN nomination ON festival_detail.Festival_ID = nomination.Festival_ID",
+          "sql": "SELECT SUM(num_of_audience) FROM festival_detail",
           "observation": {
             "ok": true,
             "columns": [
-              "SUM(festival_detail.Num_of_Audience)"
-            ],
-            "rows": [
-              [
-                477
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT SUM(festival_detail.Num_of_Audience) AS Total_Audience FROM festival_detail",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Total_Audience"
-            ],
-            "rows": [
-              [
-                316
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT SUM(Num_of_Audience) FROM festival_detail",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "SUM(Num_of_Audience)"
+              "SUM(num_of_audience)"
             ],
             "rows": [
               [
@@ -14184,7 +14105,7 @@
           "sql": "SELECT SUM(\"festival_detail\".\"Num_of_Audience\") FROM festival_detail"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 6
     },
     {
       "id": "validation-0a26d7c1c332029e",
@@ -14953,6 +14874,46 @@
         },
         {
           "tool": "check",
+          "sql": "SELECT customer_name FROM customers EXCEPT SELECT t1.customer_name FROM customers AS t1 JOIN customer_addresses AS t2 ON t1.customer_id = t2.customer_id JOIN addresses AS t3 ON t2.address_id = t3.address_id WHERE t3.state_province_county = 'Ca'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "customer_name"
+            ],
+            "rows": [
+              [
+                "Annabell Walsh"
+              ],
+              [
+                "Aracely Borer V"
+              ],
+              [
+                "Candace Schneider"
+              ],
+              [
+                "Dr. Karine Farrell"
+              ],
+              [
+                "Emmanuel Reilly"
+              ],
+              [
+                "Gabe Schroeder"
+              ],
+              [
+                "Geovanni Grady"
+              ],
+              [
+                "Keenan Kuhic"
+              ]
+            ],
+            "row_count": 13,
+            "truncated": true,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
+          "tool": "check",
           "sql": "SELECT \"Customers\".\"customer_name\" FROM Customers EXCEPT SELECT DISTINCT \"Customers\".\"customer_name\" FROM Customers JOIN Customer_Addresses ON Customers.customer_id = Customer_Addresses.customer_id JOIN Addresses ON Customer_Addresses.address_id = Addresses.address_id WHERE Addresses.state_province_county = 'California'",
           "observation": {
             "ok": true,
@@ -14996,7 +14957,7 @@
           "sql": "SELECT \"Customers\".\"customer_name\" FROM Customers EXCEPT SELECT DISTINCT \"Customers\".\"customer_name\" FROM Customers JOIN Customer_Addresses ON Customers.customer_id = Customer_Addresses.customer_id JOIN Addresses ON Customer_Addresses.address_id = Addresses.address_id WHERE Addresses.state_province_county = 'California'"
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 8
     },
     {
       "id": "validation-80d75a584db5c4e7",
@@ -16195,7 +16156,7 @@
     },
     {
       "id": "validation-3288dc4cebb243fe",
-      "sql": "SELECT daily_hire_cost\nFROM Products_for_Hire\nWHERE product_name LIKE '%Book%';",
+      "sql": "SELECT Products_for_Hire.daily_hire_cost\nFROM Products_for_Hire\nWHERE product_name LIKE '%Book%';",
       "trace": [
         {
           "tool": "check",
@@ -16224,25 +16185,6 @@
             "SELECT Products_for_Hire.daily_hire_cost\nFROM Products_for_Hire\nWHERE product_name LIKE '%Book%';",
             "SELECT daily_hire_cost\nFROM Products_for_Hire\nWHERE product_name LIKE '%Book%';"
           ]
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT daily_hire_cost\nFROM Products_for_Hire\nWHERE product_name LIKE '%Book%';",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "daily_hire_cost"
-            ],
-            "rows": [
-              [
-                39.73
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
         },
         {
           "tool": "schema",
@@ -16608,10 +16550,10 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT daily_hire_cost\nFROM Products_for_Hire\nWHERE product_name LIKE '%Book%';"
+          "sql": "SELECT Products_for_Hire.daily_hire_cost\nFROM Products_for_Hire\nWHERE product_name LIKE '%Book%';"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-c22e5499b1593f40",
@@ -16678,39 +16620,6 @@
         {
           "tool": "check",
           "sql": "SELECT a.id, a.name, a.gender\nFROM architect a\nWHERE a.id IN (\n    SELECT architect_id\n    FROM bridge\n    GROUP BY architect_id\n    HAVING COUNT(*) >= 2\n    UNION\n    SELECT architect_id\n    FROM mill\n    GROUP BY architect_id\n    HAVING COUNT(*) >= 1\n);",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "id",
-              "name",
-              "gender"
-            ],
-            "rows": [
-              [
-                "3",
-                "Zaha Hadid",
-                "female"
-              ],
-              [
-                "4",
-                "Mies Van Der Rohe",
-                "male"
-              ],
-              [
-                "5",
-                "Le Corbusier",
-                "male"
-              ]
-            ],
-            "row_count": 3,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT a.id, a.name, a.gender\nFROM architect a\nWHERE EXISTS (\n    SELECT 1\n    FROM bridge\n    WHERE bridge.architect_id = a.id\n    GROUP BY bridge.architect_id\n    HAVING COUNT(*) >= 2\n    UNION\n    SELECT 1\n    FROM mill\n    WHERE mill.architect_id = a.id\n    GROUP BY mill.architect_id\n    HAVING COUNT(*) >= 1\n)",
           "observation": {
             "ok": true,
             "columns": [
@@ -16916,7 +16825,7 @@
           "sql": "SELECT a.id, a.name, a.gender FROM architect AS a WHERE a.id IN (SELECT architect_id FROM bridge GROUP BY architect_id HAVING COUNT(*) = 2 UNION SELECT architect_id FROM mill GROUP BY architect_id HAVING COUNT(*) = 1)"
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-3d91e3eb70e7a1ee",
@@ -17748,7 +17657,7 @@
     },
     {
       "id": "validation-0eb1fb5e47ed829f",
-      "sql": "SELECT Name, Location FROM wrestler;",
+      "sql": "SELECT wrestler.Name, wrestler.Location\nFROM wrestler;",
       "trace": [
         {
           "tool": "check",
@@ -17807,55 +17716,6 @@
             "SELECT Name, Location FROM wrestler;",
             "SELECT Name, Location FROM wrestler;"
           ]
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT Name, Location FROM wrestler;",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Name",
-              "Location"
-            ],
-            "rows": [
-              [
-                "Rey Misterio Sr.",
-                "Tijuana , Mexico"
-              ],
-              [
-                "Fishman",
-                "Tijuana , Mexico"
-              ],
-              [
-                "Villaño IV",
-                "Tijuana , Mexico"
-              ],
-              [
-                "Gran Hamada",
-                "Tokyo , Japan"
-              ],
-              [
-                "El Samurai",
-                "Tokyo , Japan"
-              ],
-              [
-                "The Great Sasuke §",
-                "Tokyo , Japan"
-              ],
-              [
-                "El Samurai §",
-                "Sapporo , Japan"
-              ],
-              [
-                "Shinjiro Otani §",
-                "Nagoya , Japan"
-              ]
-            ],
-            "row_count": 8,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
         },
         {
           "tool": "schema",
@@ -17954,10 +17814,10 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT Name, Location FROM wrestler;"
+          "sql": "SELECT wrestler.Name, wrestler.Location\nFROM wrestler;"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-7896499011c15fde",
@@ -18165,7 +18025,7 @@
     },
     {
       "id": "validation-88f375ef94d12f68",
-      "sql": "SELECT s.date_of_latest_logon\nFROM Students s\nWHERE s.family_name IN ('Jaskolski', 'Langosh')\nORDER BY s.date_of_latest_logon DESC;",
+      "sql": "SELECT date_of_latest_logon FROM students WHERE LOWER(family_name) = LOWER('Jaskolski') OR LOWER(family_name) = LOWER('Langosh')",
       "trace": [
         {
           "tool": "check",
@@ -18492,11 +18352,41 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT date_of_latest_logon FROM students WHERE family_name = 'Jaskolski' OR family_name = 'Langosh'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "date_of_latest_logon"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT date_of_latest_logon FROM students WHERE LOWER(family_name) = LOWER('Jaskolski') OR LOWER(family_name) = LOWER('Langosh')",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "date_of_latest_logon"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT s.date_of_latest_logon\nFROM Students s\nWHERE s.family_name IN ('Jaskolski', 'Langosh')\nORDER BY s.date_of_latest_logon DESC;"
+          "sql": "SELECT date_of_latest_logon FROM students WHERE LOWER(family_name) = LOWER('Jaskolski') OR LOWER(family_name) = LOWER('Langosh')"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-0407f698a3a86c0a",
@@ -19330,7 +19220,7 @@
     },
     {
       "id": "validation-89448784d1f33b1c",
-      "sql": "SELECT Competition_type, Country\nFROM competition;",
+      "sql": "SELECT competition.Competition_type, competition.Country\nFROM competition;",
       "trace": [
         {
           "tool": "check",
@@ -19389,55 +19279,6 @@
             "SELECT Competition_type, Country\nFROM competition;",
             "SELECT Competition_type, Country\nFROM competition;"
           ]
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT Competition_type, Country\nFROM competition;",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Competition_type",
-              "Country"
-            ],
-            "rows": [
-              [
-                "Friendly",
-                "Italy"
-              ],
-              [
-                "Friendly",
-                "Spain"
-              ],
-              [
-                "Friendly",
-                "Russia"
-              ],
-              [
-                "Friendly",
-                "Russia"
-              ],
-              [
-                "Friendly",
-                "Australia"
-              ],
-              [
-                "Tournament",
-                "Slovenia"
-              ],
-              [
-                "Tournament",
-                "Slovenia"
-              ],
-              [
-                "Friendly",
-                "Italy"
-              ]
-            ],
-            "row_count": 9,
-            "truncated": true,
-            "error": null,
-            "matches_example": true
-          }
         },
         {
           "tool": "schema",
@@ -19660,10 +19501,10 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT Competition_type, Country\nFROM competition;"
+          "sql": "SELECT competition.Competition_type, competition.Country\nFROM competition;"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-fac51d810a95c200",
@@ -20322,7 +20163,7 @@
     },
     {
       "id": "validation-b0b931cefe38be42",
-      "sql": "SELECT DISTINCT artwork.Type\nFROM artwork\nJOIN nomination ON artwork.Artwork_ID = nomination.Artwork_ID\nJOIN festival_detail ON nomination.Festival_ID = festival_detail.Festival_ID\nWHERE festival_detail.Year = 2007;",
+      "sql": "SELECT DISTINCT t2.type FROM nomination AS t1 JOIN artwork AS t2 ON t1.artwork_id = t2.artwork_id JOIN festival_detail AS t3 ON t1.festival_id = t3.festival_id WHERE t3.year = 2007",
       "trace": [
         {
           "tool": "check",
@@ -20459,11 +20300,30 @@
           ]
         },
         {
+          "tool": "check",
+          "sql": "SELECT DISTINCT t2.type FROM nomination AS t1 JOIN artwork AS t2 ON t1.artwork_id = t2.artwork_id JOIN festival_detail AS t3 ON t1.festival_id = t3.festival_id WHERE t3.year = 2007",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Type"
+            ],
+            "rows": [
+              [
+                "Program Music/Variety Show"
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT artwork.Type\nFROM artwork\nJOIN nomination ON artwork.Artwork_ID = nomination.Artwork_ID\nJOIN festival_detail ON nomination.Festival_ID = festival_detail.Festival_ID\nWHERE festival_detail.Year = 2007;"
+          "sql": "SELECT DISTINCT t2.type FROM nomination AS t1 JOIN artwork AS t2 ON t1.artwork_id = t2.artwork_id JOIN festival_detail AS t3 ON t1.festival_id = t3.festival_id WHERE t3.year = 2007"
         }
       ],
-      "tool_calls": 3
+      "tool_calls": 4
     },
     {
       "id": "validation-0edb7ecbb4dd054b",
@@ -20694,7 +20554,7 @@
     },
     {
       "id": "validation-7df47fb7fd5104dc",
-      "sql": "SELECT route_name\nFROM Delivery_Routes\nORDER BY route_name;",
+      "sql": "SELECT Delivery_Routes.route_name\nFROM Delivery_Routes\nORDER BY route_name;",
       "trace": [
         {
           "tool": "check",
@@ -20744,46 +20604,6 @@
             "SELECT route_name\nFROM Delivery_Routes\nORDER BY route_name;",
             "SELECT route_name\nFROM Delivery_Routes\nORDER BY route_name;"
           ]
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT route_name\nFROM Delivery_Routes\nORDER BY route_name;",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "route_name"
-            ],
-            "rows": [
-              [
-                "Abshire Ltd"
-              ],
-              [
-                "Adams, Macejkovic and Carroll"
-              ],
-              [
-                "Brekke, Powlowski and Fritsch"
-              ],
-              [
-                "Gerhold Inc"
-              ],
-              [
-                "Gorczany Group"
-              ],
-              [
-                "Grady, King and Price"
-              ],
-              [
-                "Hegmann-Waters"
-              ],
-              [
-                "Heidenreich Group"
-              ]
-            ],
-            "row_count": 13,
-            "truncated": true,
-            "error": null,
-            "matches_example": true
-          }
         },
         {
           "tool": "schema",
@@ -21259,14 +21079,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT route_name\nFROM Delivery_Routes\nORDER BY route_name;"
+          "sql": "SELECT Delivery_Routes.route_name\nFROM Delivery_Routes\nORDER BY route_name;"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 3
     },
     {
       "id": "validation-e030d845801dc09b",
-      "sql": "SELECT Open_Date\nFROM church\nGROUP BY Open_Date\nHAVING COUNT(*) >= 2;",
+      "sql": "SELECT open_date FROM church GROUP BY open_date HAVING COUNT(*) >= 2",
       "trace": [
         {
           "tool": "check",
@@ -21446,26 +21266,11 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT T1.Open_Date FROM church AS T1 JOIN church AS T2 ON T1.Church_ID = T2.Church_ID GROUP BY T1.Open_Date HAVING COUNT(*) >= 2",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Open_Date"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
           "tool": "submit",
-          "sql": "SELECT Open_Date\nFROM church\nGROUP BY Open_Date\nHAVING COUNT(*) >= 2;"
+          "sql": "SELECT open_date FROM church GROUP BY open_date HAVING COUNT(*) >= 2"
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-e968a702198d6058",
@@ -21680,7 +21485,7 @@
     },
     {
       "id": "validation-d44f9c5697538a6a",
-      "sql": "SELECT \"Financial_Transactions\".\"transaction_type\", SUM(\"Financial_Transactions\".\"transaction_amount\") FROM Financial_Transactions GROUP BY transaction_type",
+      "sql": "SELECT transaction_type, SUM(transaction_amount) FROM financial_transactions GROUP BY transaction_type",
       "trace": [
         {
           "tool": "check",
@@ -22165,13 +21970,29 @@
           ]
         },
         {
+          "tool": "execute",
+          "sql": "SELECT k, v, s FROM (SELECT * FROM (SELECT DISTINCT 0 AS k, \"transaction_type\" AS v, CASE WHEN lower(\"transaction_type\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Financial_Transactions\" WHERE typeof(\"transaction_type\")='text' AND length(\"transaction_type\")<=60 AND (lower(\"transaction_type\") IN ('amounts')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 1 AS k, \"other_transaction_details\" AS v, CASE WHEN lower(\"other_transaction_details\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Financial_Transactions\" WHERE typeof(\"other_transaction_details\")='text' AND length(\"other_transaction_details\")<=60 AND (lower(\"other_transaction_details\") IN ('amounts')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 2 AS k, \"transaction_comment\" AS v, CASE WHEN lower(\"transaction_comment\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Financial_Transactions\" WHERE typeof(\"transaction_comment\")='text' AND length(\"transaction_comment\")<=60 AND (lower(\"transaction_comment\") IN ('amounts')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 3 AS k, \"transaction_date\" AS v, CASE WHEN lower(\"transaction_date\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Financial_Transactions\" WHERE typeof(\"transaction_date\")='text' AND length(\"transaction_date\")<=60 AND (lower(\"transaction_date\") IN ('amounts')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 4 AS k, \"product_type_description\" AS v, CASE WHEN lower(\"product_type_description\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Product_Categories\" WHERE typeof(\"product_type_description\")='text' AND length(\"product_type_description\")<=60 AND (lower(\"product_type_description\") IN ('amounts')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 5 AS k, \"production_type_code\" AS v, CASE WHEN lower(\"production_type_code\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Products\" WHERE typeof(\"production_type_code\")='text' AND length(\"production_type_code\")<=60 AND (lower(\"production_type_code\") IN ('amounts')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 6 AS k, \"account_name\" AS v, CASE WHEN lower(\"account_name\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Accounts\" WHERE typeof(\"account_name\")='text' AND length(\"account_name\")<=60 AND (lower(\"account_name\") IN ('amounts')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 7 AS k, \"country\" AS v, CASE WHEN lower(\"country\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Customers\" WHERE typeof(\"country\")='text' AND length(\"country\")<=60 AND (lower(\"country\") IN ('amounts')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 8 AS k, \"customer_first_name\" AS v, CASE WHEN lower(\"customer_first_name\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Customers\" WHERE typeof(\"customer_first_name\")='text' AND length(\"customer_first_name\")<=60 AND (lower(\"customer_first_name\") IN ('amounts')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 9 AS k, \"customer_last_name\" AS v, CASE WHEN lower(\"customer_last_name\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Customers\" WHERE typeof(\"customer_last_name\")='text' AND length(\"customer_last_name\")<=60 AND (lower(\"customer_last_name\") IN ('amounts')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 10 AS k, \"gender\" AS v, CASE WHEN lower(\"gender\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Customers\" WHERE typeof(\"gender\")='text' AND length(\"gender\")<=60 AND (lower(\"gender\") IN ('amounts')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 11 AS k, \"login_name\" AS v, CASE WHEN lower(\"login_name\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Customers\" WHERE typeof(\"login_name\")='text' AND length(\"login_name\")<=60 AND (lower(\"login_name\") IN ('amounts')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 12 AS k, \"state_county_province\" AS v, CASE WHEN lower(\"state_county_province\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Customers\" WHERE typeof(\"state_county_province\")='text' AND length(\"state_county_province\")<=60 AND (lower(\"state_county_province\") IN ('amounts')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 13 AS k, \"town_city\" AS v, CASE WHEN lower(\"town_city\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Customers\" WHERE typeof(\"town_city\")='text' AND length(\"town_city\")<=60 AND (lower(\"town_city\") IN ('amounts')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 14 AS k, \"product_title\" AS v, CASE WHEN lower(\"product_title\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Invoice_Line_Items\" WHERE typeof(\"product_title\")='text' AND length(\"product_title\")<=60 AND (lower(\"product_title\") IN ('amounts')) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 15 AS k, \"product_name\" AS v, CASE WHEN lower(\"product_name\") IN ('amounts') THEN 3 ELSE 2 END AS s FROM \"Products\" WHERE typeof(\"product_name\")='text' AND length(\"product_name\")<=60 AND (lower(\"product_name\") IN ('amounts')) LIMIT 2)) ORDER BY s DESC, k LIMIT 8",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "k",
+              "v",
+              "s"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null
+          }
+        },
+        {
           "tool": "check",
-          "sql": "SELECT \"Financial_Transactions\".\"transaction_type\", SUM(\"Financial_Transactions\".\"transaction_amount\") FROM Financial_Transactions GROUP BY transaction_type",
+          "sql": "SELECT transaction_type, SUM(transaction_amount) FROM financial_transactions GROUP BY transaction_type",
           "observation": {
             "ok": true,
             "columns": [
               "transaction_type",
-              "SUM(\"Financial_Transactions\".\"transaction_amount\")"
+              "SUM(transaction_amount)"
             ],
             "rows": [],
             "row_count": 0,
@@ -22182,10 +22003,10 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT \"Financial_Transactions\".\"transaction_type\", SUM(\"Financial_Transactions\".\"transaction_amount\") FROM Financial_Transactions GROUP BY transaction_type"
+          "sql": "SELECT transaction_type, SUM(transaction_amount) FROM financial_transactions GROUP BY transaction_type"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "validation-d5436c6173d57687",
@@ -22490,7 +22311,7 @@
     },
     {
       "id": "validation-34c0d80638e5872e",
-      "sql": "SELECT Products_for_Hire.product_id\nFROM Products_Booked\nJOIN Products_for_Hire ON Products_Booked.product_id = Products_for_Hire.product_id\nGROUP BY Products_for_Hire.product_id\nHAVING COUNT(Products_Booked.booking_id) = 3;",
+      "sql": "SELECT product_id FROM products_booked GROUP BY product_id HAVING COUNT(*) = 3",
       "trace": [
         {
           "tool": "check",
@@ -22910,11 +22731,26 @@
           ]
         },
         {
+          "tool": "check",
+          "sql": "SELECT product_id FROM products_booked GROUP BY product_id HAVING COUNT(*) = 3",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "product_id"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT Products_for_Hire.product_id\nFROM Products_Booked\nJOIN Products_for_Hire ON Products_Booked.product_id = Products_for_Hire.product_id\nGROUP BY Products_for_Hire.product_id\nHAVING COUNT(Products_Booked.booking_id) = 3;"
+          "sql": "SELECT product_id FROM products_booked GROUP BY product_id HAVING COUNT(*) = 3"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-76a4149a244deca0",
@@ -23942,6 +23778,43 @@
           ]
         },
         {
+          "tool": "execute",
+          "sql": "SELECT k, v, s FROM (SELECT * FROM (SELECT DISTINCT 0 AS k, \"country\" AS v, CASE WHEN lower(\"country\") IN ('bangla', 'songs') THEN 3 ELSE 2 END AS s FROM \"artist\" WHERE typeof(\"country\")='text' AND length(\"country\")<=60 AND (lower(\"country\") IN ('bangla', 'songs') OR instr(lower(\"country\"), 'bangla') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 1 AS k, \"country\" AS v, CASE WHEN lower(\"country\") IN ('bangla', 'songs') THEN 3 ELSE 2 END AS s FROM \"song\" WHERE typeof(\"country\")='text' AND length(\"country\")<=60 AND (lower(\"country\") IN ('bangla', 'songs') OR instr(lower(\"country\"), 'bangla') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 2 AS k, \"gender\" AS v, CASE WHEN lower(\"gender\") IN ('bangla', 'songs') THEN 3 ELSE 2 END AS s FROM \"artist\" WHERE typeof(\"gender\")='text' AND length(\"gender\")<=60 AND (lower(\"gender\") IN ('bangla', 'songs') OR instr(lower(\"gender\"), 'bangla') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 3 AS k, \"artist_name\" AS v, CASE WHEN lower(\"artist_name\") IN ('bangla', 'songs') THEN 3 ELSE 2 END AS s FROM \"song\" WHERE typeof(\"artist_name\")='text' AND length(\"artist_name\")<=60 AND (lower(\"artist_name\") IN ('bangla', 'songs') OR instr(lower(\"artist_name\"), 'bangla') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 4 AS k, \"languages\" AS v, CASE WHEN lower(\"languages\") IN ('bangla', 'songs') THEN 3 ELSE 2 END AS s FROM \"song\" WHERE typeof(\"languages\")='text' AND length(\"languages\")<=60 AND (lower(\"languages\") IN ('bangla', 'songs') OR instr(lower(\"languages\"), 'bangla') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 5 AS k, \"preferred_genre\" AS v, CASE WHEN lower(\"preferred_genre\") IN ('bangla', 'songs') THEN 3 ELSE 2 END AS s FROM \"artist\" WHERE typeof(\"preferred_genre\")='text' AND length(\"preferred_genre\")<=60 AND (lower(\"preferred_genre\") IN ('bangla', 'songs') OR instr(lower(\"preferred_genre\"), 'bangla') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 6 AS k, \"genre_is\" AS v, CASE WHEN lower(\"genre_is\") IN ('bangla', 'songs') THEN 3 ELSE 2 END AS s FROM \"song\" WHERE typeof(\"genre_is\")='text' AND length(\"genre_is\")<=60 AND (lower(\"genre_is\") IN ('bangla', 'songs') OR instr(lower(\"genre_is\"), 'bangla') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 7 AS k, \"releasedate\" AS v, CASE WHEN lower(\"releasedate\") IN ('bangla', 'songs') THEN 3 ELSE 2 END AS s FROM \"song\" WHERE typeof(\"releasedate\")='text' AND length(\"releasedate\")<=60 AND (lower(\"releasedate\") IN ('bangla', 'songs') OR instr(lower(\"releasedate\"), 'bangla') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 8 AS k, \"rating\" AS v, CASE WHEN lower(\"rating\") IN ('bangla', 'songs') THEN 3 ELSE 2 END AS s FROM \"genre\" WHERE typeof(\"rating\")='text' AND length(\"rating\")<=60 AND (lower(\"rating\") IN ('bangla', 'songs') OR instr(lower(\"rating\"), 'bangla') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 9 AS k, \"artist_name\" AS v, CASE WHEN lower(\"artist_name\") IN ('bangla', 'songs') THEN 3 ELSE 2 END AS s FROM \"files\" WHERE typeof(\"artist_name\")='text' AND length(\"artist_name\")<=60 AND (lower(\"artist_name\") IN ('bangla', 'songs') OR instr(lower(\"artist_name\"), 'bangla') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 10 AS k, \"formats\" AS v, CASE WHEN lower(\"formats\") IN ('bangla', 'songs') THEN 3 ELSE 2 END AS s FROM \"files\" WHERE typeof(\"formats\")='text' AND length(\"formats\")<=60 AND (lower(\"formats\") IN ('bangla', 'songs') OR instr(lower(\"formats\"), 'bangla') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 11 AS k, \"duration\" AS v, CASE WHEN lower(\"duration\") IN ('bangla', 'songs') THEN 3 ELSE 2 END AS s FROM \"files\" WHERE typeof(\"duration\")='text' AND length(\"duration\")<=60 AND (lower(\"duration\") IN ('bangla', 'songs') OR instr(lower(\"duration\"), 'bangla') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 12 AS k, \"file_size\" AS v, CASE WHEN lower(\"file_size\") IN ('bangla', 'songs') THEN 3 ELSE 2 END AS s FROM \"files\" WHERE typeof(\"file_size\")='text' AND length(\"file_size\")<=60 AND (lower(\"file_size\") IN ('bangla', 'songs') OR instr(lower(\"file_size\"), 'bangla') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 13 AS k, \"most_popular_in\" AS v, CASE WHEN lower(\"most_popular_in\") IN ('bangla', 'songs') THEN 3 ELSE 2 END AS s FROM \"genre\" WHERE typeof(\"most_popular_in\")='text' AND length(\"most_popular_in\")<=60 AND (lower(\"most_popular_in\") IN ('bangla', 'songs') OR instr(lower(\"most_popular_in\"), 'bangla') > 0) LIMIT 2)) ORDER BY s DESC, k LIMIT 8",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "k",
+              "v",
+              "s"
+            ],
+            "rows": [
+              [
+                4,
+                "bangla",
+                3
+              ],
+              [
+                0,
+                "Bangladesh",
+                2
+              ],
+              [
+                1,
+                "Bangladesh",
+                2
+              ],
+              [
+                13,
+                "Bangladesh",
+                2
+              ]
+            ],
+            "row_count": 4,
+            "truncated": false,
+            "error": null
+          }
+        },
+        {
           "tool": "check",
           "sql": "SELECT AVG(rating), AVG(resolution) FROM song WHERE languages = 'bangla'",
           "observation": {
@@ -23988,7 +23861,7 @@
           "sql": "SELECT AVG(\"song\".\"rating\"), AVG(\"song\".\"resolution\") FROM song WHERE languages = 'bangla'"
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 8
     },
     {
       "id": "validation-34aaf5028e00a1e4",
@@ -24166,7 +24039,7 @@
     },
     {
       "id": "validation-e978a5f0f55e548c",
-      "sql": "SELECT editor.Name, journal.Theme\nFROM editor\nJOIN journal_committee ON editor.Editor_ID = journal_committee.Editor_ID\nJOIN journal ON journal_committee.Journal_ID = journal.Journal_ID\nWHERE editor.Editor_ID IN (SELECT Editor_ID FROM editor WHERE editor.Editor_ID IN (SELECT Editor_ID FROM editor));",
+      "sql": "SELECT t2.name, t3.theme FROM journal_committee AS t1 JOIN editor AS t2 ON t1.editor_id = t2.editor_id JOIN journal AS t3 ON t1.journal_id = t3.journal_id",
       "trace": [
         {
           "tool": "check",
@@ -24315,7 +24188,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT T1.Name, T2.Theme FROM editor AS T1 JOIN journal_committee AS T3 ON T1.Editor_ID = T3.Editor_ID JOIN journal AS T2 ON T2.Journal_ID = T3.Journal_ID",
+          "sql": "SELECT t2.name, t3.theme FROM journal_committee AS t1 JOIN editor AS t2 ON t1.editor_id = t2.editor_id JOIN journal AS t3 ON t1.journal_id = t3.journal_id",
           "observation": {
             "ok": true,
             "columns": [
@@ -24336,14 +24209,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT editor.Name, journal.Theme\nFROM editor\nJOIN journal_committee ON editor.Editor_ID = journal_committee.Editor_ID\nJOIN journal ON journal_committee.Journal_ID = journal.Journal_ID\nWHERE editor.Editor_ID IN (SELECT Editor_ID FROM editor WHERE editor.Editor_ID IN (SELECT Editor_ID FROM editor));"
+          "sql": "SELECT t2.name, t3.theme FROM journal_committee AS t1 JOIN editor AS t2 ON t1.editor_id = t2.editor_id JOIN journal AS t3 ON t1.journal_id = t3.journal_id"
         }
       ],
       "tool_calls": 5
     },
     {
       "id": "validation-cdd57474e4812622",
-      "sql": "SELECT address_line_1 FROM Course_Authors_and_Tutors",
+      "sql": "SELECT address_line_1 FROM course_authors_and_tutors",
       "trace": [
         {
           "tool": "check",
@@ -24662,32 +24535,8 @@
           }
         },
         {
-          "tool": "execute",
-          "sql": "SELECT DISTINCT author_tutor_ATB FROM Course_Authors_and_Tutors WHERE author_tutor_ATB IS NOT NULL LIMIT 15",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "author_tutor_ATB"
-            ],
-            "rows": [
-              [
-                "869"
-              ],
-              [
-                "505"
-              ],
-              [
-                "974"
-              ]
-            ],
-            "row_count": 3,
-            "truncated": false,
-            "error": null
-          }
-        },
-        {
           "tool": "check",
-          "sql": "SELECT address_line_1 FROM Course_Authors_and_Tutors",
+          "sql": "SELECT address_line_1 FROM course_authors_and_tutors",
           "observation": {
             "ok": true,
             "columns": [
@@ -24712,10 +24561,10 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT address_line_1 FROM Course_Authors_and_Tutors"
+          "sql": "SELECT address_line_1 FROM course_authors_and_tutors"
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-56804612f43fa49b",
@@ -24948,7 +24797,7 @@
     },
     {
       "id": "validation-34dc16c5398be753",
-      "sql": "SELECT \"company\".\"Name\", COUNT(*) FROM company JOIN employment ON company.Company_ID = employment.Company_ID GROUP BY company.Company_ID, company.Name",
+      "sql": "SELECT t3.name, COUNT(*) FROM employment AS t1 JOIN people AS t2 ON t1.people_id = t2.people_id JOIN company AS t3 ON t1.company_id = t3.company_id GROUP BY t3.name",
       "trace": [
         {
           "tool": "check",
@@ -25123,7 +24972,23 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT \"company\".\"Name\", COUNT(*) FROM company JOIN employment ON company.Company_ID = employment.Company_ID GROUP BY company.Company_ID, company.Name",
+          "sql": "SELECT t3.name, COUNT(*) FROM employment AS t1 JOIN people AS t2 ON t1.people_id = t2.people_id JOIN company AS t3 ON t1.company_id = t3.company_id GROUP BY t3.name",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Name",
+              "COUNT(*)"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT t1.name, COUNT(*) FROM company AS t1 JOIN employment AS t2 ON t1.company_id = t2.company_id GROUP BY t1.name",
           "observation": {
             "ok": true,
             "columns": [
@@ -25139,14 +25004,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT \"company\".\"Name\", COUNT(*) FROM company JOIN employment ON company.Company_ID = employment.Company_ID GROUP BY company.Company_ID, company.Name"
+          "sql": "SELECT t3.name, COUNT(*) FROM employment AS t1 JOIN people AS t2 ON t1.people_id = t2.people_id JOIN company AS t3 ON t1.company_id = t3.company_id GROUP BY t3.name"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 6
     },
     {
       "id": "validation-c9d671c14d02f55b",
-      "sql": "SELECT ResName FROM Restaurant",
+      "sql": "SELECT resname FROM restaurant",
       "trace": [
         {
           "tool": "check",
@@ -25181,31 +25046,6 @@
             "SELECT ResID, ResName, Address, Rating FROM Restaurant;",
             "SELECT ResID, ResName, Address, Rating FROM Restaurant;"
           ]
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT ResID, ResName, Address, Rating FROM Restaurant;",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "ResID",
-              "ResName",
-              "Address",
-              "Rating"
-            ],
-            "rows": [
-              [
-                2,
-                "Honeygrow",
-                "3212 St Paul St, Baltimore, MD 21218",
-                4
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
         },
         {
           "tool": "schema",
@@ -25410,15 +25250,34 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT resname FROM restaurant",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "ResName"
+            ],
+            "rows": [
+              [
+                "Honeygrow"
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT ResName FROM Restaurant"
+          "sql": "SELECT resname FROM restaurant"
         }
       ],
       "tool_calls": 5
     },
     {
       "id": "validation-aae2724405be5c02",
-      "sql": "SELECT COUNT(*) AS total_clubs\nFROM club\nJOIN club_rank ON club.Club_ID = club_rank.Club_ID\nWHERE club_rank.Total < 10;",
+      "sql": "SELECT COUNT(*) FROM club_rank WHERE total < 10",
       "trace": [
         {
           "tool": "check",
@@ -25700,15 +25559,50 @@
           }
         },
         {
+          "tool": "execute",
+          "sql": "SELECT k, v, s FROM (SELECT * FROM (SELECT DISTINCT 0 AS k, \"Region\" AS v, CASE WHEN lower(\"Region\") IN ('clubs', 'medals', 'region') THEN 3 ELSE 2 END AS s FROM \"club\" WHERE typeof(\"Region\")='text' AND length(\"Region\")<=60 AND (lower(\"Region\") IN ('clubs', 'medals', 'region') OR instr(lower(\"Region\"), 'region') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 1 AS k, \"name\" AS v, CASE WHEN lower(\"name\") IN ('clubs', 'medals', 'region') THEN 3 ELSE 2 END AS s FROM \"club\" WHERE typeof(\"name\")='text' AND length(\"name\")<=60 AND (lower(\"name\") IN ('clubs', 'medals', 'region') OR instr(lower(\"name\"), 'region') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 2 AS k, \"Start_year\" AS v, CASE WHEN lower(\"Start_year\") IN ('clubs', 'medals', 'region') THEN 3 ELSE 2 END AS s FROM \"club\" WHERE typeof(\"Start_year\")='text' AND length(\"Start_year\")<=60 AND (lower(\"Start_year\") IN ('clubs', 'medals', 'region') OR instr(lower(\"Start_year\"), 'region') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 3 AS k, \"Competition_type\" AS v, CASE WHEN lower(\"Competition_type\") IN ('clubs', 'medals', 'region') THEN 3 ELSE 2 END AS s FROM \"competition\" WHERE typeof(\"Competition_type\")='text' AND length(\"Competition_type\")<=60 AND (lower(\"Competition_type\") IN ('clubs', 'medals', 'region') OR instr(lower(\"Competition_type\"), 'region') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 4 AS k, \"Country\" AS v, CASE WHEN lower(\"Country\") IN ('clubs', 'medals', 'region') THEN 3 ELSE 2 END AS s FROM \"competition\" WHERE typeof(\"Country\")='text' AND length(\"Country\")<=60 AND (lower(\"Country\") IN ('clubs', 'medals', 'region') OR instr(lower(\"Country\"), 'region') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 5 AS k, \"Position\" AS v, CASE WHEN lower(\"Position\") IN ('clubs', 'medals', 'region') THEN 3 ELSE 2 END AS s FROM \"player\" WHERE typeof(\"Position\")='text' AND length(\"Position\")<=60 AND (lower(\"Position\") IN ('clubs', 'medals', 'region') OR instr(lower(\"Position\"), 'region') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 6 AS k, \"name\" AS v, CASE WHEN lower(\"name\") IN ('clubs', 'medals', 'region') THEN 3 ELSE 2 END AS s FROM \"player\" WHERE typeof(\"name\")='text' AND length(\"name\")<=60 AND (lower(\"name\") IN ('clubs', 'medals', 'region') OR instr(lower(\"name\"), 'region') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 7 AS k, \"Score\" AS v, CASE WHEN lower(\"Score\") IN ('clubs', 'medals', 'region') THEN 3 ELSE 2 END AS s FROM \"competition_result\" WHERE typeof(\"Score\")='text' AND length(\"Score\")<=60 AND (lower(\"Score\") IN ('clubs', 'medals', 'region') OR instr(lower(\"Score\"), 'region') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 8 AS k, \"Goals\" AS v, CASE WHEN lower(\"Goals\") IN ('clubs', 'medals', 'region') THEN 3 ELSE 2 END AS s FROM \"player\" WHERE typeof(\"Goals\")='text' AND length(\"Goals\")<=60 AND (lower(\"Goals\") IN ('clubs', 'medals', 'region') OR instr(lower(\"Goals\"), 'region') > 0) LIMIT 2)) ORDER BY s DESC, k LIMIT 8",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "k",
+              "v",
+              "s"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT COUNT(*) FROM club_rank WHERE total < 10",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "COUNT(*)"
+            ],
+            "rows": [
+              [
+                2
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT COUNT(*) AS total_clubs\nFROM club\nJOIN club_rank ON club.Club_ID = club_rank.Club_ID\nWHERE club_rank.Total < 10;"
+          "sql": "SELECT COUNT(*) FROM club_rank WHERE total < 10"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-741ca93b599363fd",
-      "sql": "SELECT Organizations.organization_name\nFROM Organizations\nWHERE organization_name LIKE '%Party%';",
+      "sql": "SELECT organization_name FROM organizations WHERE organization_name LIKE '%party%'",
       "trace": [
         {
           "tool": "check",
@@ -26173,15 +26067,56 @@
           ]
         },
         {
+          "tool": "execute",
+          "sql": "SELECT k, v, s FROM (SELECT * FROM (SELECT DISTINCT 0 AS k, \"organization_name\" AS v, CASE WHEN lower(\"organization_name\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Organizations\" WHERE typeof(\"organization_name\")='text' AND length(\"organization_name\")<=60 AND (lower(\"organization_name\") IN ('contain', 'party') OR instr(lower(\"organization_name\"), 'party') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 1 AS k, \"date_formed\" AS v, CASE WHEN lower(\"date_formed\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Organizations\" WHERE typeof(\"date_formed\")='text' AND length(\"date_formed\")<=60 AND (lower(\"date_formed\") IN ('contain', 'party') OR instr(lower(\"date_formed\"), 'party') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 2 AS k, \"uk_vat_number\" AS v, CASE WHEN lower(\"uk_vat_number\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Organizations\" WHERE typeof(\"uk_vat_number\")='text' AND length(\"uk_vat_number\")<=60 AND (lower(\"uk_vat_number\") IN ('contain', 'party') OR instr(lower(\"uk_vat_number\"), 'party') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 3 AS k, \"party_email\" AS v, CASE WHEN lower(\"party_email\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Parties\" WHERE typeof(\"party_email\")='text' AND length(\"party_email\")<=60 AND (lower(\"party_email\") IN ('contain', 'party') OR instr(lower(\"party_email\"), 'party') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 4 AS k, \"party_phone\" AS v, CASE WHEN lower(\"party_phone\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Parties\" WHERE typeof(\"party_phone\")='text' AND length(\"party_phone\")<=60 AND (lower(\"party_phone\") IN ('contain', 'party') OR instr(lower(\"party_phone\"), 'party') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 5 AS k, \"address_type_code\" AS v, CASE WHEN lower(\"address_type_code\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Party_Addresses\" WHERE typeof(\"address_type_code\")='text' AND length(\"address_type_code\")<=60 AND (lower(\"address_type_code\") IN ('contain', 'party') OR instr(lower(\"address_type_code\"), 'party') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 6 AS k, \"form_status_code\" AS v, CASE WHEN lower(\"form_status_code\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Party_Forms\" WHERE typeof(\"form_status_code\")='text' AND length(\"form_status_code\")<=60 AND (lower(\"form_status_code\") IN ('contain', 'party') OR instr(lower(\"form_status_code\"), 'party') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 7 AS k, \"country\" AS v, CASE WHEN lower(\"country\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Addresses\" WHERE typeof(\"country\")='text' AND length(\"country\")<=60 AND (lower(\"country\") IN ('contain', 'party') OR instr(lower(\"country\"), 'party') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 8 AS k, \"state_province_county\" AS v, CASE WHEN lower(\"state_province_county\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Addresses\" WHERE typeof(\"state_province_county\")='text' AND length(\"state_province_county\")<=60 AND (lower(\"state_province_county\") IN ('contain', 'party') OR instr(lower(\"state_province_county\"), 'party') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 9 AS k, \"town_city\" AS v, CASE WHEN lower(\"town_city\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Addresses\" WHERE typeof(\"town_city\")='text' AND length(\"town_city\")<=60 AND (lower(\"town_city\") IN ('contain', 'party') OR instr(lower(\"town_city\"), 'party') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 10 AS k, \"zip_postcode\" AS v, CASE WHEN lower(\"zip_postcode\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Addresses\" WHERE typeof(\"zip_postcode\")='text' AND length(\"zip_postcode\")<=60 AND (lower(\"zip_postcode\") IN ('contain', 'party') OR instr(lower(\"zip_postcode\"), 'party') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 11 AS k, \"form_description\" AS v, CASE WHEN lower(\"form_description\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Forms\" WHERE typeof(\"form_description\")='text' AND length(\"form_description\")<=60 AND (lower(\"form_description\") IN ('contain', 'party') OR instr(lower(\"form_description\"), 'party') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 12 AS k, \"form_name\" AS v, CASE WHEN lower(\"form_name\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Forms\" WHERE typeof(\"form_name\")='text' AND length(\"form_name\")<=60 AND (lower(\"form_name\") IN ('contain', 'party') OR instr(lower(\"form_name\"), 'party') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 13 AS k, \"form_type_code\" AS v, CASE WHEN lower(\"form_type_code\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Forms\" WHERE typeof(\"form_type_code\")='text' AND length(\"form_type_code\")<=60 AND (lower(\"form_type_code\") IN ('contain', 'party') OR instr(lower(\"form_type_code\"), 'party') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 14 AS k, \"individual_first_name\" AS v, CASE WHEN lower(\"individual_first_name\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Individuals\" WHERE typeof(\"individual_first_name\")='text' AND length(\"individual_first_name\")<=60 AND (lower(\"individual_first_name\") IN ('contain', 'party') OR instr(lower(\"individual_first_name\"), 'party') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 15 AS k, \"individual_last_name\" AS v, CASE WHEN lower(\"individual_last_name\") IN ('contain', 'party') THEN 3 ELSE 2 END AS s FROM \"Individuals\" WHERE typeof(\"individual_last_name\")='text' AND length(\"individual_last_name\")<=60 AND (lower(\"individual_last_name\") IN ('contain', 'party') OR instr(lower(\"individual_last_name\"), 'party') > 0) LIMIT 2)) ORDER BY s DESC, k LIMIT 8",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "k",
+              "v",
+              "s"
+            ],
+            "rows": [
+              [
+                0,
+                "Green Party",
+                2
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT organization_name FROM organizations WHERE organization_name LIKE '%party%'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "organization_name"
+            ],
+            "rows": [
+              [
+                "Green Party"
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT Organizations.organization_name\nFROM Organizations\nWHERE organization_name LIKE '%Party%';"
+          "sql": "SELECT organization_name FROM organizations WHERE organization_name LIKE '%party%'"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 6
     },
     {
       "id": "validation-02f77affeeb4f92d",
-      "sql": "SELECT Status\nFROM roller_coaster\nGROUP BY Status\nHAVING COUNT(*) > 2;",
+      "sql": "SELECT status FROM roller_coaster GROUP BY status HAVING COUNT(*) > 2",
       "trace": [
         {
           "tool": "check",
@@ -26334,8 +26269,24 @@
           ]
         },
         {
+          "tool": "execute",
+          "sql": "SELECT k, v, s FROM (SELECT * FROM (SELECT DISTINCT 0 AS k, \"Status\" AS v, CASE WHEN lower(\"Status\") IN ('closed', 'open', 'shared', 'two') THEN 3 ELSE 2 END AS s FROM \"roller_coaster\" WHERE typeof(\"Status\")='text' AND length(\"Status\")<=60 AND (lower(\"Status\") IN ('closed', 'open', 'shared', 'two') OR instr(lower(\"Status\"), 'closed') > 0 OR instr(lower(\"Status\"), 'open') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 1 AS k, \"Name\" AS v, CASE WHEN lower(\"Name\") IN ('closed', 'open', 'shared', 'two') THEN 3 ELSE 2 END AS s FROM \"roller_coaster\" WHERE typeof(\"Name\")='text' AND length(\"Name\")<=60 AND (lower(\"Name\") IN ('closed', 'open', 'shared', 'two') OR instr(lower(\"Name\"), 'closed') > 0 OR instr(lower(\"Name\"), 'open') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 2 AS k, \"Opened\" AS v, CASE WHEN lower(\"Opened\") IN ('closed', 'open', 'shared', 'two') THEN 3 ELSE 2 END AS s FROM \"roller_coaster\" WHERE typeof(\"Opened\")='text' AND length(\"Opened\")<=60 AND (lower(\"Opened\") IN ('closed', 'open', 'shared', 'two') OR instr(lower(\"Opened\"), 'closed') > 0 OR instr(lower(\"Opened\"), 'open') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 3 AS k, \"Park\" AS v, CASE WHEN lower(\"Park\") IN ('closed', 'open', 'shared', 'two') THEN 3 ELSE 2 END AS s FROM \"roller_coaster\" WHERE typeof(\"Park\")='text' AND length(\"Park\")<=60 AND (lower(\"Park\") IN ('closed', 'open', 'shared', 'two') OR instr(lower(\"Park\"), 'closed') > 0 OR instr(lower(\"Park\"), 'open') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 4 AS k, \"Speed\" AS v, CASE WHEN lower(\"Speed\") IN ('closed', 'open', 'shared', 'two') THEN 3 ELSE 2 END AS s FROM \"roller_coaster\" WHERE typeof(\"Speed\")='text' AND length(\"Speed\")<=60 AND (lower(\"Speed\") IN ('closed', 'open', 'shared', 'two') OR instr(lower(\"Speed\"), 'closed') > 0 OR instr(lower(\"Speed\"), 'open') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 5 AS k, \"Languages\" AS v, CASE WHEN lower(\"Languages\") IN ('closed', 'open', 'shared', 'two') THEN 3 ELSE 2 END AS s FROM \"country\" WHERE typeof(\"Languages\")='text' AND length(\"Languages\")<=60 AND (lower(\"Languages\") IN ('closed', 'open', 'shared', 'two') OR instr(lower(\"Languages\"), 'closed') > 0 OR instr(lower(\"Languages\"), 'open') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 6 AS k, \"Name\" AS v, CASE WHEN lower(\"Name\") IN ('closed', 'open', 'shared', 'two') THEN 3 ELSE 2 END AS s FROM \"country\" WHERE typeof(\"Name\")='text' AND length(\"Name\")<=60 AND (lower(\"Name\") IN ('closed', 'open', 'shared', 'two') OR instr(lower(\"Name\"), 'closed') > 0 OR instr(lower(\"Name\"), 'open') > 0) LIMIT 2)) ORDER BY s DESC, k LIMIT 8",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "k",
+              "v",
+              "s"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null
+          }
+        },
+        {
           "tool": "check",
-          "sql": "SELECT Status FROM roller_coaster GROUP BY Status HAVING COUNT(Status) > 2",
+          "sql": "SELECT status FROM roller_coaster GROUP BY status HAVING COUNT(*) > 2",
           "observation": {
             "ok": true,
             "columns": [
@@ -26349,27 +26300,8 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT Status FROM roller_coaster WHERE Status > 2",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Status"
-            ],
-            "rows": [
-              [
-                "Operating"
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
           "tool": "submit",
-          "sql": "SELECT Status\nFROM roller_coaster\nGROUP BY Status\nHAVING COUNT(*) > 2;"
+          "sql": "SELECT status FROM roller_coaster GROUP BY status HAVING COUNT(*) > 2"
         }
       ],
       "tool_calls": 6
@@ -26576,7 +26508,7 @@
     },
     {
       "id": "validation-4a37f9727ac82a31",
-      "sql": "SELECT DISTINCT channel.Name FROM channel JOIN broadcast ON channel.Channel_ID = broadcast.Channel_ID JOIN broadcast_share ON channel.Channel_ID = broadcast_share.Channel_ID WHERE broadcast.Time_of_day IN ('Morning', 'Night') GROUP BY channel.Channel_ID HAVING COUNT(DISTINCT broadcast.Time_of_day) = 2",
+      "sql": "SELECT t1.name FROM channel AS t1 JOIN broadcast AS t2 ON t1.channel_id = t2.channel_id WHERE t2.time_of_day = 'Morning' INTERSECT SELECT t1.name FROM channel AS t1 JOIN broadcast AS t2 ON t1.channel_id = t2.channel_id WHERE t2.time_of_day = 'Night'",
       "trace": [
         {
           "tool": "check",
@@ -26808,7 +26740,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT channel.Name FROM channel JOIN broadcast ON channel.Channel_ID = broadcast.Channel_ID JOIN broadcast_share ON channel.Channel_ID = broadcast_share.Channel_ID WHERE broadcast.Time_of_day IN ('Morning', 'Night') GROUP BY channel.Channel_ID HAVING COUNT(DISTINCT broadcast.Time_of_day) = 2",
+          "sql": "SELECT t1.name FROM channel AS t1 JOIN broadcast AS t2 ON t1.channel_id = t2.channel_id WHERE t2.time_of_day = 'Morning' INTERSECT SELECT t1.name FROM channel AS t1 JOIN broadcast AS t2 ON t1.channel_id = t2.channel_id WHERE t2.time_of_day = 'Night'",
           "observation": {
             "ok": true,
             "columns": [
@@ -26823,7 +26755,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT channel.Name FROM channel JOIN broadcast ON channel.Channel_ID = broadcast.Channel_ID JOIN broadcast_share ON channel.Channel_ID = broadcast_share.Channel_ID WHERE broadcast.Time_of_day IN ('07:00', '19:00') GROUP BY channel.Channel_ID HAVING COUNT(*) = 2",
+          "sql": "SELECT DISTINCT channel.Name FROM channel JOIN broadcast ON channel.Channel_ID = broadcast.Channel_ID JOIN broadcast_share ON channel.Channel_ID = broadcast_share.Channel_ID WHERE broadcast.Time_of_day IN ('Morning', 'Night') GROUP BY channel.Channel_ID HAVING COUNT(DISTINCT broadcast.Time_of_day) = 2",
           "observation": {
             "ok": true,
             "columns": [
@@ -26838,7 +26770,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT DISTINCT channel.Name FROM channel JOIN broadcast ON channel.Channel_ID = broadcast.Channel_ID JOIN broadcast_share ON channel.Channel_ID = broadcast_share.Channel_ID WHERE broadcast.Time_of_day IN ('Morning', 'Night') GROUP BY channel.Channel_ID HAVING COUNT(DISTINCT broadcast.Time_of_day) = 2"
+          "sql": "SELECT t1.name FROM channel AS t1 JOIN broadcast AS t2 ON t1.channel_id = t2.channel_id WHERE t2.time_of_day = 'Morning' INTERSECT SELECT t1.name FROM channel AS t1 JOIN broadcast AS t2 ON t1.channel_id = t2.channel_id WHERE t2.time_of_day = 'Night'"
         }
       ],
       "tool_calls": 8
@@ -27660,7 +27592,7 @@
     },
     {
       "id": "validation-aee6e8c41e83cad0",
-      "sql": "SELECT culture_company.Company_name\nFROM culture_company\nJOIN movie ON culture_company.movie_id = movie.movie_id\nWHERE movie.Year = 1999;",
+      "sql": "SELECT t2.company_name FROM movie AS t1 JOIN culture_company AS t2 ON t1.movie_id = t2.movie_id WHERE t1.year = 1999",
       "trace": [
         {
           "tool": "check",
@@ -27851,15 +27783,30 @@
           ]
         },
         {
+          "tool": "check",
+          "sql": "SELECT t2.company_name FROM movie AS t1 JOIN culture_company AS t2 ON t1.movie_id = t2.movie_id WHERE t1.year = 1999",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Company_name"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT culture_company.Company_name\nFROM culture_company\nJOIN movie ON culture_company.movie_id = movie.movie_id\nWHERE movie.Year = 1999;"
+          "sql": "SELECT t2.company_name FROM movie AS t1 JOIN culture_company AS t2 ON t1.movie_id = t2.movie_id WHERE t1.year = 1999"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "validation-1d4d4619bfd66581",
-      "sql": "SELECT DISTINCT Products.product_id, COUNT(DISTINCT Order_Items.order_id) AS unique_orders FROM Products JOIN Order_Items ON Products.product_id = Order_Items.product_id GROUP BY Products.product_id",
+      "sql": "SELECT DISTINCT product_id, COUNT(DISTINCT \"order_items\".\"order_id\") FROM order_items GROUP BY product_id",
       "trace": [
         {
           "tool": "check",
@@ -28366,6 +28313,22 @@
         },
         {
           "tool": "check",
+          "sql": "SELECT product_id, COUNT(DISTINCT order_id) FROM order_items GROUP BY product_id",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "product_id",
+              "COUNT(DISTINCT order_id)"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
           "sql": "SELECT DISTINCT Products.product_id, COUNT(DISTINCT Order_Items.order_id) AS unique_orders FROM Products JOIN Order_Items ON Products.product_id = Order_Items.product_id GROUP BY Products.product_id",
           "observation": {
             "ok": true,
@@ -28381,15 +28344,47 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT DISTINCT product_id, COUNT(DISTINCT order_id) FROM order_items GROUP BY product_id",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "product_id",
+              "COUNT(DISTINCT order_id)"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT DISTINCT product_id, COUNT(DISTINCT \"order_items\".\"order_id\") FROM order_items GROUP BY product_id",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "product_id",
+              "COUNT(DISTINCT \"order_items\".\"order_id\")"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT DISTINCT Products.product_id, COUNT(DISTINCT Order_Items.order_id) AS unique_orders FROM Products JOIN Order_Items ON Products.product_id = Order_Items.product_id GROUP BY Products.product_id"
+          "sql": "SELECT DISTINCT product_id, COUNT(DISTINCT \"order_items\".\"order_id\") FROM order_items GROUP BY product_id"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 8
     },
     {
       "id": "validation-36ce398902e7135d",
-      "sql": "SELECT council_tax_id FROM Rent_Arrears WHERE cmi_cross_ref_id = (SELECT cmi_cross_ref_id FROM Customer_Master_Index WHERE LOWER(cmi_details) <> LOWER('Schmidt, Kertzmann and Lubowitz'))",
+      "sql": "SELECT DISTINCT r.council_tax_id\nFROM Rent_Arrears r\nJOIN CMI_Cross_References c ON r.cmi_cross_ref_id = c.cmi_cross_ref_id\nJOIN Customer_Master_Index cm ON c.master_customer_id = cm.master_customer_id\nWHERE cm.cmi_details NOT LIKE '%Schmidt, Kertzmann and Lubowitz%';",
       "trace": [
         {
           "tool": "check",
@@ -28629,71 +28624,27 @@
           ]
         },
         {
-          "tool": "check",
-          "sql": "SELECT council_tax_id FROM Rent_Arrears WHERE cmi_cross_ref_id = (SELECT cmi_cross_ref_id FROM Customer_Master_Index WHERE cmi_details <> 'Schmidt, Kertzmann and Lubowitz')",
+          "tool": "execute",
+          "sql": "SELECT k, v, s FROM (SELECT * FROM (SELECT DISTINCT 0 AS k, \"cmi_details\" AS v, CASE WHEN lower(\"cmi_details\") IN ('detail', 'kertzmann', 'lubowitz', 'm.a.', 'm.s.', 'ma', 'master', 'ms', 'related', 'renting', 'schmidt', 'schmidt, kertzmann and lubowitz') THEN 3 ELSE 2 END AS s FROM \"Customer_Master_Index\" WHERE typeof(\"cmi_details\")='text' AND length(\"cmi_details\")<=60 AND (lower(\"cmi_details\") IN ('detail', 'kertzmann', 'lubowitz', 'm.a.', 'm.s.', 'ma', 'master', 'ms', 'related', 'renting', 'schmidt', 'schmidt, kertzmann and lubowitz') OR instr(lower(\"cmi_details\"), 'kertzmann') > 0 OR instr(lower(\"cmi_details\"), 'lubowitz') > 0 OR instr(lower(\"cmi_details\"), 'master') > 0 OR instr(lower(\"cmi_details\"), 'schmidt') > 0 OR instr(lower(\"cmi_details\"), 'schmidt, kertzmann and lubowitz') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 1 AS k, \"source_system_code\" AS v, CASE WHEN lower(\"source_system_code\") IN ('detail', 'kertzmann', 'lubowitz', 'm.a.', 'm.s.', 'ma', 'master', 'ms', 'related', 'renting', 'schmidt', 'schmidt, kertzmann and lubowitz') THEN 3 ELSE 2 END AS s FROM \"CMI_Cross_References\" WHERE typeof(\"source_system_code\")='text' AND length(\"source_system_code\")<=60 AND (lower(\"source_system_code\") IN ('detail', 'kertzmann', 'lubowitz', 'm.a.', 'm.s.', 'ma', 'master', 'ms', 'related', 'renting', 'schmidt', 'schmidt, kertzmann and lubowitz') OR instr(lower(\"source_system_code\"), 'kertzmann') > 0 OR instr(lower(\"source_system_code\"), 'lubowitz') > 0 OR instr(lower(\"source_system_code\"), 'master') > 0 OR instr(lower(\"source_system_code\"), 'schmidt') > 0 OR instr(lower(\"source_system_code\"), 'schmidt, kertzmann and lubowitz') > 0) LIMIT 2)) ORDER BY s DESC, k LIMIT 8",
           "observation": {
             "ok": true,
             "columns": [
-              "council_tax_id"
+              "k",
+              "v",
+              "s"
             ],
             "rows": [],
             "row_count": 0,
             "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT council_tax_id FROM Rent_Arrears WHERE NOT cmi_cross_ref_id IN (SELECT cmi_cross_ref_id FROM Customer_Master_Index WHERE cmi_details = 'Schmidt, Kertzmann and Lubowitz')",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "council_tax_id"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT council_tax_id FROM Rent_Arrears WHERE cmi_cross_ref_id IN (SELECT cmi_cross_ref_id FROM Customer_Master_Index WHERE cmi_details <> 'Schmidt, Kertzmann and Lubowitz')",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "council_tax_id"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT council_tax_id FROM Rent_Arrears WHERE cmi_cross_ref_id = (SELECT cmi_cross_ref_id FROM Customer_Master_Index WHERE LOWER(cmi_details) <> LOWER('Schmidt, Kertzmann and Lubowitz'))",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "council_tax_id"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
+            "error": null
           }
         },
         {
           "tool": "submit",
-          "sql": "SELECT council_tax_id FROM Rent_Arrears WHERE cmi_cross_ref_id = (SELECT cmi_cross_ref_id FROM Customer_Master_Index WHERE LOWER(cmi_details) <> LOWER('Schmidt, Kertzmann and Lubowitz'))"
+          "sql": "SELECT DISTINCT r.council_tax_id\nFROM Rent_Arrears r\nJOIN CMI_Cross_References c ON r.cmi_cross_ref_id = c.cmi_cross_ref_id\nJOIN Customer_Master_Index cm ON c.master_customer_id = cm.master_customer_id\nWHERE cm.cmi_details NOT LIKE '%Schmidt, Kertzmann and Lubowitz%';"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 5
     },
     {
       "id": "validation-3938199b48c562f6",
@@ -29135,7 +29086,7 @@
     },
     {
       "id": "validation-14253c0fc3a4dc0d",
-      "sql": "SELECT DISTINCT mill.name\nFROM mill\nJOIN bridge ON mill.architect_id = bridge.architect_id\nWHERE bridge.length_meters > 80;",
+      "sql": "SELECT DISTINCT t1.name FROM mill AS t1 JOIN architect AS t2 ON t1.architect_id = t2.id JOIN bridge AS t3 ON t3.architect_id = t2.id WHERE t3.length_meters > 80",
       "trace": [
         {
           "tool": "check",
@@ -29342,7 +29293,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT t1.name FROM architect AS t1 JOIN bridge AS t2 ON t1.id = t2.architect_id WHERE t2.length_meters > 80",
+          "sql": "SELECT DISTINCT t1.name FROM mill AS t1 JOIN architect AS t2 ON t1.architect_id = t2.id JOIN bridge AS t3 ON t3.architect_id = t2.id WHERE t3.length_meters > 80",
           "observation": {
             "ok": true,
             "columns": [
@@ -29350,34 +29301,37 @@
             ],
             "rows": [
               [
-                "Zaha Hadid"
+                "Moulin de Momalle"
               ]
             ],
             "row_count": 1,
             "truncated": false,
             "error": null,
-            "matches_example": false
+            "matches_example": true
           }
         },
         {
           "tool": "check",
-          "sql": "SELECT DISTINCT name FROM mill WHERE built_year = (SELECT MAX(built_year) FROM bridge WHERE length_meters > 80) UNION SELECT DISTINCT name FROM mill WHERE architect_id = (SELECT architect_id FROM bridge WHERE length_meters > 80)",
+          "sql": "SELECT DISTINCT t1.name FROM mill AS t1 JOIN architect AS t2 ON t1.architect_id = t2.id JOIN bridge AS t3 ON t3.architect_id = t2.id WHERE t3.length_meters > 80 INTERSECT SELECT DISTINCT t1.name FROM mill AS t1 JOIN architect AS t2 ON t1.architect_id = t2.id JOIN bridge AS t3 ON t3.architect_id = t2.id WHERE t3.length_meters > 80",
           "observation": {
-            "ok": false,
-            "columns": [],
-            "rows": [],
-            "row_count": 0,
+            "ok": true,
+            "columns": [
+              "name"
+            ],
+            "rows": [
+              [
+                "Moulin de Momalle"
+              ]
+            ],
+            "row_count": 1,
             "truncated": false,
-            "error": {
-              "type": "OperationalError",
-              "message": "misuse of aggregate: MAX()"
-            },
-            "matches_example": false
+            "error": null,
+            "matches_example": true
           }
         },
         {
           "tool": "submit",
-          "sql": "SELECT DISTINCT mill.name\nFROM mill\nJOIN bridge ON mill.architect_id = bridge.architect_id\nWHERE bridge.length_meters > 80;"
+          "sql": "SELECT DISTINCT t1.name FROM mill AS t1 JOIN architect AS t2 ON t1.architect_id = t2.id JOIN bridge AS t3 ON t3.architect_id = t2.id WHERE t3.length_meters > 80"
         }
       ],
       "tool_calls": 7
@@ -30572,15 +30526,34 @@
           ]
         },
         {
+          "tool": "check",
+          "sql": "SELECT name FROM editor WHERE age = 24 OR age = 25",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "Name"
+            ],
+            "rows": [
+              [
+                "Mariusz Zalejski"
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
           "sql": "SELECT editor.Name\nFROM editor\nWHERE editor.Age = 24 OR editor.Age = 25;"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 5
     },
     {
       "id": "validation-fc40627f0b0bab17",
-      "sql": "SELECT course_name FROM courses JOIN Student_Course_Enrolment ON \"Student_Course_Enrolment\".\"course_id\" = \"courses\".\"course_id\" GROUP BY course_name ORDER BY COUNT(*) DESC LIMIT 1",
+      "sql": "SELECT c.course_name\nFROM Courses c\nJOIN Student_Course_Enrolment s ON c.course_id = s.course_id\nGROUP BY c.course_name\nORDER BY COUNT(DISTINCT s.student_id) DESC\nLIMIT 1;",
       "trace": [
         {
           "tool": "check",
@@ -30899,22 +30872,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT course_name FROM courses GROUP BY course_name ORDER BY COUNT(*) DESC LIMIT 1",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "course_name"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT course_name FROM courses JOIN Student_Course_Enrolment ON \"Student_Course_Enrolment\".\"course_id\" = \"courses\".\"course_id\" GROUP BY course_name ORDER BY COUNT(*) DESC LIMIT 1",
+          "sql": "SELECT t1.course_name FROM courses AS t1 JOIN student_course_enrolment AS t2 ON t1.course_id = t2.course_id GROUP BY t1.course_name ORDER BY COUNT(*) DESC LIMIT 1",
           "observation": {
             "ok": true,
             "columns": [
@@ -30929,14 +30887,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT course_name FROM courses JOIN Student_Course_Enrolment ON \"Student_Course_Enrolment\".\"course_id\" = \"courses\".\"course_id\" GROUP BY course_name ORDER BY COUNT(*) DESC LIMIT 1"
+          "sql": "SELECT c.course_name\nFROM Courses c\nJOIN Student_Course_Enrolment s ON c.course_id = s.course_id\nGROUP BY c.course_name\nORDER BY COUNT(DISTINCT s.student_id) DESC\nLIMIT 1;"
         }
       ],
-      "tool_calls": 7
+      "tool_calls": 6
     },
     {
       "id": "validation-d6427352ac250d9e",
-      "sql": "SELECT T1.Fname, T1.Lname FROM Student AS T1 JOIN Lives_in AS T2 ON T1.StuID = T2.stuid JOIN Has_amenity AS T3 ON T2.dormid = T3.dormid JOIN Dorm_amenity AS T4 ON T3.amenid = T4.amenid WHERE T4.amenity_name = 'TV Lounge'",
+      "sql": "SELECT t1.fname, t1.lname FROM student AS t1 JOIN lives_in AS t2 ON t1.stuid = t2.stuid WHERE t2.dormid IN (SELECT t3.dormid FROM has_amenity AS t3 JOIN dorm_amenity AS t4 ON t3.amenid = t4.amenid WHERE t4.amenity_name = 'TV Lounge')",
       "trace": [
         {
           "tool": "check",
@@ -30966,43 +30924,6 @@
         {
           "tool": "check",
           "sql": "SELECT Student.LName, Student.Fname\nFROM Student\nJOIN Lives_in ON Student.StuID = Lives_in.stuid\nJOIN Has_amenity ON Lives_in.dormid = Has_amenity.dormid\nJOIN Dorm_amenity ON Has_amenity.amenid = Dorm_amenity.amenid\nWHERE Dorm_amenity.amenity_name = 'TV Lounge';",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "LName",
-              "Fname"
-            ],
-            "rows": [
-              [
-                "Smith",
-                "Linda"
-              ],
-              [
-                "Gompers",
-                "Paul"
-              ],
-              [
-                "Nelson",
-                "Jandy"
-              ],
-              [
-                "Lee",
-                "Derek"
-              ],
-              [
-                "Brown",
-                "Eric"
-              ]
-            ],
-            "row_count": 5,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT Student.LName, Student.Fname\nFROM Student\nJOIN Lives_in ON Student.StuID = Lives_in.Stuid\nJOIN Has_amenity ON Lives_in.dormid = Has_amenity.dormid\nJOIN Dorm_amenity ON Has_amenity.amenid = Dorm_amenity.amenid\nWHERE Dorm_amenity.amenity_name = 'TV Lounge';",
           "observation": {
             "ok": true,
             "columns": [
@@ -31231,47 +31152,8 @@
           }
         },
         {
-          "tool": "execute",
-          "sql": "SELECT DISTINCT amenity_name FROM Dorm_amenity WHERE amenity_name IS NOT NULL LIMIT 15",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "amenity_name"
-            ],
-            "rows": [
-              [
-                "TV Lounge"
-              ],
-              [
-                "Pub in Basement"
-              ],
-              [
-                "Carpeted Rooms"
-              ],
-              [
-                "4 Walls"
-              ],
-              [
-                "Roof"
-              ],
-              [
-                "Ethernet Ports"
-              ],
-              [
-                "Air Conditioning"
-              ],
-              [
-                "Heat"
-              ]
-            ],
-            "row_count": 9,
-            "truncated": true,
-            "error": null
-          }
-        },
-        {
           "tool": "check",
-          "sql": "SELECT T1.Fname, T1.Lname FROM Student AS T1 JOIN Lives_in AS T2 ON T1.StuID = T2.stuid JOIN Has_amenity AS T3 ON T2.dormid = T3.dormid JOIN Dorm_amenity AS T4 ON T3.amenid = T4.amenid WHERE T4.amenity_name = 'TV Lounge'",
+          "sql": "SELECT t1.fname, t1.lname FROM student AS t1 JOIN lives_in AS t2 ON t1.stuid = t2.stuid WHERE t2.dormid IN (SELECT t3.dormid FROM has_amenity AS t3 JOIN dorm_amenity AS t4 ON t3.amenid = t4.amenid WHERE t4.amenity_name = 'TV Lounge')",
           "observation": {
             "ok": true,
             "columns": [
@@ -31308,14 +31190,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT T1.Fname, T1.Lname FROM Student AS T1 JOIN Lives_in AS T2 ON T1.StuID = T2.stuid JOIN Has_amenity AS T3 ON T2.dormid = T3.dormid JOIN Dorm_amenity AS T4 ON T3.amenid = T4.amenid WHERE T4.amenity_name = 'TV Lounge'"
+          "sql": "SELECT t1.fname, t1.lname FROM student AS t1 JOIN lives_in AS t2 ON t1.stuid = t2.stuid WHERE t2.dormid IN (SELECT t3.dormid FROM has_amenity AS t3 JOIN dorm_amenity AS t4 ON t3.amenid = t4.amenid WHERE t4.amenity_name = 'TV Lounge')"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 6
     },
     {
       "id": "validation-c8ff43a0c0154538",
-      "sql": "SELECT p.Name\nFROM employment e\nJOIN company c ON e.Company_ID = c.Company_ID\nJOIN people p ON e.People_ID = p.People_ID\nWHERE c.Sales_in_Billion > 200;",
+      "sql": "SELECT t2.name FROM employment AS t1 JOIN people AS t2 ON t1.people_id = t2.people_id JOIN company AS t3 ON t1.company_id = t3.company_id WHERE t3.sales_in_billion > 200",
       "trace": [
         {
           "tool": "check",
@@ -31489,7 +31371,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT t1.name FROM company AS t1 JOIN employment AS t2 ON t1.company_id = t2.company_id WHERE t1.sales_in_billion > 200",
+          "sql": "SELECT t2.name FROM employment AS t1 JOIN people AS t2 ON t1.people_id = t2.people_id JOIN company AS t3 ON t1.company_id = t3.company_id WHERE t3.sales_in_billion > 200",
           "observation": {
             "ok": true,
             "columns": [
@@ -31504,14 +31386,14 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT p.Name\nFROM employment e\nJOIN company c ON e.Company_ID = c.Company_ID\nJOIN people p ON e.People_ID = p.People_ID\nWHERE c.Sales_in_Billion > 200;"
+          "sql": "SELECT t2.name FROM employment AS t1 JOIN people AS t2 ON t1.people_id = t2.people_id JOIN company AS t3 ON t1.company_id = t3.company_id WHERE t3.sales_in_billion > 200"
         }
       ],
       "tool_calls": 5
     },
     {
       "id": "validation-136348e30ccdd152",
-      "sql": "SELECT SUM(Visits_Restaurant.Spent) AS Total_Spent\nFROM Student\nJOIN Visits_Restaurant ON Student.StuID = Visits_Restaurant.StuID\nWHERE Student.LName = 'Smith' AND Student.Fname = 'Linda';",
+      "sql": "SELECT SUM(\"visits_restaurant\".\"Spent\") FROM student JOIN visits_restaurant ON student.stuid = visits_restaurant.stuid WHERE student.fname = 'Linda' AND student.lname = 'Smith'",
       "trace": [
         {
           "tool": "check",
@@ -31744,11 +31626,84 @@
           ]
         },
         {
+          "tool": "execute",
+          "sql": "SELECT k, v, s FROM (SELECT * FROM (SELECT DISTINCT 0 AS k, \"Fname\" AS v, CASE WHEN lower(\"Fname\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') THEN 3 ELSE 2 END AS s FROM \"Student\" WHERE typeof(\"Fname\")='text' AND length(\"Fname\")<=60 AND (lower(\"Fname\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') OR instr(lower(\"Fname\"), 'linda') > 0 OR instr(lower(\"Fname\"), 'linda smith') > 0 OR instr(lower(\"Fname\"), 'smith') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 1 AS k, \"LName\" AS v, CASE WHEN lower(\"LName\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') THEN 3 ELSE 2 END AS s FROM \"Student\" WHERE typeof(\"LName\")='text' AND length(\"LName\")<=60 AND (lower(\"LName\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') OR instr(lower(\"LName\"), 'linda') > 0 OR instr(lower(\"LName\"), 'linda smith') > 0 OR instr(lower(\"LName\"), 'smith') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 2 AS k, \"Sex\" AS v, CASE WHEN lower(\"Sex\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') THEN 3 ELSE 2 END AS s FROM \"Student\" WHERE typeof(\"Sex\")='text' AND length(\"Sex\")<=60 AND (lower(\"Sex\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') OR instr(lower(\"Sex\"), 'linda') > 0 OR instr(lower(\"Sex\"), 'linda smith') > 0 OR instr(lower(\"Sex\"), 'smith') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 3 AS k, \"city_code\" AS v, CASE WHEN lower(\"city_code\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') THEN 3 ELSE 2 END AS s FROM \"Student\" WHERE typeof(\"city_code\")='text' AND length(\"city_code\")<=60 AND (lower(\"city_code\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') OR instr(lower(\"city_code\"), 'linda') > 0 OR instr(lower(\"city_code\"), 'linda smith') > 0 OR instr(lower(\"city_code\"), 'smith') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 4 AS k, \"Time\" AS v, CASE WHEN lower(\"Time\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') THEN 3 ELSE 2 END AS s FROM \"Visits_Restaurant\" WHERE typeof(\"Time\")='text' AND length(\"Time\")<=60 AND (lower(\"Time\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') OR instr(lower(\"Time\"), 'linda') > 0 OR instr(lower(\"Time\"), 'linda smith') > 0 OR instr(lower(\"Time\"), 'smith') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 5 AS k, \"ResName\" AS v, CASE WHEN lower(\"ResName\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') THEN 3 ELSE 2 END AS s FROM \"Restaurant\" WHERE typeof(\"ResName\")='text' AND length(\"ResName\")<=60 AND (lower(\"ResName\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') OR instr(lower(\"ResName\"), 'linda') > 0 OR instr(lower(\"ResName\"), 'linda smith') > 0 OR instr(lower(\"ResName\"), 'smith') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 6 AS k, \"ResTypeDescription\" AS v, CASE WHEN lower(\"ResTypeDescription\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') THEN 3 ELSE 2 END AS s FROM \"Restaurant_Type\" WHERE typeof(\"ResTypeDescription\")='text' AND length(\"ResTypeDescription\")<=60 AND (lower(\"ResTypeDescription\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') OR instr(lower(\"ResTypeDescription\"), 'linda') > 0 OR instr(lower(\"ResTypeDescription\"), 'linda smith') > 0 OR instr(lower(\"ResTypeDescription\"), 'smith') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 7 AS k, \"ResTypeName\" AS v, CASE WHEN lower(\"ResTypeName\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') THEN 3 ELSE 2 END AS s FROM \"Restaurant_Type\" WHERE typeof(\"ResTypeName\")='text' AND length(\"ResTypeName\")<=60 AND (lower(\"ResTypeName\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') OR instr(lower(\"ResTypeName\"), 'linda') > 0 OR instr(lower(\"ResTypeName\"), 'linda smith') > 0 OR instr(lower(\"ResTypeName\"), 'smith') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 8 AS k, \"Address\" AS v, CASE WHEN lower(\"Address\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') THEN 3 ELSE 2 END AS s FROM \"Restaurant\" WHERE typeof(\"Address\")='text' AND length(\"Address\")<=60 AND (lower(\"Address\") IN ('linda', 'linda smith', 'long', 'smith', 'spend') OR instr(lower(\"Address\"), 'linda') > 0 OR instr(lower(\"Address\"), 'linda smith') > 0 OR instr(lower(\"Address\"), 'smith') > 0) LIMIT 2)) ORDER BY s DESC, k LIMIT 8",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "k",
+              "v",
+              "s"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT SUM(spent) FROM student JOIN visits_restaurant ON student.stuid = visits_restaurant.stuid WHERE student.fname = 'Linda' AND student.lname = 'Smith'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "SUM(spent)"
+            ],
+            "rows": [
+              [
+                null
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT SUM(spent) FROM student JOIN visits_restaurant ON student.stuid = visits_restaurant.stuid WHERE student.lname = 'Linda' AND student.fname = 'Smith'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "SUM(spent)"
+            ],
+            "rows": [
+              [
+                null
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT SUM(\"visits_restaurant\".\"Spent\") FROM student JOIN visits_restaurant ON student.stuid = visits_restaurant.stuid WHERE student.fname = 'Linda' AND student.lname = 'Smith'",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "SUM(\"visits_restaurant\".\"Spent\")"
+            ],
+            "rows": [
+              [
+                null
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT SUM(Visits_Restaurant.Spent) AS Total_Spent\nFROM Student\nJOIN Visits_Restaurant ON Student.StuID = Visits_Restaurant.StuID\nWHERE Student.LName = 'Smith' AND Student.Fname = 'Linda';"
+          "sql": "SELECT SUM(\"visits_restaurant\".\"Spent\") FROM student JOIN visits_restaurant ON student.stuid = visits_restaurant.stuid WHERE student.fname = 'Linda' AND student.lname = 'Smith'"
         }
       ],
-      "tool_calls": 4
+      "tool_calls": 8
     },
     {
       "id": "validation-d22c3a920b525b66",
@@ -32529,7 +32484,7 @@
     },
     {
       "id": "validation-e271aa282462bdf7",
-      "sql": "SELECT country.Name, country.Area, country.Population\nFROM country\nJOIN roller_coaster ON country.Country_ID = roller_coaster.Country_ID\nGROUP BY country.Country_ID\nHAVING COUNT(DISTINCT CASE WHEN CAST(roller_coaster.Speed AS REAL) > 0 THEN roller_coaster.Roller_Coaster_ID END) >= 2;",
+      "sql": "SELECT t1.name, t1.area, t1.population FROM country AS t1 JOIN roller_coaster AS t2 ON t1.country_id = t2.country_id WHERE t2.speed > 60 INTERSECT SELECT t1.name, t1.area, t1.population FROM country AS t1 JOIN roller_coaster AS t2 ON t1.country_id = t2.country_id WHERE t2.speed < 55",
       "trace": [
         {
           "tool": "check",
@@ -32689,30 +32644,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT T1.Name, T1.Area, T1.Population FROM country AS T1 JOIN roller_coaster AS T2 ON T1.Country_ID = T2.Country_ID WHERE T2.Speed > 100",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Name",
-              "Area",
-              "Population"
-            ],
-            "rows": [
-              [
-                "Austria",
-                83871,
-                8206524
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT T1.Name, T1.Area, T1.Population FROM country AS T1 JOIN roller_coaster AS T2 ON T1.Country_ID = T2.Country_ID WHERE T2.Speed > T2.Speed",
+          "sql": "SELECT t1.name, t1.area, t1.population FROM country AS t1 JOIN roller_coaster AS t2 ON t1.country_id = t2.country_id WHERE t2.speed > 60 INTERSECT SELECT t1.name, t1.area, t1.population FROM country AS t1 JOIN roller_coaster AS t2 ON t1.country_id = t2.country_id WHERE t2.speed < 55",
           "observation": {
             "ok": true,
             "columns": [
@@ -32729,10 +32661,10 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT country.Name, country.Area, country.Population\nFROM country\nJOIN roller_coaster ON country.Country_ID = roller_coaster.Country_ID\nGROUP BY country.Country_ID\nHAVING COUNT(DISTINCT CASE WHEN CAST(roller_coaster.Speed AS REAL) > 0 THEN roller_coaster.Roller_Coaster_ID END) >= 2;"
+          "sql": "SELECT t1.name, t1.area, t1.population FROM country AS t1 JOIN roller_coaster AS t2 ON t1.country_id = t2.country_id WHERE t2.speed > 60 INTERSECT SELECT t1.name, t1.area, t1.population FROM country AS t1 JOIN roller_coaster AS t2 ON t1.country_id = t2.country_id WHERE t2.speed < 55"
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-3b364d78c765531e",
@@ -33092,7 +33024,7 @@
     },
     {
       "id": "validation-d379eea4a2b59524",
-      "sql": "SELECT Customers.customer_email, Customers.customer_name FROM Customers WHERE payment_method = 'Visa'",
+      "sql": "SELECT customer_email, customer_name FROM customers WHERE payment_method = 'Visa'",
       "trace": [
         {
           "tool": "check",
@@ -33143,47 +33075,6 @@
             "SELECT Customers.customer_name, Customers.customer_email\nFROM Customers\nWHERE Customers.payment_method = 'Visa';",
             "SELECT customer_name, customer_email\nFROM Customers\nWHERE payment_method = 'Visa';"
           ]
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT customer_name, customer_email\nFROM Customers\nWHERE payment_method = 'Visa';",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "customer_name",
-              "customer_email"
-            ],
-            "rows": [
-              [
-                "Ron Emard",
-                "shaniya45@example.net"
-              ],
-              [
-                "Geovanni Grady",
-                "elmira.langworth@example.org"
-              ],
-              [
-                "Dr. Karine Farrell",
-                "reichel.winnifred@example.org"
-              ],
-              [
-                "Lila Howe",
-                "leann.hamill@example.org"
-              ],
-              [
-                "Annabell Walsh",
-                "adriana83@example.org"
-              ],
-              [
-                "Aracely Borer V",
-                "rollin95@example.net"
-              ]
-            ],
-            "row_count": 6,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
-          }
         },
         {
           "tool": "schema",
@@ -33680,120 +33571,52 @@
           }
         },
         {
-          "tool": "execute",
-          "sql": "SELECT DISTINCT payment_method FROM Customers WHERE payment_method IS NOT NULL LIMIT 15",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "payment_method"
-            ],
-            "rows": [
-              [
-                "Visa"
-              ],
-              [
-                "MasterCard"
-              ],
-              [
-                "Discover"
-              ],
-              [
-                "American"
-              ]
-            ],
-            "row_count": 4,
-            "truncated": false,
-            "error": null
-          }
-        },
-        {
           "tool": "check",
-          "sql": "SELECT customer_name, customer_email FROM Customers WHERE payment_method = \"Visa\"",
+          "sql": "SELECT customer_email, customer_name FROM customers WHERE payment_method = 'Visa'",
           "observation": {
             "ok": true,
             "columns": [
-              "customer_name",
-              "customer_email"
+              "customer_email",
+              "customer_name"
             ],
             "rows": [
               [
-                "Ron Emard",
-                "shaniya45@example.net"
+                "shaniya45@example.net",
+                "Ron Emard"
               ],
               [
-                "Geovanni Grady",
-                "elmira.langworth@example.org"
+                "elmira.langworth@example.org",
+                "Geovanni Grady"
               ],
               [
-                "Dr. Karine Farrell",
-                "reichel.winnifred@example.org"
+                "reichel.winnifred@example.org",
+                "Dr. Karine Farrell"
               ],
               [
-                "Lila Howe",
-                "leann.hamill@example.org"
+                "leann.hamill@example.org",
+                "Lila Howe"
               ],
               [
-                "Annabell Walsh",
-                "adriana83@example.org"
+                "adriana83@example.org",
+                "Annabell Walsh"
               ],
               [
-                "Aracely Borer V",
-                "rollin95@example.net"
+                "rollin95@example.net",
+                "Aracely Borer V"
               ]
             ],
             "row_count": 6,
             "truncated": false,
             "error": null,
-            "matches_example": false
-          }
-        },
-        {
-          "tool": "check",
-          "sql": "SELECT T2.customer_name, T2.customer_email FROM Customers AS T1 JOIN Customers AS T2 ON T1.customer_id = T2.customer_id WHERE T1.payment_method = \"Visa\"",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "customer_name",
-              "customer_email"
-            ],
-            "rows": [
-              [
-                "Ron Emard",
-                "shaniya45@example.net"
-              ],
-              [
-                "Geovanni Grady",
-                "elmira.langworth@example.org"
-              ],
-              [
-                "Dr. Karine Farrell",
-                "reichel.winnifred@example.org"
-              ],
-              [
-                "Lila Howe",
-                "leann.hamill@example.org"
-              ],
-              [
-                "Annabell Walsh",
-                "adriana83@example.org"
-              ],
-              [
-                "Aracely Borer V",
-                "rollin95@example.net"
-              ]
-            ],
-            "row_count": 6,
-            "truncated": false,
-            "error": null,
-            "matches_example": false
+            "matches_example": true
           }
         },
         {
           "tool": "submit",
-          "sql": "SELECT Customers.customer_email, Customers.customer_name FROM Customers WHERE payment_method = 'Visa'"
+          "sql": "SELECT customer_email, customer_name FROM customers WHERE payment_method = 'Visa'"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 5
     },
     {
       "id": "validation-f279ebe82ac5bb54",
@@ -34067,27 +33890,6 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT Title, Director\nFROM movie\nWHERE Year <= 2000\nORDER BY Gross_worldwide DESC\nLIMIT 1",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "Title",
-              "Director"
-            ],
-            "rows": [
-              [
-                "Battlefield Earth",
-                "Roger Christian"
-              ]
-            ],
-            "row_count": 1,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
           "tool": "schema",
           "observation": [
             {
@@ -34261,11 +34063,11 @@
           "sql": "SELECT movie.Title, movie.Director FROM movie WHERE movie.Year = 2000 ORDER BY movie.Gross_worldwide DESC LIMIT 1"
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-a0e12c20a24ba6f2",
-      "sql": "SELECT Customers.customer_first_name, Customers.customer_id\nFROM Customers\nJOIN Accounts ON Customers.customer_id = Accounts.customer_id\nGROUP BY Customers.customer_id\nHAVING COUNT(Accounts.account_id) >= 2;",
+      "sql": "SELECT t2.customer_first_name, t1.customer_id FROM accounts AS t1 JOIN customers AS t2 ON t1.customer_id = t2.customer_id GROUP BY t1.customer_id HAVING COUNT(*) >= 2",
       "trace": [
         {
           "tool": "check",
@@ -34782,32 +34584,8 @@
           }
         },
         {
-          "tool": "retrieve",
-          "query": "Show first name and id for all customers with at least 2 accounts. SELECT Customers.customer_first_name, Customers.customer_id FROM Customers JOIN Accounts ON Customers.customer_id = Accounts.customer_id WHERE Accounts.account_id IS NOT NULL AND Accounts.account_name IS NOT NULL AND Accounts.date_account_opened IS NOT NULL AND Accounts.account_name = 'other_account_details' OR Accounts.account_name = 'other_account_details';",
-          "observation": [
-            {
-              "id": "train-d050f2a3853feb77",
-              "question": "What are the full names of customers who have accounts?",
-              "issue_sql": "SELECT Customers.customer_first_name, Customers.customer_last_name\nFROM Customers\nJOIN Accounts ON Customers.customer_id = Accounts.customer_id\nWHERE Accounts.account_id IS NOT NULL;",
-              "gold_sql": "SELECT DISTINCT T1.customer_first_name ,  T1.customer_last_name FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id  =  T2.customer_id"
-            },
-            {
-              "id": "train-49d202621626b5cc",
-              "question": "Show the customer ids and firstname without a credit card.",
-              "issue_sql": "SELECT Customers.customer_id, Customers.customer_first_name\nFROM Customers\nWHERE Customers.customer_id NOT IN (\n    SELECT Customers_Cards.customer_id\n    FROM Customers_Cards\n    WHERE Customers_Cards.card_number IS NULL\n    OR Customers_Cards.card_number IS NOT NULL\n    AND Customers_Cards.card_type_code IS NULL\n    OR Customers_Cards.card_type_code IS NOT NULL\n    AND Customers_Cards.card_number IS NOT NULL\n    AND Customers_Cards.transaction_type IS NOT NULL\n    AND Customers_Cards.transaction_date IS NOT NULL\n);",
-              "gold_sql": "SELECT customer_id ,  customer_first_name FROM Customers EXCEPT SELECT T1.customer_id ,  T2.customer_first_name FROM Customers_cards AS T1 JOIN Customers AS T2 ON T1.customer_id  =  T2.customer_id WHERE card_type_code  =  \"Credit\""
-            },
-            {
-              "id": "train-44c9bc13afd05dd6",
-              "question": "Find the name of services that have been used for more than 2 times in first notification of loss.",
-              "issue_sql": "SELECT Services.Service_name\nFROM First_Notification_of_Loss\nJOIN Customers_Policies ON First_Notification_of_Loss.FNOL_ID = Customers_Policies.FNOL_ID\nJOIN Customers ON Customers_Policies.Customer_ID = Customers.Customer_ID\nJOIN Available_Policies ON Customers_Policies.Policy_ID = Available_Policies.Policy_ID\nJOIN Claims ON Customers_Policies.Policy_ID = Claims.Claim_ID\nJOIN Settlements ON Claims.Claim_ID = Settlements.Claim_ID\nWHERE Settlements.Effective_Date IS NOT NULL AND Claims.Claim_ID IN (\n    SELECT Claim_ID\n    FROM Claims\n    WHERE Effective_Date IS NOT NULL\n    GROUP BY Claim_ID\n    HAVING COUNT(Settlements.Settlement_ID) > 2\n);",
-              "gold_sql": "SELECT t2.service_name FROM first_notification_of_loss AS t1 JOIN services AS t2 ON t1.service_id  =  t2.service_id GROUP BY t1.service_id HAVING count(*)  >  2"
-            }
-          ]
-        },
-        {
           "tool": "check",
-          "sql": "SELECT T1.customer_first_name, T1.customer_id FROM Customers AS T1 JOIN Accounts AS T2 ON T1.customer_id = T2.customer_id GROUP BY T1.customer_id HAVING COUNT(*) >= 2",
+          "sql": "SELECT t2.customer_first_name, t1.customer_id FROM accounts AS t1 JOIN customers AS t2 ON t1.customer_id = t2.customer_id GROUP BY t1.customer_id HAVING COUNT(*) >= 2",
           "observation": {
             "ok": true,
             "columns": [
@@ -34843,15 +34621,36 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT DISTINCT Customers.customer_first_name, Customers.customer_id FROM Customers JOIN Accounts ON Customers.customer_id = Accounts.customer_id GROUP BY Customers.customer_first_name, Customers.customer_id ORDER BY COUNT(*) ASC LIMIT 1",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "customer_first_name",
+              "customer_id"
+            ],
+            "rows": [
+              [
+                "Ruby",
+                15
+              ]
+            ],
+            "row_count": 1,
+            "truncated": false,
+            "error": null,
+            "matches_example": false
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT Customers.customer_first_name, Customers.customer_id\nFROM Customers\nJOIN Accounts ON Customers.customer_id = Accounts.customer_id\nGROUP BY Customers.customer_id\nHAVING COUNT(Accounts.account_id) >= 2;"
+          "sql": "SELECT t2.customer_first_name, t1.customer_id FROM accounts AS t1 JOIN customers AS t2 ON t1.customer_id = t2.customer_id GROUP BY t1.customer_id HAVING COUNT(*) >= 2"
         }
       ],
       "tool_calls": 8
     },
     {
       "id": "validation-afa9c2ecf222f328",
-      "sql": "SELECT \"CMI_Cross_References\".\"cmi_cross_ref_id\", \"CMI_Cross_References\".\"master_customer_id\", COUNT(*) FROM CMI_Cross_References JOIN Business_Rates ON CMI_Cross_References.cmi_cross_ref_id = Business_Rates.cmi_cross_ref_id GROUP BY CMI_Cross_References.cmi_cross_ref_id, CMI_Cross_References.master_customer_id",
+      "sql": "SELECT t2.cmi_cross_ref_id, t2.master_customer_id, COUNT(*) FROM business_rates AS t1 JOIN cmi_cross_references AS t2 ON t1.cmi_cross_ref_id = t2.cmi_cross_ref_id GROUP BY t2.cmi_cross_ref_id",
       "trace": [
         {
           "tool": "check",
@@ -35132,15 +34931,48 @@
           }
         },
         {
+          "tool": "execute",
+          "sql": "SELECT k, v, s FROM (SELECT * FROM (SELECT DISTINCT 0 AS k, \"cmi_details\" AS v, CASE WHEN lower(\"cmi_details\") IN ('m.a.', 'm.s.', 'ma', 'master', 'ms', 'reference', 'related') THEN 3 ELSE 2 END AS s FROM \"Customer_Master_Index\" WHERE typeof(\"cmi_details\")='text' AND length(\"cmi_details\")<=60 AND (lower(\"cmi_details\") IN ('m.a.', 'm.s.', 'ma', 'master', 'ms', 'reference', 'related') OR instr(lower(\"cmi_details\"), 'master') > 0) LIMIT 2) UNION ALL SELECT * FROM (SELECT DISTINCT 1 AS k, \"source_system_code\" AS v, CASE WHEN lower(\"source_system_code\") IN ('m.a.', 'm.s.', 'ma', 'master', 'ms', 'reference', 'related') THEN 3 ELSE 2 END AS s FROM \"CMI_Cross_References\" WHERE typeof(\"source_system_code\")='text' AND length(\"source_system_code\")<=60 AND (lower(\"source_system_code\") IN ('m.a.', 'm.s.', 'ma', 'master', 'ms', 'reference', 'related') OR instr(lower(\"source_system_code\"), 'master') > 0) LIMIT 2)) ORDER BY s DESC, k LIMIT 8",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "k",
+              "v",
+              "s"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT t2.cmi_cross_ref_id, t2.master_customer_id, COUNT(*) FROM business_rates AS t1 JOIN cmi_cross_references AS t2 ON t1.cmi_cross_ref_id = t2.cmi_cross_ref_id GROUP BY t2.cmi_cross_ref_id",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "cmi_cross_ref_id",
+              "master_customer_id",
+              "COUNT(*)"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT \"CMI_Cross_References\".\"cmi_cross_ref_id\", \"CMI_Cross_References\".\"master_customer_id\", COUNT(*) FROM CMI_Cross_References JOIN Business_Rates ON CMI_Cross_References.cmi_cross_ref_id = Business_Rates.cmi_cross_ref_id GROUP BY CMI_Cross_References.cmi_cross_ref_id, CMI_Cross_References.master_customer_id"
+          "sql": "SELECT t2.cmi_cross_ref_id, t2.master_customer_id, COUNT(*) FROM business_rates AS t1 JOIN cmi_cross_references AS t2 ON t1.cmi_cross_ref_id = t2.cmi_cross_ref_id GROUP BY t2.cmi_cross_ref_id"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 7
     },
     {
       "id": "validation-c9574968cd2efd5c",
-      "sql": "SELECT Products_for_Hire.product_name, Products_for_Hire.product_description FROM Products_for_Hire WHERE LOWER(product_type_code) = LOWER('Cutlery') AND daily_hire_cost < 20",
+      "sql": "SELECT product_name, product_description FROM products_for_hire WHERE LOWER(product_type_code) = LOWER('Cutlery') AND daily_hire_cost < 20",
       "trace": [
         {
           "tool": "check",
@@ -35553,7 +35385,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT product_name, product_description FROM Products_for_Hire WHERE product_type_code = 'Cutlery' AND daily_hire_cost < 20",
+          "sql": "SELECT product_name, product_description FROM products_for_hire WHERE product_type_code = 'Cutlery' AND daily_hire_cost < 20",
           "observation": {
             "ok": true,
             "columns": [
@@ -35569,7 +35401,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT Products_for_Hire.product_name, Products_for_Hire.product_description FROM Products_for_Hire WHERE LOWER(product_type_code) = LOWER('Cutlery') AND daily_hire_cost < 20",
+          "sql": "SELECT product_name, product_description FROM products_for_hire WHERE LOWER(product_type_code) = LOWER('Cutlery') AND daily_hire_cost < 20",
           "observation": {
             "ok": true,
             "columns": [
@@ -35585,7 +35417,7 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT Products_for_Hire.product_name, Products_for_Hire.product_description FROM Products_for_Hire WHERE LOWER(product_type_code) = LOWER('Cutlery') AND daily_hire_cost < 20"
+          "sql": "SELECT product_name, product_description FROM products_for_hire WHERE LOWER(product_type_code) = LOWER('Cutlery') AND daily_hire_cost < 20"
         }
       ],
       "tool_calls": 6
@@ -35814,7 +35646,7 @@
     },
     {
       "id": "validation-8f54c3bff6ab1797",
-      "sql": "SELECT Products.product_name FROM Products JOIN Order_Items ON \"Products\".\"product_id\" = \"Order_Items\".\"product_id\" JOIN Customer_Orders ON \"Order_Items\".\"order_id\" = \"Customer_Orders\".\"order_id\" GROUP BY Products.product_id HAVING COUNT(DISTINCT Customer_Orders.customer_id) >= 2",
+      "sql": "SELECT DISTINCT t3.product_name FROM customer_orders AS t1 JOIN order_items AS t2 ON t1.order_id = t2.order_id JOIN products AS t3 ON t2.product_id = t3.product_id GROUP BY t3.product_id HAVING COUNT(DISTINCT t1.customer_id) >= 2",
       "trace": [
         {
           "tool": "check",
@@ -36373,11 +36205,56 @@
           }
         },
         {
+          "tool": "check",
+          "sql": "SELECT DISTINCT t3.product_name FROM customer_orders AS t1 JOIN order_items AS t2 ON t1.order_id = t2.order_id JOIN products AS t3 ON t2.product_id = t3.product_id GROUP BY t3.product_id HAVING COUNT(DISTINCT t1.customer_id) >= 2",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "product_name"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT DISTINCT Products.product_name FROM Products JOIN Customer_Orders ON Products.product_id = Customer_Orders.order_id GROUP BY Products.product_id HAVING COUNT(DISTINCT Customer_Orders.customer_id) >= 2",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "product_name"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
+          "tool": "check",
+          "sql": "SELECT DISTINCT Products.product_name FROM Products JOIN Order_Items ON \"Products\".\"product_id\" = \"Order_Items\".\"product_id\" JOIN Customer_Orders ON \"Order_Items\".\"order_id\" = \"Customer_Orders\".\"order_id\" GROUP BY Products.product_id HAVING COUNT(DISTINCT Customer_Orders.customer_id) >= 2",
+          "observation": {
+            "ok": true,
+            "columns": [
+              "product_name"
+            ],
+            "rows": [],
+            "row_count": 0,
+            "truncated": false,
+            "error": null,
+            "matches_example": true
+          }
+        },
+        {
           "tool": "submit",
-          "sql": "SELECT Products.product_name FROM Products JOIN Order_Items ON \"Products\".\"product_id\" = \"Order_Items\".\"product_id\" JOIN Customer_Orders ON \"Order_Items\".\"order_id\" = \"Customer_Orders\".\"order_id\" GROUP BY Products.product_id HAVING COUNT(DISTINCT Customer_Orders.customer_id) >= 2"
+          "sql": "SELECT DISTINCT t3.product_name FROM customer_orders AS t1 JOIN order_items AS t2 ON t1.order_id = t2.order_id JOIN products AS t3 ON t2.product_id = t3.product_id GROUP BY t3.product_id HAVING COUNT(DISTINCT t1.customer_id) >= 2"
         }
       ],
-      "tool_calls": 5
+      "tool_calls": 8
     },
     {
       "id": "validation-162091e91ee345b7",
@@ -36657,7 +36534,7 @@
     },
     {
       "id": "validation-cb8c55ba2b7f46b9",
-      "sql": "SELECT \"Elimination\".\"Elimination_Move\" FROM Elimination JOIN wrestler ON Elimination.Wrestler_ID = wrestler.Wrestler_ID WHERE \"Elimination\".\"Team\" = 'Team Orton'",
+      "sql": "SELECT elimination_move FROM elimination WHERE team = 'Team Orton'",
       "trace": [
         {
           "tool": "check",
@@ -36810,56 +36687,23 @@
           }
         },
         {
-          "tool": "execute",
-          "sql": "SELECT DISTINCT Team FROM Elimination WHERE Team IS NOT NULL LIMIT 15",
+          "tool": "check",
+          "sql": "SELECT elimination_move FROM elimination WHERE team = 'Orton'",
           "observation": {
             "ok": true,
             "columns": [
-              "Team"
+              "Elimination_Move"
             ],
-            "rows": [
-              [
-                "Team Orton"
-              ],
-              [
-                "Team Batista"
-              ]
-            ],
-            "row_count": 2,
+            "rows": [],
+            "row_count": 0,
             "truncated": false,
-            "error": null
-          }
-        },
-        {
-          "tool": "execute",
-          "sql": "SELECT k,v,strength FROM (SELECT 0 AS k, \"Team\" AS v, CASE WHEN lower(\"Team\")='orton' THEN 3 WHEN instr(lower(\"Team\"),'orton')>0 THEN 2 ELSE 1 END AS strength FROM \"Elimination\" WHERE typeof(\"Team\")='text' AND instr(lower(\"Team\"),'orto')>0 GROUP BY \"Team\" UNION ALL SELECT 1 AS k, \"Elimination_Move\" AS v, CASE WHEN lower(\"Elimination_Move\")='orton' THEN 3 WHEN instr(lower(\"Elimination_Move\"),'orton')>0 THEN 2 ELSE 1 END AS strength FROM \"Elimination\" WHERE typeof(\"Elimination_Move\")='text' AND instr(lower(\"Elimination_Move\"),'orto')>0 GROUP BY \"Elimination_Move\" UNION ALL SELECT 2 AS k, \"Eliminated_By\" AS v, CASE WHEN lower(\"Eliminated_By\")='orton' THEN 3 WHEN instr(lower(\"Eliminated_By\"),'orton')>0 THEN 2 ELSE 1 END AS strength FROM \"Elimination\" WHERE typeof(\"Eliminated_By\")='text' AND instr(lower(\"Eliminated_By\"),'orto')>0 GROUP BY \"Eliminated_By\" UNION ALL SELECT 3 AS k, \"Name\" AS v, CASE WHEN lower(\"Name\")='orton' THEN 3 WHEN instr(lower(\"Name\"),'orton')>0 THEN 2 ELSE 1 END AS strength FROM \"wrestler\" WHERE typeof(\"Name\")='text' AND instr(lower(\"Name\"),'orto')>0 GROUP BY \"Name\" UNION ALL SELECT 4 AS k, \"Reign\" AS v, CASE WHEN lower(\"Reign\")='orton' THEN 3 WHEN instr(lower(\"Reign\"),'orton')>0 THEN 2 ELSE 1 END AS strength FROM \"wrestler\" WHERE typeof(\"Reign\")='text' AND instr(lower(\"Reign\"),'orto')>0 GROUP BY \"Reign\" UNION ALL SELECT 5 AS k, \"Days_held\" AS v, CASE WHEN lower(\"Days_held\")='orton' THEN 3 WHEN instr(lower(\"Days_held\"),'orton')>0 THEN 2 ELSE 1 END AS strength FROM \"wrestler\" WHERE typeof(\"Days_held\")='text' AND instr(lower(\"Days_held\"),'orto')>0 GROUP BY \"Days_held\" UNION ALL SELECT 6 AS k, \"Location\" AS v, CASE WHEN lower(\"Location\")='orton' THEN 3 WHEN instr(lower(\"Location\"),'orton')>0 THEN 2 ELSE 1 END AS strength FROM \"wrestler\" WHERE typeof(\"Location\")='text' AND instr(lower(\"Location\"),'orto')>0 GROUP BY \"Location\" UNION ALL SELECT 7 AS k, \"Event\" AS v, CASE WHEN lower(\"Event\")='orton' THEN 3 WHEN instr(lower(\"Event\"),'orton')>0 THEN 2 ELSE 1 END AS strength FROM \"wrestler\" WHERE typeof(\"Event\")='text' AND instr(lower(\"Event\"),'orto')>0 GROUP BY \"Event\") ORDER BY strength DESC,k LIMIT 8",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "k",
-              "v",
-              "strength"
-            ],
-            "rows": [
-              [
-                2,
-                "Orton",
-                3
-              ],
-              [
-                0,
-                "Team Orton",
-                2
-              ]
-            ],
-            "row_count": 2,
-            "truncated": false,
-            "error": null
+            "error": null,
+            "matches_example": false
           }
         },
         {
           "tool": "check",
-          "sql": "SELECT \"Elimination\".\"Elimination_Move\" FROM Elimination JOIN wrestler ON Elimination.Wrestler_ID = wrestler.Wrestler_ID WHERE \"Elimination\".\"Team\" = 'Team Orton'",
+          "sql": "SELECT elimination_move FROM elimination WHERE team = 'Team Orton'",
           "observation": {
             "ok": true,
             "columns": [
@@ -36881,10 +36725,10 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT \"Elimination\".\"Elimination_Move\" FROM Elimination JOIN wrestler ON Elimination.Wrestler_ID = wrestler.Wrestler_ID WHERE \"Elimination\".\"Team\" = 'Team Orton'"
+          "sql": "SELECT elimination_move FROM elimination WHERE team = 'Team Orton'"
         }
       ],
-      "tool_calls": 8
+      "tool_calls": 7
     },
     {
       "id": "validation-70b637ea23cc769c",
@@ -37026,7 +36870,7 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT name FROM editor GROUP BY name HAVING COUNT(editor_id) >= 2",
+          "sql": "SELECT t1.name FROM editor AS t1 JOIN journal_committee AS t2 ON t1.editor_id = t2.editor_id GROUP BY t1.name HAVING COUNT(*) >= 2",
           "observation": {
             "ok": true,
             "columns": [
@@ -37040,31 +36884,15 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT name FROM editor JOIN journal_committee ON \"journal_committee\".\"Editor_ID\" = \"editor\".\"Editor_ID\" GROUP BY name HAVING COUNT(editor_id) >= 2",
-          "observation": {
-            "ok": false,
-            "columns": [],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": {
-              "type": "OperationalError",
-              "message": "ambiguous column name: editor_id"
-            },
-            "matches_example": false
-          }
-        },
-        {
           "tool": "submit",
           "sql": "SELECT editor.Name\nFROM editor\nJOIN journal_committee ON editor.Editor_ID = journal_committee.Editor_ID\nGROUP BY editor.Editor_ID\nHAVING COUNT(journal_committee.Editor_ID) >= 2;"
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-c519bc86fc0f6a9d",
-      "sql": "SELECT Subjects.subject_name\nFROM Subjects;",
+      "sql": "SELECT subject_name FROM subjects",
       "trace": [
         {
           "tool": "check",
@@ -37382,30 +37210,15 @@
           }
         },
         {
-          "tool": "check",
-          "sql": "SELECT DISTINCT subject_name FROM subjects",
-          "observation": {
-            "ok": true,
-            "columns": [
-              "subject_name"
-            ],
-            "rows": [],
-            "row_count": 0,
-            "truncated": false,
-            "error": null,
-            "matches_example": true
-          }
-        },
-        {
           "tool": "submit",
-          "sql": "SELECT Subjects.subject_name\nFROM Subjects;"
+          "sql": "SELECT subject_name FROM subjects"
         }
       ],
-      "tool_calls": 6
+      "tool_calls": 5
     },
     {
       "id": "validation-9eeaccd2f6fe2c6f",
-      "sql": "SELECT AVG(Student.Age) AS average_age, Dorm.dorm_name FROM Dorm JOIN Lives_in ON Dorm.dormid = Lives_in.dormid JOIN Student ON Lives_in.stuid = Student.StuID GROUP BY Dorm.dorm_name",
+      "sql": "SELECT AVG(t1.age), t3.dorm_name FROM student AS t1 JOIN lives_in AS t2 ON t1.stuid = t2.stuid JOIN dorm AS t3 ON t3.dormid = t2.dormid GROUP BY t3.dorm_name",
       "trace": [
         {
           "tool": "check",
@@ -37638,11 +37451,11 @@
         },
         {
           "tool": "check",
-          "sql": "SELECT AVG(Student.Age) AS average_age, Dorm.dorm_name FROM Dorm JOIN Lives_in ON Dorm.dormid = Lives_in.dormid JOIN Student ON Lives_in.stuid = Student.StuID GROUP BY Dorm.dorm_name",
+          "sql": "SELECT AVG(t1.age), t3.dorm_name FROM student AS t1 JOIN lives_in AS t2 ON t1.stuid = t2.stuid JOIN dorm AS t3 ON t3.dormid = t2.dormid GROUP BY t3.dorm_name",
           "observation": {
             "ok": true,
             "columns": [
-              "average_age",
+              "AVG(t1.age)",
               "dorm_name"
             ],
             "rows": [
@@ -37671,11 +37484,11 @@
         },
         {
           "tool": "submit",
-          "sql": "SELECT AVG(Student.Age) AS average_age, Dorm.dorm_name FROM Dorm JOIN Lives_in ON Dorm.dormid = Lives_in.dormid JOIN Student ON Lives_in.stuid = Student.StuID GROUP BY Dorm.dorm_name"
+          "sql": "SELECT AVG(t1.age), t3.dorm_name FROM student AS t1 JOIN lives_in AS t2 ON t1.stuid = t2.stuid JOIN dorm AS t3 ON t3.dormid = t2.dormid GROUP BY t3.dorm_name"
         }
       ],
       "tool_calls": 5
     }
   ],
-  "prediction_seconds": 407.6830740000005
+  "prediction_seconds": 613.9238577000069
 }

@@ -5,6 +5,7 @@ import re
 import sqlglot
 from sqlglot import exp
 from sqlglot.errors import SqlglotError
+from parent_agent import protected_empty_consensus
 
 
 OPS = {'=': exp.EQ, '!=': exp.NEQ, '>': exp.GT, '<': exp.LT, '>=': exp.GTE, '<=': exp.LTE, 'like': exp.Like}
@@ -319,6 +320,7 @@ class Overlay:
         if self.pending is None:
             a=self.parent.act(obs)
             if a['tool']!='submit': return a
+            if protected_empty_consensus(self.parent, obs): return a
             self.fallback=a['sql']; self.pending=options(obs,self.fallback)[:3]
         passed={e['sql']:e['observation']['matches_example'] for e in obs['history'] if e['tool']=='check'}
         for text,reason in self.pending:

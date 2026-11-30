@@ -1,0 +1,18 @@
+{
+  "split": "train",
+  "n": 480,
+  "correct": 475,
+  "accuracy_pct": 98.96,
+  "empty_n": 119,
+  "empty_correct": 118,
+  "nonempty_n": 361,
+  "nonempty_correct": 357,
+  "mean_tool_calls": 5.28,
+  "max_tool_calls": 8,
+  "llm_calls": 266,
+  "tasks_calling_llm": 173,
+  "total_completions": 798,
+  "max_completions_per_task": 6,
+  "predict_gpu_seconds": 811.83,
+  "checkpoint": "config.json"
+}

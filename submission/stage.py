@@ -6,7 +6,7 @@ from aggregate import propose as aggregate_edits
 from parent_agent import legacy, sql_key
 
 class Stage:
-    def __init__(self,base,obs):
+    def __init__(self,base,obs,only_literal_case=False):
         self.base=base
         self.checked={sql_key(e['sql']):e['observation']['matches_example'] for e in obs['history'] if e['tool']=='check'}
         raw=next((e['observation'] for e in obs['history'] if e['tool']=='schema'),None)
@@ -21,6 +21,8 @@ class Stage:
             if self.checked.get(sql_key(base)) is False:
                 self.pool.extend((11.,'observed_projection',sql) for sql in projections(obs))
             self.pool.sort(key=lambda item:-item[0])
+        if only_literal_case:
+            self.pool=[item for item in self.pool if item[1]=='literal_case']
         self.pending=None
 
     def act(self,obs):

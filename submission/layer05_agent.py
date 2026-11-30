@@ -4,6 +4,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from count_agent import Agent as CountAgent, read_json, weights_path
+from parent_agent import protected_empty_consensus
 from relations200 import RelationStage
 from projection_overlay import Overlay
 
@@ -18,6 +19,8 @@ class Relational:
         if self.active:
             return self.stage.advance(obs)
         pending = self.parent.act(obs)
+        if pending['tool'] == 'submit' and protected_empty_consensus(self.parent, obs):
+            return pending
         action = self.stage.intercept(obs, pending)
         if action is None:
             return pending

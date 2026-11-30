@@ -13,7 +13,8 @@ LIB = HERE / 'lib' if (HERE / 'lib' / 'submission.py').is_file() else HERE.paren
 V5 = HERE.parent / 'submission_v5'
 sys.path[:0] = [str(HERE), str(LIB), str(V5)]
 from ast_repair import (detect_spurious_wakeup_defect, generate_ast_repairs, generate_probe_repairs,
-                        propose_value_probe, rewrite_sql_with_probes, _parse_sqlite, _safe_sql)
+                        propose_pre_t5_value_probe, propose_value_probe, rewrite_sql_with_probes,
+                        _parse_sqlite, _safe_sql)
 from pool import generate_pool
 from v5_rank import features, score
 from ast_repair import score_passing_candidate, validate_and_fix_schema_columns
@@ -75,6 +76,9 @@ class Agent(legacy.SQLRepairAgent):
         self.sources = {}
         self.extra = None
         self.independent_votes = set()
+        self.independent_top_votes = set()
+        self.consensus_votes = set()
+        self.submitted_empty_consensus = False
         self.jury_queue = []
         self.jury_risk = None
         if cfg['enable_extra']:
@@ -92,29 +96,66 @@ class Agent(legacy.SQLRepairAgent):
                                 self.raw_hint_list, c)), c['sql'], c['source']) for c in pool}
         return self.pool_scores
 
+    def _maybe_pre_t5_probe(self, obs):
+        if not self.cfg.get('probe', True) or self.completions > 0 or self.pre_t5_probe_done:
+            return None
+        if self.schema_info is None or obs['remaining'] < 3:
+            return None
+        if any(pv.get('values') for pv in self.probe_results):
+            self.pre_t5_probe_done = True
+            return None
+        prior_exec = any(e.get('tool') == 'execute' for e in obs.get('history', []))
+        if prior_exec and obs['remaining'] < 4:
+            self.pre_t5_probe_done = True
+            return None
+        self.pre_t5_probe_done = True
+        probe = propose_pre_t5_value_probe(obs, self.schema_info, self.raw_hint_list)
+        if not probe:
+            return None
+        sql, fields = probe
+        action = {'tool': 'execute', 'sql': sql}
+        if self._action_used(action):
+            return None
+        self.multi_probe_meta_by_norm[legacy.normalize_sql(sql)] = fields
+        return action
+
     def _llm_check(self, obs, done, passing):
         def next_beam():
             while self.llm_beam_queue:
                 sql = self.llm_beam_queue.pop(0)
                 if sql_key(sql) not in done:
-                    return self._check(sql, 'llm_lora')
+                    src = 'independent_top' if vote_key(sql) in self.independent_top_votes else 'llm_blind'
+                    return self._check(sql, src)
             return None
 
         pending = next_beam()
-        if pending or self.completions == 6:
+        if pending or self.completions >= 6:
             return pending
-        if not self.retrieved and obs['remaining'] >= 3:
-            return {'tool': 'retrieve', 'query': legacy.build_retrieve_query(obs['task']['question'], obs['issue_sql'])}
+        if not self.schema_fetched and obs['remaining']:
+            return {'tool': 'schema'}
+        probe_action = self._maybe_pre_t5_probe(obs)
+        if probe_action:
+            return probe_action
         from llm_refiner import propose_llm_beams
-        count = min(3, 6 - self.completions)
+        batch = 6
+        count = min(batch, 6 - self.completions)
+        if count <= 0:
+            return None
         self.completions += count  # charge every returned sequence, including invalid/duplicate beams
         self.llm_rounds += 1
-        beams = propose_llm_beams(obs, self.schema_info, self.retrieved_examples, self.candidates,
-                                  use_lora=True, num_beams=count, round_idx=self.llm_rounds,
+        beams = propose_llm_beams(obs, self.schema_info, [], [],
+                                  use_lora=False, num_beams=count, round_idx=self.llm_rounds,
                                   probed_values=self.probe_results)
-        for beam in beams:
+        for idx, beam in enumerate(beams):
             sql = beam['sql']
             sql = rewrite_sql_with_probes(sql, self.schema_info, self.probe_results) or sql
+            if beam['schema_valid'] and beam['col_count_match']:
+                vk = vote_key(sql)
+                self.independent_votes.add(vk)
+                if beam.get('top_consensus'):
+                    self.consensus_votes.add(vk)
+                if beam.get('best_pass_rank', idx) == 0:
+                    self.independent_top_votes.add(vk)
             if passing and (not beam['schema_valid'] or detect_spurious_wakeup_defect(
                     sql, obs, self.schema_info, [{'sql': sql}])):
                 continue
@@ -140,7 +181,8 @@ class Agent(legacy.SQLRepairAgent):
         signatures = Counter(legacy._table_sig(_parse_sqlite(h)) for h in self.raw_hint_list)
         return [(c['sql'], score_passing_candidate(c, passing, obs, self.schema_info,
                         self.raw_hint_counts, signatures, self.probe_results),
-                 int(vote_key(c['sql']) in self.independent_votes), header_fidelity(c, obs)) for c in passing]
+                 int(vote_key(c['sql']) in self.independent_votes) + int(vote_key(c['sql']) in self.independent_top_votes),
+                 header_fidelity(c, obs)) for c in passing]
 
     def _unseen(self, obs, done):
         options = [(2.-.2*i, sql) for i, sql in enumerate(self.llm_beam_queue)]
@@ -185,29 +227,51 @@ class Agent(legacy.SQLRepairAgent):
         if not passing:
             return {'tool':'submit', 'sql':self._unseen(obs, done)}
         best_sql = self._select_best_sql(obs)
-        if self.jury_risk is None and self.cfg['enable_llm'] and obs['remaining'] and self.completions <= 3:
+        is_empty = obs['example']['row_count'] == 0
+        trigger_mode = self.cfg.get('llm_trigger_mode', 'targeted')
+        if self.jury_risk is None and self.cfg['enable_llm'] and obs['remaining'] and self.completions <= 3 and self.schema_info is not None:
             best = next(c for c in passing if c['sql']==best_sql)
             risk = self._risk(obs, passing, best)
-            if risk >= self.cfg['risk_threshold']:
+            should_jury = (trigger_mode == 'full' and self.completions == 0) or is_empty or (risk >= self.cfg['risk_threshold'])
+            if should_jury:
+                probe_action = self._maybe_pre_t5_probe(obs)
+                if probe_action:
+                    return probe_action
                 from llm_refiner import propose_llm_beams
                 self.jury_risk = risk
-                self.completions += 3
-                self.llm_rounds += 1
-                # Blind second opinion. No current drafts, checks, retrieved SQL or probes.
-                beams = propose_llm_beams(obs, self.schema_info, [], [], num_beams=3, round_idx=self.llm_rounds)
-                for beam in beams:
-                    if beam['schema_valid'] and beam['col_count_match']:
-                        self.independent_votes.add(vote_key(beam['sql']))
-                        self.jury_queue.append(beam['sql'])
-        if self.jury_risk is not None:
+                count = min(6, 6 - self.completions)
+                if count > 0:
+                    self.completions += count
+                    self.llm_rounds += 1
+                    # Blind second opinion. No current drafts, checks, or retrieved SQL.
+                    beams = propose_llm_beams(obs, self.schema_info, [], [], use_lora=False,
+                                              num_beams=count, round_idx=self.llm_rounds,
+                                              probed_values=self.probe_results)
+                    for idx, beam in enumerate(beams):
+                        sql = rewrite_sql_with_probes(beam['sql'], self.schema_info, self.probe_results) or beam['sql']
+                        if beam['schema_valid'] and beam['col_count_match']:
+                            vk = vote_key(sql)
+                            self.independent_votes.add(vk)
+                            if beam.get('top_consensus'):
+                                self.consensus_votes.add(vk)
+                            if beam.get('best_pass_rank', idx) == 0:
+                                self.independent_top_votes.add(vk)
+                            self.jury_queue.append(sql)
+        if self.jury_risk is not None or self.independent_votes:
             while obs['remaining'] and self.jury_queue:
                 sql = self.jury_queue.pop(0)
                 if sql_key(sql) not in done:
-                    return self._check(sql, 'independent')
+                    src = 'independent_top' if vote_key(sql) in self.independent_top_votes else 'independent'
+                    return self._check(sql, src)
             if self.independent_votes:
                 terms = self._vote_terms(obs, passing)
-                best_sql = max(terms, key=lambda x:x[1]+self.cfg['vote_weight']*x[2]+self.cfg['header_weight']*x[3])[0]
+                vw = self.cfg.get('empty_vote_weight', 2.0) if is_empty else self.cfg['vote_weight']
+                best_sql = max(terms, key=lambda x:x[1]+vw*x[2]+self.cfg['header_weight']*x[3])[0]
+        self.submitted_empty_consensus = bool(is_empty and self.consensus_votes and vote_key(best_sql) in self.consensus_votes)
         return {'tool':'submit', 'sql':best_sql}
+
+    def is_empty_consensus(self, obs, sql):
+        return bool(obs['example']['row_count'] == 0 and (self.submitted_empty_consensus or (self.consensus_votes and vote_key(sql) in self.consensus_votes)))
 
     def act(self, obs):
         history = obs['history']
@@ -225,9 +289,20 @@ class Agent(legacy.SQLRepairAgent):
             return self._check(obs['issue_sql'], 'issue')
         if not self.hints_fetched:
             return {'tool': 'repair_hint'}
-        for sql in self.raw_hint_list:
-            if sql_key(sql) not in done:
-                return self._check(sql, 'hint')
+        checked_vks = {vote_key(c['sql']) for c in self.candidates}
+        checked_hint_count = sum(1 for c in self.candidates if c['source'] == 'hint')
+        if checked_hint_count < 2:
+            uniq_hints = []
+            seen_hint_norms = set()
+            for first_idx, sql in enumerate(self.raw_hint_list):
+                nrm = legacy.normalize_sql(sql)
+                if nrm not in seen_hint_norms:
+                    seen_hint_norms.add(nrm)
+                    uniq_hints.append((-self.raw_hint_counts[nrm], first_idx, sql))
+            uniq_hints.sort()
+            for _, _, sql in uniq_hints:
+                if sql_key(sql) not in done and vote_key(sql) not in checked_vks:
+                    return self._check(sql, 'hint')
         if not self.schema_fetched:
             return {'tool': 'schema'}
 
@@ -252,16 +327,28 @@ class Agent(legacy.SQLRepairAgent):
         options = [x for x in options if sql_key(x[1]) not in done]
         best = max(options, key=lambda x: x[0], default=None)
         confident = best and best[0] >= self.cfg['confident']
-        if self.cfg['probe'] and not self.probe_done and rem >= 2:
+        has_probe_vals = any(pv.get('values') for pv in self.probe_results)
+        prior_exec = any(e.get('tool') == 'execute' for e in history)
+        if self.cfg['probe'] and not self.probe_done and not has_probe_vals and (not prior_exec or rem >= 4) and rem >= 2:
             probe = propose_value_probe(obs, self.schema_info, self.candidates, set())
             if probe:
                 sql, table, col = probe
                 self.probe_meta_by_norm[legacy.normalize_sql(sql)] = (table, col)
                 return {'tool': 'execute', 'sql': sql}
 
-        need_model = self.cfg['enable_llm'] and (not passing or suspicious) and not any(
-            c['source'] == 'llm_lora' for c in passing)
-        if need_model and (self.llm_rounds or not best or rem <= 2 or (not confident and rem <= 3)):
+        trigger_mode = self.cfg.get('llm_trigger_mode', 'targeted')
+        is_empty = obs['example']['row_count'] == 0
+        blind_passing = [c for c in passing if c['source'] in ('llm_lora', 'llm_blind', 'independent', 'independent_top')]
+        has_blind_pass = bool(blind_passing)
+        has_consensus_pass = any(vote_key(c['sql']) in self.consensus_votes for c in blind_passing)
+        drain_empty_disagreement = is_empty and bool(self.llm_beam_queue) and len(blind_passing) < 2 and not has_consensus_pass
+        need_model = self.cfg['enable_llm'] and (
+            drain_empty_disagreement
+            or ((not passing or suspicious or (is_empty and self.completions == 0) or (trigger_mode == 'full' and self.completions == 0)) and not has_blind_pass)
+        )
+        strong_local = best is not None and best[0] >= 2.5
+        early_t5 = (not passing) and (rem <= 4) and (not strong_local)
+        if need_model and (trigger_mode == 'full' or is_empty or self.llm_rounds or not best or early_t5 or rem <= 2 or (not confident and rem <= 3)):
             action = self._llm_check(obs, done, passing)
             if action:
                 return action

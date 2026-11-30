@@ -1,5 +1,6 @@
 {
-  "python": "python",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "D:\\Develop\\miniforge3\\envs\\7506_mp3\\python.exe",
   "python_version": "3.12.16",
   "sqlite": "3.54.1",
   "sqlglot": "27.29.0",
@@ -9,35 +10,36 @@
     4,
     6
   ],
+  "dtype": "bfloat16",
   "predict": {
-    "wall_seconds": 1668.9571742999979,
-    "peak_tree_rss_bytes_sampled": 2912051200,
-    "cpu_seconds_sampled": 3871.046875,
+    "wall_seconds": 1017.8119955000002,
+    "peak_tree_rss_bytes_sampled": 4292816896,
+    "cpu_seconds_sampled": 3687.421875,
     "code": 0,
     "command": [
-      "python",
+      "D:\\Develop\\miniforge3\\envs\\7506_mp3\\python.exe",
       "-B",
       "-m",
       "mp3_sql.predict",
       "--split",
       "test",
       "--method",
-      ".\\delivery\\goal201\\conditions04\\submission\\submission.py",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\submission\\submission.py",
       "--checkpoint",
-      ".\\delivery\\goal201\\conditions04\\submission\\config.json",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\submission\\config.json",
       "--workers",
       "1",
       "--output",
-      ".\\delivery\\goal201\\conditions04\\outputs\\test\\test.json"
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\outputs\\official_cpu_v2\\test.json"
     ]
   },
   "score": {
-    "wall_seconds": 62.078121100003045,
-    "peak_tree_rss_bytes_sampled": 103165952,
-    "cpu_seconds_sampled": 54.65625,
+    "wall_seconds": 57.98957459999656,
+    "peak_tree_rss_bytes_sampled": 102395904,
+    "cpu_seconds_sampled": 39.34375,
     "code": 0,
     "command": [
-      "python",
+      "D:\\Develop\\miniforge3\\envs\\7506_mp3\\python.exe",
       "-B",
       "-m",
       "mp3_sql.score",
@@ -46,17 +48,109 @@
       "--workers",
       "4",
       "--predictions",
-      ".\\delivery\\goal201\\conditions04\\outputs\\test\\test.json",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\outputs\\official_cpu_v2\\test.json",
       "--output",
-      ".\\delivery\\goal201\\conditions04\\outputs\\test\\test-score.json"
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\outputs\\official_cpu_v2\\test-score.json"
     ]
   },
-  "correct": 200,
+  "split": "test",
+  "correct": 212,
   "n": 240,
-  "accuracy": 83.33333333333333,
-  "mean_calls": 5.195833333333334,
-  "prediction_sha256": "68f7fe905eadf5c68a563d698ef1d171052c8104b007731ddc8059dd3fcc34fe",
-  "completions": 288,
+  "accuracy": 88.33333333333333,
+  "empty_correct": 38,
+  "empty_n": 49,
+  "nonempty_correct": 174,
+  "nonempty_n": 191,
+  "mean_calls": 5.466666666666667,
+  "max_calls": 8,
+  "actions": {
+    "check": 766,
+    "repair_hint": 240,
+    "schema": 240,
+    "submit": 240,
+    "execute": 66
+  },
+  "prediction_sha256": "a25b119ef9d521a559ff180254f60774478f97a6dc80b372c1342ea1de700820",
+  "llm_calls": 122,
+  "tasks_calling_llm": 122,
+  "completions": 732,
   "max_completions_per_task": 6,
-  "max_new_tokens": 134
+  "max_new_tokens": 256,
+  "instances_per_question": [
+    3
+  ],
+  "scoring_errors": [
+    {
+      "id": "test-738cfa133f53cc0f",
+      "case": 0,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-738cfa133f53cc0f",
+      "case": 1,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-738cfa133f53cc0f",
+      "case": 2,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-3d626fd98bf1ad2b",
+      "case": 0,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-3d626fd98bf1ad2b",
+      "case": 1,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-3d626fd98bf1ad2b",
+      "case": 2,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-3090afd7fef3111b",
+      "case": 0,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-3090afd7fef3111b",
+      "case": 1,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-3090afd7fef3111b",
+      "case": 2,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    }
+  ]
 }

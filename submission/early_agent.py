@@ -22,7 +22,7 @@ class Agent(FusionAgent):
         if action:
             return action
         events = observation['history']
-        if self.early_sql and events[-1].get('sql') == self.early_sql and events[-1]['observation'].get('matches_example'):
+        if self.early_sql and events[-1].get('sql') == self.early_sql and events[-1]['observation'].get('matches_example') and observation['example']['row_count'] > 0:
             return {'tool': 'submit', 'sql': self.early_sql}
         sql = first_check(observation, self.schema_info) if self.budget.first_ready else None
         if sql:
@@ -32,7 +32,7 @@ class Agent(FusionAgent):
             action = super().act(observation)
             if action['tool'] != 'submit':
                 return action
-            self.terminal_stage = Stage(action['sql'], observation)
+            self.terminal_stage = Stage(action['sql'], observation, only_literal_case=self.is_empty_consensus(observation, action['sql']))
         return self.terminal_stage.act(observation)
 
 

@@ -18,6 +18,8 @@ class Agent(EarlyAgent):
             action = super().act(observation)
             if action['tool'] != 'submit':
                 return action
+            if self.is_empty_consensus(observation, action['sql']):
+                return action
             self.entity_stage = EntityStage(action['sql'], observation)
         return self.entity_stage.act(observation)
 

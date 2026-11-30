@@ -1010,12 +1010,49 @@ def _count_unused_joins(tree: exp.Select, schema_info: dict[str, Any] | None) ->
                     for ref in tmap:
                         if _col_exists_in_table(ref["table"], c.name, schema_info):
                             used.add(ref["alias"].lower())
-    return sum(
-        1
+
+    adj: dict[str, set[str]] = {}
+    for jn in joins:
+        on_expr = jn.args.get("on")
+        if on_expr is None:
+            continue
+        on_aliases: set[str] = set()
+        for c in on_expr.find_all(exp.Column):
+            if c.table:
+                on_aliases.add(c.table.lower())
+            elif c.name:
+                for ref in tmap:
+                    if _col_exists_in_table(ref["table"], c.name, schema_info):
+                        on_aliases.add(ref["alias"].lower())
+        if len(on_aliases) >= 2:
+            for u in on_aliases:
+                adj.setdefault(u, set()).update(v for v in on_aliases if v != u)
+
+    join_aliases = {
+        (jn.this.alias_or_name or jn.this.name).lower()
         for jn in joins
         if isinstance(jn.this, exp.Table)
-        and (jn.this.alias_or_name or jn.this.name).lower() not in used
+    }
+    from_node = tree.args.get("from") or tree.args.get("from_")
+    from_alias = (
+        (from_node.this.alias_or_name or from_node.this.name).lower()
+        if from_node and isinstance(from_node.this, exp.Table)
+        else None
     )
+    active = set(adj.keys()) | join_aliases | ({from_alias} if from_alias else set())
+    pruned = 0
+    changed = True
+    while changed:
+        changed = False
+        for a in list(join_aliases & active):
+            if a in used:
+                continue
+            deg = len(adj.get(a, set()) & active)
+            if deg <= 1:
+                active.remove(a)
+                pruned += 1
+                changed = True
+    return pruned
 
 
 def _fk_join_validity_score(tree: exp.Select, schema_info: dict[str, Any] | None) -> float:
@@ -1439,6 +1476,265 @@ def propose_value_probe(
     return None
 
 
+_PRE_T5_STOP = {
+    "what", "which", "who", "where", "when", "why", "how", "show", "list", "find",
+    "give", "tell", "return", "get", "names", "name", "count", "number", "many",
+    "much", "distinct", "unique", "different", "all", "each", "every", "the", "a",
+    "an", "of", "and", "or", "in", "on", "at", "to", "for", "with", "by", "from",
+    "as", "is", "are", "was", "were", "be", "been", "being", "that", "this", "these",
+    "those", "whose", "have", "has", "had", "do", "does", "did", "not", "no", "than",
+    "more", "less", "most", "least", "both", "either", "neither", "any", "some",
+    "also", "there", "their", "they", "them", "its", "it", "he", "she", "his", "her",
+    "only", "total", "average", "avg", "minimum", "maximum", "min", "max", "sum",
+    "highest", "lowest", "largest", "smallest", "oldest", "youngest", "order",
+    "ordered", "sorted", "sort", "alphabetical", "ascending", "descending", "top",
+    "first", "last", "between", "after", "before", "above", "below", "over", "under",
+    "greater", "smaller", "higher", "lower", "same", "other", "another", "per",
+    "into", "about", "without", "except", "select", "where", "group", "having",
+    "limit", "desc", "asc", "join", "using", "table", "column", "id", "ids",
+}
+
+_PRE_T5_ENUM_MAP = {
+    "female": ("female", "f", "woman", "women"),
+    "females": ("female", "f"),
+    "woman": ("female", "f", "woman"),
+    "women": ("female", "f", "women"),
+    "male": ("male", "m", "man", "men"),
+    "males": ("male", "m"),
+    "yes": ("yes", "y", "t", "true", "1"),
+    "true": ("true", "t", "yes", "y", "1"),
+    "false": ("false", "f", "no", "n", "0"),
+    "master": ("master", "ma", "ms", "m.a.", "m.s."),
+    "masters": ("master", "ma", "ms", "m.a.", "m.s."),
+    "bachelor": ("bachelor", "ba", "bs", "b.a.", "b.s."),
+    "bachelors": ("bachelor", "ba", "bs", "b.a.", "b.s."),
+    "usa": ("usa", "us", "united states", "u.s.", "u.s.a."),
+    "us": ("us", "usa", "united states"),
+    "american": ("american", "usa", "us", "united states"),
+    "british": ("british", "uk", "united kingdom", "britain"),
+    "uk": ("uk", "united kingdom", "britain"),
+    "good": ("good",),
+    "bad": ("bad",),
+}
+
+_PRE_T5_FILTER_CUE_RE = re.compile(
+    r"\b(type|status|code|format|language|category|level|grade|kind|named|called|titled)\b",
+    re.IGNORECASE,
+)
+
+
+def _pre_t5_variants(term: str) -> set[str]:
+    s = term.strip().lower()
+    vs = {s}
+    if s in _PRE_T5_ENUM_MAP:
+        vs.update(_PRE_T5_ENUM_MAP[s])
+    if s.endswith("ation") and len(s) > 6:
+        vs.add(s[:-3] + "ed")
+        vs.add(s[:-5] + "ed")
+    if s.endswith("ies") and len(s) > 4:
+        vs.add(s[:-3] + "y")
+    if s.endswith("ian") and len(s) > 5:
+        vs.add(s[:-1])
+        vs.add(s[:-3])
+    if s.endswith("s") and len(s) > 4 and not s.endswith("ss"):
+        vs.add(s[:-1])
+    if s == "united states":
+        vs.update(("usa", "us", "u.s.", "u.s.a."))
+    return vs
+
+
+def propose_pre_t5_value_probe(
+    observation: dict[str, Any],
+    schema_info: dict[str, Any] | None,
+    raw_hint_list: list[str] | None = None,
+) -> tuple[str, list[tuple[str, str]]] | None:
+    """Propose at most one bounded pre-T5 value-grounding execute SQL over top 16 text columns."""
+    if schema_info is None:
+        return None
+    raw_schema = schema_info.get("raw") or []
+    if not raw_schema:
+        return None
+
+    question = observation["task"]["question"]
+    schema_words: set[str] = set()
+    for tbl in raw_schema:
+        schema_words.update(re.findall(r"[a-z]+", str(tbl.get("name", "")).lower()))
+        for c in tbl.get("columns", []) or []:
+            schema_words.update(re.findall(r"[a-z]+", str(c.get("name", "")).lower()))
+
+    terms: list[tuple[int, str]] = []
+    seen_terms: set[str] = set()
+
+    def _add_term(t: str, prio: int) -> None:
+        t = t.strip()
+        if not t or len(t) > 48:
+            return
+        tl = t.lower()
+        if re.fullmatch(r"[\d.,\-+]+", tl):
+            return
+        if tl in seen_terms:
+            return
+        seen_terms.add(tl)
+        terms.append((prio, t))
+
+    # 1. Quoted strings in question
+    for m in re.finditer(r'"([^"]{1,48})"|\'([^\']{1,48})\'', question):
+        s = (m.group(1) or m.group(2) or "").strip()
+        if s and not re.fullmatch(r"[\d.,\-+]+", s):
+            _add_term(s, 100)
+
+    # 2. String literals in WHERE / HAVING of issue_sql and top 2 repair hints
+    col_hints: set[str] = set()
+    tbl_hints: set[str] = set()
+    sqls = [observation.get("issue_sql", "")] + list(raw_hint_list or [])[:2]
+    for sql in sqls:
+        if not sql:
+            continue
+        tree = _parse_sqlite(sql)
+        if tree is None:
+            continue
+        for t in tree.find_all(exp.Table):
+            if t.name:
+                tbl_hints.add(t.name.lower())
+        containers = list(tree.find_all(exp.Where, exp.Having))
+        for box in containers:
+            for node in box.find_all(exp.EQ, exp.NEQ, exp.Like, exp.In):
+                vals = node.expressions if isinstance(node, exp.In) else [node.expression]
+                col_n = (
+                    node.this
+                    if isinstance(node.this, exp.Column)
+                    else (node.expression if isinstance(node.expression, exp.Column) else None)
+                )
+                for v in vals:
+                    if isinstance(v, exp.Literal) and v.is_string and v.this is not None:
+                        s = str(v.this).strip().strip("%").strip()
+                        if 1 <= len(s) <= 48 and not re.fullmatch(r"[\d.,\-+]+", s):
+                            _add_term(s, 90)
+                            if col_n is not None and col_n.name:
+                                col_hints.add(col_n.name.lower())
+
+    # 3. Alphanumeric codes & non-initial capitalized phrases
+    for m in re.finditer(r"\b([a-zA-Z]+\d+[a-zA-Z0-9]*|\d+[a-zA-Z]+[a-zA-Z0-9]*)\b", question):
+        tok = m.group(1)
+        if not re.fullmatch(r"\d+(?:st|nd|rd|th|s)", tok.lower()):
+            _add_term(tok, 75)
+
+    for m in re.finditer(r"(?<!^)(?<![.?!]\s)\b([A-Z][A-Za-z0-9]*(?:\s+[A-Z][A-Za-z0-9]*){0,2})\b", question):
+        phrase = m.group(1).strip()
+        pl = phrase.lower()
+        if pl in _PRE_T5_STOP or (pl in schema_words and len(phrase.split()) == 1 and not phrase.isupper()):
+            continue
+        _add_term(phrase, 70)
+
+    # 4. Known enum trigger words in question
+    for w in re.findall(r"[a-z]+", question.lower()):
+        if w in _PRE_T5_ENUM_MAP:
+            _add_term(w, 60)
+
+    has_primary_terms = bool(terms)
+    terms.sort(key=lambda x: -x[0])
+    picked_terms = [t for _, t in terms[:6]]
+
+    exact_set: set[str] = set()
+    substr_set: set[str] = set()
+    for t in picked_terms:
+        for v in _pre_t5_variants(t):
+            if 1 <= len(v) <= 48:
+                exact_set.add(v)
+        tl = t.lower()
+        if len(tl) >= 4 and tl not in _PRE_T5_STOP:
+            substr_set.add(tl)
+
+    # 5. Lowercase exact DB code fallback (exact_set only) when cues or primary terms exist
+    if has_primary_terms or _PRE_T5_FILTER_CUE_RE.search(question):
+        extra_added = 0
+        for w in re.findall(r"[a-z]+", question.lower()):
+            if len(w) >= 3 and w not in _PRE_T5_STOP and w not in schema_words and w not in exact_set:
+                exact_set.add(w)
+                extra_added += 1
+                if extra_added >= 4:
+                    break
+
+    if not exact_set and not substr_set:
+        return None
+
+    q_toks = set(re.findall(r"[a-z0-9]+", question.lower())) - _PRE_T5_STOP
+    cands: list[tuple[int, str, str]] = []
+    stem_words = (
+        "name", "type", "status", "code", "country", "city", "state", "lang", "format",
+        "gender", "sex", "role", "title", "cat", "class", "dept", "major", "nation",
+        "result", "level", "grade", "kind", "label", "desc", "time_of_day", "party",
+        "sport", "position",
+    )
+    for tbl in raw_schema:
+        tname = str(tbl["name"])
+        tl = tname.lower()
+        t_parts = set(re.findall(r"[a-z0-9]+", tl)) - _PRE_T5_STOP
+        t_ov = len(t_parts & q_toks)
+        for col in tbl.get("columns", []) or []:
+            cname = str(col["name"])
+            cl = cname.lower()
+            ctype = str(col.get("type") or "").upper()
+            is_num_type = any(k in ctype for k in ("INT", "REAL", "NUM", "FLOAT", "DOUBLE", "DEC", "BOOL"))
+            if is_num_type and cl not in col_hints:
+                continue
+            if (col.get("pk") or cl == "id" or cl.endswith("_id")) and cl not in col_hints:
+                continue
+            c_parts = set(re.findall(r"[a-z0-9]+", cl)) - _PRE_T5_STOP
+            c_ov = len(c_parts & q_toks)
+            sc = 0
+            if cl in col_hints:
+                sc += 12
+            if tl in tbl_hints:
+                sc += 4
+            sc += 3 * c_ov + 2 * t_ov
+            if any(k in cl for k in stem_words):
+                sc += 2
+            cands.append((sc, tname, cname))
+
+    cands.sort(key=lambda x: (-x[0], x[1], x[2]))
+    fields = [(t, c) for _, t, c in cands[:16]]
+    if not fields:
+        return None
+
+    def _qi(s: str) -> str:
+        return '"' + s.replace('"', '""') + '"'
+
+    def _lit(s: str) -> str:
+        return "'" + s.replace("'", "''") + "'"
+
+    exact_list = sorted(exact_set)[:28]
+    exact_in = ", ".join(_lit(v) for v in exact_list)
+    sub_list = sorted(substr_set)[:6]
+
+    branches: list[str] = []
+    used_fields: list[tuple[str, str]] = []
+    total_len = 120
+    for i, (t, c) in enumerate(fields):
+        qc, qt = _qi(c), _qi(t)
+        conds: list[str] = []
+        if exact_in:
+            conds.append(f"lower({qc}) IN ({exact_in})")
+        for sub in sub_list:
+            conds.append(f"instr(lower({qc}), {_lit(sub)}) > 0")
+        where_expr = " OR ".join(conds)
+        strength = f"CASE WHEN lower({qc}) IN ({exact_in}) THEN 3 ELSE 2 END" if exact_in else "2"
+        br = (
+            f"SELECT * FROM (SELECT DISTINCT {i} AS k, {qc} AS v, {strength} AS s "
+            f"FROM {qt} WHERE typeof({qc})='text' AND length({qc})<=60 AND ({where_expr}) LIMIT 2)"
+        )
+        if total_len + len(br) + 15 > 14500:
+            break
+        branches.append(br)
+        used_fields.append((t, c))
+        total_len += len(br) + 15
+
+    if not branches:
+        return None
+    sql = "SELECT k, v, s FROM (" + " UNION ALL ".join(branches) + ") ORDER BY s DESC, k LIMIT 8"
+    return sql, used_fields
+
+
 def _join_struct_sig(sql: str) -> tuple[tuple[str, ...], tuple[str, ...]] | None:
     t = _parse_sqlite(sql)
     if not isinstance(t, exp.Select):
@@ -1485,10 +1781,18 @@ def rewrite_sql_with_probes(
     if schema_info is None or not probe_results:
         return None
     val_map: dict[tuple[str, str], list[str]] = {}
+    seen_val_map: dict[tuple[str, str], set[str]] = {}
     for pv in probe_results:
-        vals = [str(v) for v in (pv.get("values") or []) if v is not None]
-        if vals:
-            val_map[(pv["table"].lower(), pv["col"].lower())] = vals
+        k = (pv["table"].lower(), pv["col"].lower())
+        bucket = val_map.setdefault(k, [])
+        seen = seen_val_map.setdefault(k, set())
+        for raw_v in pv.get("values") or []:
+            if raw_v is None:
+                continue
+            sv = str(raw_v)
+            if sv not in seen:
+                seen.add(sv)
+                bucket.append(sv)
     if not val_map:
         return None
 
@@ -1602,6 +1906,50 @@ def generate_probe_repairs(
     return proposed
 
 
+def _literal_grounding_delta(
+    sql: str,
+    question: str,
+    schema_info: dict[str, Any] | None,
+    probe_results: list[dict[str, Any]] | None,
+    is_ambiguous_empty: bool,
+) -> float:
+    """Penalize numeric-vs-text type mismatches and ungrounded single-char empty literals."""
+    if schema_info is None:
+        return 0.0
+    col_type_map: dict[tuple[str, str], str] = {}
+    for tbl in schema_info.get("raw", []) or []:
+        t_low = str(tbl.get("name") or "").lower()
+        for col in tbl.get("columns", []) or []:
+            c_low = str(col.get("name") or "").lower()
+            if t_low and c_low:
+                col_type_map[(t_low, c_low)] = str(col.get("type") or "").upper()
+    probed_val_map: dict[tuple[str, str], set[str]] = {}
+    for pv in probe_results or []:
+        if pv.get("values"):
+            probed_val_map[(str(pv["table"]).lower(), str(pv["col"]).lower())] = {
+                str(v).lower() for v in pv["values"] if v is not None
+            }
+    delta = 0.0
+    for tbl, col, lit_s in _extract_where_eq_in_targets(sql, schema_info):
+        key = (tbl.lower(), col.lower())
+        ctype = col_type_map.get(key, "")
+        if re.search(r"INT|REAL|FLOAT|DOUBLE|NUMERIC|DEC", ctype) and re.search(r"[A-Za-z]", lit_s):
+            delta -= 6.0
+        if not is_ambiguous_empty:
+            continue
+        lit_clean = lit_s.strip()
+        probed_set = probed_val_map.get(key, set())
+        if len(lit_clean) == 1 and lit_clean.isalpha():
+            if lit_clean.lower() not in probed_set and not re.search(
+                rf"(?<!\w){re.escape(lit_clean)}(?!\w)", question, re.I
+            ):
+                delta -= 3.5
+        elif len(lit_clean) >= 2 and re.search(r"[A-Za-z]", lit_clean):
+            if re.search(rf"(?<!\w){re.escape(lit_clean)}(?!\w)", question, re.I):
+                delta += min(1.5, 0.25 * len(lit_clean.split()))
+    return delta
+
+
 def score_passing_candidate(
     cand: dict[str, Any],
     all_passing: list[dict[str, Any]],
@@ -1621,9 +1969,13 @@ def score_passing_candidate(
     tree = _parse_sqlite(sql)
 
     score = 0.0
-    # 1. Source prior: LLM refiner / 8B repair_hint outperform 0.6B issue_sql
+    # 1. Source prior: unanchored independent generator > LLM refiner > repair_hint > issue_sql
     src = cand["source"]
-    if src.startswith("llm"):
+    if src == "independent_top":
+        score += 4.2
+    elif src in ("independent", "llm_blind"):
+        score += 3.8
+    elif src.startswith("llm"):
         score += 3.5
     elif src.startswith("ast_from_llm"):
         score += 3.3
@@ -1636,11 +1988,53 @@ def score_passing_candidate(
     elif src.startswith("pool_") and "hint" in src:
         score += 0.5
 
-    # Consensus bonus across raw hints (exact normalized SQL and table-set signature)
-    score += 0.4 * raw_hint_counts.get(cand["norm"], 0)
+    # Consensus bonus across raw hints (capped at 1 vote on ambiguous empty-example tasks)
+    is_ambiguous_empty = example.get("row_count", 0) == 0 and len(all_passing) >= 2
+    hint_cnt = raw_hint_counts.get(cand["norm"], 0)
+    if is_ambiguous_empty:
+        hint_cnt = min(hint_cnt, 1)
+    score += 0.4 * hint_cnt
     tsig = _table_sig(tree)
     if tsig is not None and "hint" in src:
-        score += 0.3 * raw_hint_table_sigs.get(tsig, 0)
+        sig_cnt = raw_hint_table_sigs.get(tsig, 0)
+        if is_ambiguous_empty:
+            sig_cnt = min(sig_cnt, 1)
+        score += 0.3 * sig_cnt
+
+    if isinstance(tree, exp.SetOperation):
+        branches = [b for b in (tree.left, tree.right) if isinstance(b, exp.Select)]
+        res = cand.get("result") or {}
+        got_cols = res.get("columns", [])
+        if branches:
+            left_sel = branches[0]
+            if len(got_cols) == len(exp_cols):
+                for expr, rcol, ecol in zip(left_sel.expressions, got_cols, exp_cols):
+                    score += 0.6 * _expr_score_against_header(expr, rcol, ecol)
+            fk_scores = [_fk_join_validity_score(b, schema_info) for b in branches]
+            score += 0.8 * (sum(fk_scores) / len(fk_scores))
+            if any(has_suspicious_non_fk_join(_safe_sql(b) or "", schema_info) for b in branches):
+                score -= 6.0
+        incompatible_set_op = False
+        if len(branches) == 2:
+            left_sel, right_sel = branches[0], branches[1]
+            left_has_agg = any(e.find(exp.AggFunc) is not None for e in left_sel.expressions)
+            right_has_agg = any(e.find(exp.AggFunc) is not None for e in right_sel.expressions)
+            if (
+                len(left_sel.expressions) != len(right_sel.expressions)
+                or left_has_agg != right_has_agg
+                or (isinstance(tree, exp.Except) and left_has_agg and left_sel.args.get("group") is None)
+            ):
+                incompatible_set_op = True
+                score -= 12.0
+        if not incompatible_set_op:
+            if isinstance(tree, exp.Intersect) and re.search(r"\b(both|as well as)\b", q_low):
+                score += 3.0
+            elif isinstance(tree, exp.Except) and re.search(r"\b(not|no|without|never|except|neither)\b", q_low):
+                score += 3.0
+            elif isinstance(tree, exp.Union) and re.search(r"\b(or|either)\b", q_low):
+                score += 2.0
+        score += _literal_grounding_delta(sql, question, schema_info, probe_results, is_ambiguous_empty)
+        return score
 
     if not isinstance(tree, exp.Select):
         return score
@@ -1801,21 +2195,31 @@ def score_passing_candidate(
 
     # DB value probe alignment on probed columns
     if probe_results and schema_info is not None:
-        val_map = {
-            (pv["table"].lower(), pv["col"].lower()): [str(v) for v in (pv.get("values") or []) if v is not None]
-            for pv in probe_results
-            if pv.get("values")
-        }
+        val_map: dict[tuple[str, str], list[str]] = {}
+        seen_vm: dict[tuple[str, str], set[str]] = {}
+        complete_map: dict[tuple[str, str], bool] = {}
+        for pv in probe_results:
+            k = (pv["table"].lower(), pv["col"].lower())
+            complete_map[k] = bool(complete_map.get(k, False) or pv.get("complete", True))
+            vals = [str(v) for v in (pv.get("values") or []) if v is not None]
+            if vals:
+                bucket = val_map.setdefault(k, [])
+                seen = seen_vm.setdefault(k, set())
+                for sv in vals:
+                    if sv not in seen:
+                        seen.add(sv)
+                        bucket.append(sv)
         if val_map:
             for tbl, col, lit_s in _extract_where_eq_in_targets(sql, schema_info):
-                db_vals = val_map.get((tbl.lower(), col.lower()))
+                k = (tbl.lower(), col.lower())
+                db_vals = val_map.get(k)
                 if not db_vals:
                     continue
                 if lit_s in db_vals:
                     score += 5.0
                 elif any(v.lower() == lit_s.lower() for v in db_vals):
                     score -= 8.0
-                elif len(db_vals) < 15:
+                elif complete_map.get(k, False) and len(db_vals) < 15:
                     score -= 6.0
 
     if skeleton_zero_sigs:
@@ -1823,6 +2227,7 @@ def score_passing_candidate(
         if csig in skeleton_zero_sigs:
             score -= 8.0
 
+    score += _literal_grounding_delta(sql, question, schema_info, probe_results, is_ambiguous_empty)
     return score
 
 

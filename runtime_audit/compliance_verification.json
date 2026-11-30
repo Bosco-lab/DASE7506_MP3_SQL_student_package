@@ -1,25 +1,34 @@
 {
   "split": "test",
   "n": 240,
-  "correct": 200,
+  "correct": 212,
+  "accuracy": 88.33333333333333,
+  "empty_correct": 38,
+  "empty_n": 49,
+  "nonempty_correct": 174,
+  "nonempty_n": 191,
   "required": 200,
   "threshold_met": true,
   "instances_per_question": 3,
-  "case_conjunction_verified": true,
-  "sha256": "68f7fe905eadf5c68a563d698ef1d171052c8104b007731ddc8059dd3fcc34fe",
-  "freeze_files": 70,
-  "adapter_tensor_sha256": "3531f4846929db0abdb2ada4c83cc682f517c512074012d49fc2165968416eb7",
-  "mean_calls": 5.195833333333334,
+  "sha256": "a25b119ef9d521a559ff180254f60774478f97a6dc80b372c1342ea1de700820",
+  "freeze_files": 68,
+  "base_model": "tscholak/2jrayxos",
+  "base_revision": "a79dc1cdb45dc418d04529fbe5c5a49b80c9158f",
+  "base_params": 783096832,
+  "base_model_sha256": "90f9de5bfde387a681e72d86f0613f486c1061be448718172be620b9f7feccb0",
+  "adapter_tensor_sha256": null,
+  "peft_removed": true,
+  "dtype": "bfloat16",
+  "mean_calls": 5.466666666666667,
   "max_calls": 8,
   "actions": {
-    "check": 715,
+    "check": 766,
     "repair_hint": 240,
     "schema": 240,
     "submit": 240,
-    "execute": 41,
-    "retrieve": 11
+    "execute": 66
   },
-  "generation_audit": "test: 96 calls across 91 tasks, 288 completions. Max/task 6, max new tokens/beam 134. 0 tasks exceed six.",
+  "generation_audit": "test: 122 calls across 122 tasks, 732 completions. Max/task 6, max new tokens/beam 256.",
   "python": "python",
   "affinity": [
     0,
@@ -29,14 +38,46 @@
   ],
   "resources": {
     "predict": {
-      "wall_seconds": 1668.9571742999979,
-      "cpu_seconds_sampled": 3871.046875,
-      "peak_tree_rss_bytes_sampled": 2912051200
+      "wall_seconds": 1017.8119955000002,
+      "peak_tree_rss_bytes_sampled": 4292816896,
+      "cpu_seconds_sampled": 3687.421875,
+      "code": 0,
+      "command": [
+        "D:\\Develop\\miniforge3\\envs\\7506_mp3\\python.exe",
+        "-B",
+        "-m",
+        "mp3_sql.predict",
+        "--split",
+        "test",
+        "--method",
+        "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\submission\\submission.py",
+        "--checkpoint",
+        "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\submission\\config.json",
+        "--workers",
+        "1",
+        "--output",
+        "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\outputs\\official_cpu_v2\\test.json"
+      ]
     },
     "score": {
-      "wall_seconds": 62.078121100003045,
-      "cpu_seconds_sampled": 54.65625,
-      "peak_tree_rss_bytes_sampled": 103165952
+      "wall_seconds": 57.98957459999656,
+      "peak_tree_rss_bytes_sampled": 102395904,
+      "cpu_seconds_sampled": 39.34375,
+      "code": 0,
+      "command": [
+        "D:\\Develop\\miniforge3\\envs\\7506_mp3\\python.exe",
+        "-B",
+        "-m",
+        "mp3_sql.score",
+        "--split",
+        "test",
+        "--workers",
+        "4",
+        "--predictions",
+        "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\outputs\\official_cpu_v2\\test.json",
+        "--output",
+        "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\outputs\\official_cpu_v2\\test-score.json"
+      ]
     }
   }
 }

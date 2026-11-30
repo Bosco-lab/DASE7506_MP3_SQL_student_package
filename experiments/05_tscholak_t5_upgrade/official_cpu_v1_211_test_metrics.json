@@ -1,0 +1,156 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "D:\\Develop\\miniforge3\\envs\\7506_mp3\\python.exe",
+  "python_version": "3.12.16",
+  "sqlite": "3.54.1",
+  "sqlglot": "27.29.0",
+  "cpu_affinity": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "dtype": "bfloat16",
+  "predict": {
+    "wall_seconds": 678.0600239999985,
+    "peak_tree_rss_bytes_sampled": 4400386048,
+    "cpu_seconds_sampled": 2397.453125,
+    "code": 0,
+    "command": [
+      "D:\\Develop\\miniforge3\\envs\\7506_mp3\\python.exe",
+      "-B",
+      "-m",
+      "mp3_sql.predict",
+      "--split",
+      "test",
+      "--method",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\submission\\submission.py",
+      "--checkpoint",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\submission\\config.json",
+      "--workers",
+      "1",
+      "--output",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\outputs\\official_cpu\\test.json"
+    ]
+  },
+  "score": {
+    "wall_seconds": 50.080021300000226,
+    "peak_tree_rss_bytes_sampled": 101617664,
+    "cpu_seconds_sampled": 32.90625,
+    "code": 0,
+    "command": [
+      "D:\\Develop\\miniforge3\\envs\\7506_mp3\\python.exe",
+      "-B",
+      "-m",
+      "mp3_sql.score",
+      "--split",
+      "test",
+      "--workers",
+      "4",
+      "--predictions",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\outputs\\official_cpu\\test.json",
+      "--output",
+      "D:\\Desktop\\HKU\\7506\\MP3_SQL_student_package\\exp_1129\\outputs\\official_cpu\\test-score.json"
+    ]
+  },
+  "split": "test",
+  "correct": 211,
+  "n": 240,
+  "accuracy": 87.91666666666667,
+  "empty_correct": 37,
+  "empty_n": 49,
+  "nonempty_correct": 174,
+  "nonempty_n": 191,
+  "mean_calls": 5.491666666666666,
+  "max_calls": 8,
+  "actions": {
+    "check": 796,
+    "repair_hint": 240,
+    "schema": 240,
+    "submit": 240,
+    "execute": 42
+  },
+  "prediction_sha256": "3e462b034d013953416ab5a0b6248a5c3fa60e0b81fc2f87f93575b8ef3b8f2a",
+  "llm_calls": 160,
+  "tasks_calling_llm": 112,
+  "completions": 480,
+  "max_completions_per_task": 6,
+  "max_new_tokens": 256,
+  "instances_per_question": [
+    3
+  ],
+  "scoring_errors": [
+    {
+      "id": "test-738cfa133f53cc0f",
+      "case": 0,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-738cfa133f53cc0f",
+      "case": 1,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-738cfa133f53cc0f",
+      "case": 2,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-3d626fd98bf1ad2b",
+      "case": 0,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-3d626fd98bf1ad2b",
+      "case": 1,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-3d626fd98bf1ad2b",
+      "case": 2,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-3090afd7fef3111b",
+      "case": 0,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-3090afd7fef3111b",
+      "case": 1,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    },
+    {
+      "id": "test-3090afd7fef3111b",
+      "case": 2,
+      "error": {
+        "type": "OperationalError",
+        "message": "not authorized to use function: CURRENT_TIMESTAMP"
+      }
+    }
+  ]
+}
